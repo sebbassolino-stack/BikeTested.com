@@ -586,7 +586,7 @@ export const guides = [
     ],
     "image": "/images/lifestyle.webp",
     "publishedOn": "2026-10-21",
-    "updatedOn": "2026-10-31",
+    "updatedOn": "2026-12-01",
     "answer": "A step-through frame reduces the height you need to step over when mounting; a step-over frame has a higher top tube. We recommend choosing by comfortable mounting, fit, and the actual bike’s load and rack compatibility. Frame style alone does not determine quality, rider gender, or riding position.",
     "sections": [
       {
@@ -594,6 +594,12 @@ export const guides = [
         "paragraphs": [
           "A lower opening can make repeated stops and everyday mounting easier to manage. That can be valuable when carrying a bag or when swinging a leg behind the saddle is inconvenient. A higher top tube may be entirely comfortable for another rider.",
           "Try the movement with the shoes and clothing you actually use. A frame that looks accessible in a studio photograph may still feel awkward if the bike is difficult to hold upright, the bars are too far away, or the saddle cannot be adjusted appropriately."
+        ]
+      },
+      {
+        "heading": "A step-through for comfort-first errands",
+        "paragraphs": [
+          "Consider the Actbest Cozy if you want a low frame opening, an upright riding position and a rear rack for errands. Actbest lists a 17.32-inch step-through height and a bike weight of 72.2 lb. If your commute involves carrying the bike up stairs, start with a lighter option. The Actbest Cozy review below covers the exact U.S. variant, including its fit range and the manufacturer’s speed and class claims."
         ]
       },
       {
