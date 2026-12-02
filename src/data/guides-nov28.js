@@ -146,6 +146,13 @@ export const guidesNov28 = [
     answer: 'Choose the Zip (19.4 kg, €999) if you will carry the bike onto trains or up stairs. Choose the O20 Boost (720Wh, €1,199) for the longest range in a folding commuter. Choose the L20 3.0 Boost (full suspension, 20 × 3.0 in tires, €1,299) for comfort on rough streets, if you can store a 33.2 kg bike at ground level. Use SEBASTIANBASSOL for 10% off at engwe-bikes-eu.com.',
     sections: [
       {
+        heading: 'Buying from the UK storefront',
+        paragraphs: [
+          'For the UK, ENGWE’s L20 3.0 Boost Black listing is SKU UKL2030BOBK. The official UK listing was £1,049 on December 2, 2026. This version is a candidate if you want full suspension and folding storage on a commuter. Measure your storage space and consider lifting the bike before choosing it for stairs or mixed-mode trips.',
+          'Use the ENGWE UK offer from our deals directory when shopping the UK listing. The euro prices and purchase links in the comparison below apply to the EU storefront.'
+        ],
+      },
+      {
         heading: 'Zip vs O20 Boost vs L20 3.0 Boost',
         table: {
           caption: 'ENGWE EU folding e-bikes, maker-listed',
