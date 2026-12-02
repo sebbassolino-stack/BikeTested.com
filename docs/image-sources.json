@@ -790,5 +790,202 @@
     "retrievedOn": "2026-11-28",
     "variant": "Saber S1, variant 45212147089478",
     "transformation": "Official product image; background removed with macOS Vision subject detection, trimmed and resized to a 1145 x 994 WebP with alpha. Checked on light and dark backgrounds."
+  },
+  {
+    "file": "/images/products/engwe-engine-pro-3-0-boost-uk.webp",
+    "owner": "Engwe UK",
+    "source": "https://cdn.shopify.com/s/files/1/0627/1385/6182/files/1_2e615e88-69b7-4f03-9f00-0f25d84e2191.jpg?v=1758880111",
+    "retrievedOn": "2026-12-02",
+    "variant": "Engine Pro 3.0 Boost, Black, variant 44330490495158 (image linked to this variant in the official product feed); whole bike visible",
+    "transformation": "Official product image from the ENGWE UK product gallery, rendered by Shopify at 660 px wide, light-grey margin trimmed and saved as a 700 x 806 WebP. No content edits."
+  },
+  {
+    "file": "/images/products/engwe-e26-3-0-pro-de.webp",
+    "owner": "engwe-de",
+    "source": "https://cdn.shopify.com/s/files/1/0828/6892/8809/files/Frame121_2d840e6a-ad44-436c-bb50-19cc659df4a4.png?v=1794391945",
+    "page": "https://de.engwe.com/products/e26-3-0-pro?variant=53315314745641",
+    "retrievedOn": "2026-12-02",
+    "variant": "Grau (grey), variant 53315314745641",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP. Promotional offer strip above the bike cropped off."
+  },
+  {
+    "file": "/images/products/engwe-e26-nl.webp",
+    "owner": "engwe-nl",
+    "source": "https://cdn.shopify.com/s/files/1/0735/2146/3517/files/3_9f1ffb62-73dc-4319-98d1-efbe8d6d72be.jpg?v=1764558562",
+    "page": "https://nl.engwe.com/products/engwe-e26?variant=46008748146909",
+    "retrievedOn": "2026-12-02",
+    "variant": "Galaxy Grey / Step-Thru, variant 46008748146909",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/engwe-engine-x-se.webp",
+    "owner": "engwe-se",
+    "source": "https://cdn.shopify.com/s/files/1/0828/0686/6159/files/Engine_X_2_ca0f95d2-ca51-4d0a-9578-5187838f1350.jpg?v=1784601650",
+    "page": "https://se.engwe.com/products/engwe-engine-x?variant=50215424753903",
+    "retrievedOn": "2026-12-02",
+    "variant": "Svart (black), variant 50215424753903",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/engwe-ep-2-3-0-boost-dk.webp",
+    "owner": "engwe-dk",
+    "source": "https://cdn.shopify.com/s/files/1/0672/9570/7323/files/EP-2_3.0_boost_04.jpg?v=1768900908",
+    "page": "https://dk.engwe.com/products/ep-2-3-0-boost?variant=46973032366267",
+    "retrievedOn": "2026-12-02",
+    "variant": "Rumsort (space black), variant 46973032366267",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/engwe-ep-2-boost-es.webp",
+    "owner": "engwe-es",
+    "source": "https://cdn.shopify.com/s/files/1/0907/2820/2544/files/e9cf25f2f702c299bc4d40b2429f303c.jpg?v=1770633058",
+    "page": "https://es.engwe.com/products/engwe-ep-2-boost?variant=49735462093104",
+    "retrievedOn": "2026-12-02",
+    "variant": "Negro (black), variant 49735462093104",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP. Two promotional badges beside the bike (an \"Upgraded\" roundel and a \"250W EU Standard Output\" roundel) were filled with the background colour; the bike itself is unedited."
+  },
+  {
+    "file": "/images/products/engwe-l20-3-0-pro-it.webp",
+    "owner": "engwe-it",
+    "source": "https://cdn.shopify.com/s/files/1/0615/3777/9811/files/2_97af7e02-eab8-4ebc-9f14-680bf404ab46.jpg?v=1767077200",
+    "page": "https://it.engwe.com/products/engwe-l20-3-0-pro?variant=43518015373411",
+    "retrievedOn": "2026-12-02",
+    "variant": "Champagne, variant 43518015373411",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/engwe-p20-fr.webp",
+    "owner": "engwe-fr",
+    "source": "https://cdn.shopify.com/s/files/1/0665/2870/6696/files/1_a16cf5a0-ac76-4808-ad40-af7014fa66df.jpg?v=1764660604",
+    "page": "https://fr.engwe.com/products/engwe-p20?variant=43587504668808",
+    "retrievedOn": "2026-12-02",
+    "variant": "Vert (green), variant 43587504668808",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/gaciron-raptor-3000-bike-front-light.webp",
+    "owner": "gaciron",
+    "source": "https://img.staticdj.com/4a151711686de08b9d0c238223a7e611.jpg",
+    "page": "https://www.gaciron-shop.com/products/gaciron-raptor-3000-ultra-high-lumen-bike-front-light",
+    "retrievedOn": "2026-12-02",
+    "variant": "RAPTOR-3000 (main product image; not tied to an option)",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/hoverfly-et1-folding-electric-trike.webp",
+    "owner": "hoverfly",
+    "source": "https://cdn.shopify.com/s/files/1/0854/9787/2701/files/3_29716cbe-1f5a-4a76-8b41-f03b1d3aabb9.jpg?v=1794378184",
+    "page": "https://www.hoverflys.com/products/hoverfly-et1-folding-electric-trike?variant=50611155206461",
+    "retrievedOn": "2026-12-02",
+    "variant": "Black (variant-linked in feed)",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/hx-q5-shark-electric-bike.webp",
+    "owner": "hx-happy-relax",
+    "source": "https://cdn.shopify.com/s/files/1/0940/2590/8589/files/hxebike-shark-mako-1.webp?v=1784013922",
+    "page": "https://hxebike.com/products/shark-mako?variant=52141544898925",
+    "retrievedOn": "2026-12-02",
+    "variant": "1500W 20Ah / Silvery Gray (variant-linked in feed)",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/inmotion-v9-electric-unicycle.webp",
+    "owner": "ewheels",
+    "source": "https://inmotionworld.com/cdn/shop/files/V9-__01.png?v=1775038351",
+    "page": "https://inmotionworld.com/products/inmotion-v9",
+    "retrievedOn": "2026-12-02",
+    "variant": "Inmotion V9, black; manufacturer image from Inmotion’s official store, used instead of the retailer’s watermarked photo",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/lumos-ultra-e-bike-smart-helmet.webp",
+    "owner": "lumos",
+    "source": "https://cdn.shopify.com/s/files/1/1974/9247/products/UltraE-Bike_OnyxBlack_FrontAngled.png?v=1773929416",
+    "page": "https://ridelumos.com/products/lumos-ultra-e-bike?variant=43330278260995",
+    "retrievedOn": "2026-12-02",
+    "variant": "Onyx Black / Standard (Non-Mips) / M-L, variant 43330278260995 (image linked to this variant in the feed)",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/maintebike-mt6-6-piston-hydraulic-disc-brake.webp",
+    "owner": "maintebike",
+    "source": "https://cdn.shopify.com/s/files/1/0685/8552/1383/files/silver.jpg?v=1759031599",
+    "page": "https://maintebike.com/products/6-hybrid-hydraulic-disc-brake-kit?variant=50290992546023",
+    "retrievedOn": "2026-12-02",
+    "variant": "Silver (featured image of the Silver variants, including 50290992546023)",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/niu-kqi-300p-electric-scooter.webp",
+    "owner": "niu",
+    "source": "https://shop.niu.com/cdn/shop/files/KQi-300P_45__Gray_1024x1024_b15dea77-2583-421d-8a75-70ff3973ed2a.jpg?v=1776064736",
+    "page": "https://shop.niu.com/products/niu-kqi-300p-electric-scooter?variant=42052531388476",
+    "retrievedOn": "2026-12-02",
+    "variant": "Gray, variant 42052531388476 (first gallery image when Gray is selected; alt #color_gray)",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/reddydy-rd2-dual-motor-electric-scooter.webp",
+    "owner": "reddydy",
+    "source": "https://img-va.myshopline.com/image/store/1748575746954/-1-12.jpg?w=1500&h=1500&q=100",
+    "page": "https://reddydy.com/products/reddydy-rd2-dual-motor-off-road-electric-scooter",
+    "retrievedOn": "2026-12-02",
+    "variant": "RD2 (first gallery image; alt “RD2 5000W Dual Motor Off-Road E-Scooter”)",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/ridstar-mn26-fat-tire-electric-bike.webp",
+    "owner": "ridstar",
+    "source": "https://cdn.shopify.com/s/files/1/0658/3225/5545/files/ridstar_mn26-1.png?v=1755067979",
+    "page": "https://ridstar.com/products/ridstar-mn26-1500w-unfoldable-fat-tire-mountain-ebike?variant=42973133930553",
+    "retrievedOn": "2026-12-02",
+    "variant": "MN26 (single colour; variants are ship-to regions)",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP. A pannier-bag accessory inset in the top-right corner was filled with white so the image shows only the bike as configured."
+  },
+  {
+    "file": "/images/products/shyre-eastie-20-kids-mountain-bike.webp",
+    "owner": "shyre-bikes",
+    "source": "https://cdn.shopify.com/s/files/1/0850/7460/8394/files/shyre-eastie-20-wheels-kids-bike-charcoal-black-1195904707.png",
+    "page": "https://shyrebikes.co.uk/products/shyre-eastie-20-wheels-kids-trail-bike?variant=52038132171018",
+    "retrievedOn": "2026-12-02",
+    "variant": "Charcoal Grey (feed-linked to variant 52038132171018)",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/unagi-model-one-classic-refurbished-electric-scooter.webp",
+    "owner": "unagi",
+    "source": "https://cdn.sanity.io/images/xl8ls2xi/production/d5b91185818f9cf430e753e087dbad556529de17-2500x2500.jpg",
+    "page": "https://unagiscooters.com/products/model-one-refurbished/",
+    "retrievedOn": "2026-12-02",
+    "variant": "Refurbished Model One Classic; color not labelled on the page (default selection Matte Black); not visually verified",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/vakole-vt4-folding-electric-bike.webp",
+    "owner": "buybestgear",
+    "source": "https://cdn.shopify.com/s/files/1/0566/7363/2417/files/VT4_41c3e8f3-e3d4-4986-9bbe-510255d93ac3.jpg?v=1772528884",
+    "page": "https://www.buybestgear.com/products/vakole-vt4-250w-20-foldable-electric-bike-13ah-step-through-e-bike?variant=46497412022517",
+    "retrievedOn": "2026-12-02",
+    "variant": "Not variant-linked in the feed (colour to confirm on fetch)",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/victrip-r6-off-road-fat-tire-electric-bike.webp",
+    "owner": "victrip",
+    "source": "https://cdn.shopify.com/s/files/1/0692/3141/1485/files/hydraulic-off-road-electric-bike.png?v=1792490190",
+    "page": "https://victripebike.com/products/victrip-r6-off-road-ebike?variant=50671041610013",
+    "retrievedOn": "2026-12-02",
+    "variant": "Black (feed-linked to USA / Black / ebike only, variant 50671041610013); not visually verified",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/vipcoo-vs2-pro-dual-motor-electric-scooter.webp",
+    "owner": "vipcoo",
+    "source": "https://cdn.shopify.com/s/files/1/0723/2395/6994/files/VIPCOOVS2PRODual1000WElectricScooterwith48V18.2AhBattery_57kmh_35mph_TopSpeed_DualSuspension_10_All-TerrainTires_1.jpg?v=1772520779",
+    "page": "https://vipcoo.com/products/vipcoo-vs2-pro-2000w-dual-motor-electric-scooter?variant=47340561596674",
+    "retrievedOn": "2026-12-02",
+    "variant": "Default Title (single variant, SKU VC-VS2PRO-18.2AH-GY); not visually verified, fallback featured image: https://cdn.shopify.com/s/files/1/0723/2395/6994/files/vipcoo_vs2pro_dual_motor_electric_scooter_with_scooter_bag.jpg?v=1784700751",
+    "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
   }
 ]

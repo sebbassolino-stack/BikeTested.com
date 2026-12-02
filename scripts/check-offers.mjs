@@ -41,7 +41,7 @@ for(const o of offers){
       assert(graph(html).some(x=>x['@type']==='Offer'&&x.identifier?.value===o.code),`Promo-code schema ${route}`);
       assert(llms.includes(answer));
       const reviewed=products.filter(p=>p.brand===o.brand);
-      for(const p of reviewed){const state=priceState(p,o),promoText=visible(html);assert(html.includes(`data-product="${p.slug}"`),`Reviewed product card ${route} / ${p.slug}`);if(state.afterFormatted)assert(promoText.includes(state.afterFormatted),`Supported price on promo card ${p.slug}`);assert(html.includes(p.image),`Exact product image on promo page ${p.slug}`);}
+      for(const p of reviewed){const state=priceState(p,o),promoText=visible(html);assert(html.includes(`data-product="${p.slug}"`),`Reviewed product card ${route} / ${p.slug}`);if(state.afterFormatted)assert(promoText.includes(state.afterFormatted.replace(/\s+/g," ")),`Supported price on promo card ${p.slug}`);assert(html.includes(p.image),`Exact product image on promo page ${p.slug}`);}
     }
   }
   if(!o.code)assert(!fs.existsSync(`dist/promo/${o.brand}.html`),`No invented coupon route ${o.brand}`);

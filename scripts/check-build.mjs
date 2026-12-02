@@ -30,10 +30,10 @@ for(const p of products){
  const baseFaq=p.faqs||[[`Who should choose the ${p.name}?`,p.verdict],[`What range does the ${p.name} claim?`,`The listed range is the manufacturer's claim. Real distance depends on conditions, rider load, assistance level, and route.`],[`What should I check before ordering the ${p.name}?`,p.tradeoffs.join('. ')]];
  const expectedFaq=[...baseFaq,productOfferFaq(offers.find(o=>o.brand===p.brand&&o.status==='active'),brands.find(b=>b.slug===p.brand).name,p)];
  assert.equal(faq?.mainEntity.length,expectedFaq.length,`Review FAQ count: ${p.slug}`);
- for(const [q,a]of expectedFaq)assert(text.includes(q)&&text.includes(a),`Visible review FAQ/schema answer: ${p.slug}`);
+ for(const [q,a]of expectedFaq.map(([q,a])=>[q.replace(/\s+/g," "),a.replace(/\s+/g," ")]))assert(text.includes(q)&&text.includes(a),`Visible review FAQ/schema answer: ${p.slug}`);
  assert(text.includes(`Manufacturer specifications checked ${new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(`${p.specsCheckedOn}T00:00:00Z`))}`),`Visible specification check date: ${p.slug}`);
  assert(sitemap.includes(`https://biketested.com/reviews/${p.slug}</loc><lastmod>${p.updatedOn}`),`Review sitemap date: ${p.slug}`);
- if(p.price){const offer=offers.find(o=>o.brand===p.brand&&o.status==='active'),state=priceState(p,offer);assert(text.includes(formatMinor(p.price.amountMinor,p.price.currency))&&text.includes(p.price.variantLabel),`Visible dated exact variant price: ${p.slug}`);if(state.kind==='observed'||state.kind==='estimated')assert(text.includes(state.afterFormatted)&&text.includes(offer.code),`Visible supported after-code amount: ${p.slug}`);}
+ if(p.price){const offer=offers.find(o=>o.brand===p.brand&&o.status==='active'),state=priceState(p,offer);assert(text.includes(formatMinor(p.price.amountMinor,p.price.currency).replace(/\s+/g," "))&&text.includes(p.price.variantLabel),`Visible dated exact variant price: ${p.slug}`);if(state.kind==='observed'||state.kind==='estimated')assert(text.includes(state.afterFormatted.replace(/\s+/g," "))&&text.includes(offer.code),`Visible supported after-code amount: ${p.slug}`);}
 }
 console.log(`Review HTML, per-product dates, product and FAQ schema, supported price states, and sitemap entries passed for ${products.length} reviews.`);
 
