@@ -3,9 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import HolidayShopping from "../components/HolidayShopping.astro";
 import {config,offers} from "../data/holiday-2026.js";
 import {niches} from "../data/bf-niches.js";
-const edition=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
 ---
-<Layout title={`Black Friday & Cyber Monday Cycling Deals (${edition}) | BikeTested`} description="Browse Black Friday and Cyber Monday partner offers and current reader codes. Each brand page lists its offer terms.">
+<Layout title={`Black Friday & Cyber Monday Cycling Deals (2026) | BikeTested`} description="Browse Black Friday and Cyber Monday partner offers and current reader codes. Each brand page lists its offer terms.">
 <nav class="shop-cats" aria-label="Shop by category"><p>Shop by category</p>{niches.map((niche) => <a href={`/black-friday-deals/${niche.slug}`}>{niche.label}</a>)}</nav>
 <HolidayShopping kind="deals" config={config} offers={offers}/>
 </Layout>
