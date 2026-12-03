@@ -34,3 +34,9 @@ main .promo-head .pm-table th, main .promo-head .pm-table td { padding: 8px 6px;
 }
 /* Text inside the dark offer panel keeps its light colour. */
 .prose .partner-offer p { color: #d1d9da; max-width: none; }
+
+/* Review intro cross-link and who-it-is-for box (Dec 3, 2026) */
+.intro-link { margin: -8px 0 20px; font-size: 15px; font-weight: 650; }
+.intro-link a { color: var(--blue); text-decoration: underline; text-underline-offset: 4px; }
+.who-box { margin-bottom: 30px; }
+.who-box p { font-size: 15px; margin-top: 10px; }
