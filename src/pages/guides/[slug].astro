@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PaidLinks from '../../components/PaidLinks.astro';
 import Faq from '../../components/Faq.astro';
 import { guides } from '../../data/guides';
 import { products } from '../../data/catalog';
@@ -27,6 +28,7 @@ schema.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',posit
       <div class="breadcrumb"><a href="/">Home</a> / <a href="/guides">Guides</a> / {g.category}</div>
       <span class="kicker">{g.category}</span>
       <h1 data-pagefind-meta="title">{g.title}</h1>
+      <PaidLinks />
       <p class="intro">{g.description}</p>
       <p class="meta">By <a href="/about">Bike Tested Editorial</a> · <time datetime={g.publishedOn}>{dateLabel(g.publishedOn)}</time> · {readingMinutes(g)} min read
         {g.updatedOn!==g.publishedOn&&<span> · Updated <time datetime={g.updatedOn}>{dateLabel(g.updatedOn)}</time></span>}

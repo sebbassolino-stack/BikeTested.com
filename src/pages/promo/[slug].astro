@@ -2,6 +2,7 @@
 // Calendar edition for promo titles (build month, New York); the monthly rebuild rolls it over. Not a verification date.
 const editionMonth = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/New_York' });
 import Layout from '../../layouts/Layout.astro';import Faq from '../../components/Faq.astro';import PartnerOffer from '../../components/PartnerOffer.astro';
+import PaidLinks from '../../components/PaidLinks.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import {offers,brands,products} from '../../data/catalog';import {guides} from '../../data/guides';
 import {offerAnswer,offerFaq,offerSchema,faqSchema,pathFor,offerCheckSummary} from '../../lib/offers';
@@ -21,7 +22,7 @@ const others=offers.filter(x=>x.code&&x.brand!==o.brand&&x.category===o.category
 const niche=nicheForPartner(o.brand, o.category);
 ---
 <Layout title={headline} description={answer} schema={[offerSchema(o,brand.name),faqSchema(faq)]}>
-<div class="wrap"><div class="page-head promo-head"><div class="breadcrumb"><a href="/">Home</a> / <a href="/deals">Offers & codes</a> / {brand.name}</div><span class="kicker">Reader offer · {o.eligibleStore}</span><h1>{headline}</h1><PromoMath code={o.code} saving={saving} store={o.eligibleStore} example={topExample}/><p class="intro">{answer}</p><p><a href="/black-friday-deals">Compare this offer with the other partner codes for Black Friday and Cyber Monday</a>{niche ? <> · <a href={`/black-friday-deals/${niche.slug}`}>Black Friday {niche.label.toLowerCase()} deals</a></> : null}</p></div>
+<div class="wrap"><div class="page-head promo-head"><div class="breadcrumb"><a href="/">Home</a> / <a href="/deals">Offers & codes</a> / {brand.name}</div><span class="kicker">Reader offer · {o.eligibleStore}</span><h1>{headline}</h1><PaidLinks /><PromoMath code={o.code} saving={saving} store={o.eligibleStore} example={topExample}/><p class="intro">{answer}</p><p><a href="/black-friday-deals">Compare this offer with the other partner codes for Black Friday and Cyber Monday</a>{niche ? <> · <a href={`/black-friday-deals/${niche.slug}`}>Black Friday {niche.label.toLowerCase()} deals</a></> : null}</p></div>
 <div class="promo-layout"><article class="prose"><PartnerOffer offer={o} name={brand.name}/>
 <nav class="toc" aria-label="On this page"><a href="#use-code">How to use it</a><a href="#terms">Offer terms</a><a href="#buying">Before you choose</a><a href="#questions">FAQs</a></nav>
 <h2 id="use-code">A few clicks to your next ride.</h2><ol class="guide-steps"><li>Copy <strong>{o.code}</strong> exactly{o.code.includes('%')?', including the percent symbol':''}.</li><li>Open {brand.name} with our link: the <a href={o.url} rel="sponsored noopener" target="_blank" data-outbound data-affiliate="true" data-brand={o.brand} data-placement="promo-steps">{brand.name} partner shop</a> at {o.eligibleStore}.</li><li>Add to cart and go to checkout. Select your product and variant.</li><li>Paste {o.code} in the discount box.</li></ol>
