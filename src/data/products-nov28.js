@@ -4,7 +4,7 @@ const on = '2026-11-28';
 const eu = (h, v) => `https://engwe-bikes-eu.com/products/${h}?variant=${v}`;
 const gc = (h, v) => `https://ghostcatbikes.com/products/${h}?variant=${v}`;
 const euCode = 'Use SEBASTIANBASSOL for 10% off at engwe-bikes-eu.com.';
-const gcCode = 'Use RIDE at ghostcatbikes.com.';
+const gcCode = 'Use BIKETESTED for $50 off at ghostcatbikes.com.';
 const o20 = eu('engwe-o20-boost', '45574745620524');
 const zip = eu('engwe-zip', '45401782222892');
 const l20 = eu('l20-3-0-boost', '44183778459692');

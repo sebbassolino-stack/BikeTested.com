@@ -1519,13 +1519,19 @@ export const partners = [
   "slug": "ghostcat-bikes",
   "name": "GhostCat Bikes",
   "url": "https://ghostcatbikes.com/?rfsn=9394330.71f07f8",
-  "code": "RIDE",
-  "benefit": null,
+  "code": "BIKETESTED",
+  "benefit": "$50.00 off",
+  "discount": {
+    "type": "fixed",
+    "value": 50,
+    "currency": "USD",
+    "scope": "BIKETESTED takes $50 off at ghostcatbikes.com, per the owner master deals sheet, December 3, 2026."
+  },
   "category": "electric-bikes",
   "platform": "Refersion",
-  "reportedOn": "2026-11-10",
+  "reportedOn": "2026-12-03",
   "status": "active",
-  "evidence": "Owner-supplied master deals sheet, November 10, 2026",
+  "evidence": "Owner-supplied master deals sheet, December 3, 2026",
   "checkoutTestedOn": null,
   "description": "Fat-tire, full-suspension electric bikes built for off-road and street riding. Compare motor power, top speed and local e-bike rules for the exact model."
 }

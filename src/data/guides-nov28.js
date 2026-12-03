@@ -2,7 +2,7 @@
 // Every figure is the maker-listed specification recorded in the linked BikeTested review, or the maker's own product page where cited; prices are dated listings.
 const on = '2026-11-28';
 const euCode = 'Use SEBASTIANBASSOL for 10% off at engwe-bikes-eu.com.';
-const gcCode = 'Use RIDE at ghostcatbikes.com.';
+const gcCode = 'Use BIKETESTED for $50 off at ghostcatbikes.com.';
 
 export const guidesNov28 = [
   {
@@ -198,7 +198,7 @@ export const guidesNov28 = [
     topics: ['electric-bikes'],
     publishedOn: on,
     updatedOn: on,
-    answer: 'Yes, for adult riders who want a motorcycle-style fat-tire e-bike with real suspension. GhostCat’s F3X Class 2 ($2,349, 750W) is its street-legal model; the F4X ($2,799, 2,200W, 40+ mph) and Saber S1 ($2,799, 1,800Wh, 44+ mph) are far above e-bike class limits, and GhostCat says they are for private off-road use only in California. Use RIDE at ghostcatbikes.com.',
+    answer: 'Yes, for adult riders who want a motorcycle-style fat-tire e-bike with real suspension. GhostCat’s F3X Class 2 ($2,349, 750W) is its street-legal model; the F4X ($2,799, 2,200W, 40+ mph) and Saber S1 ($2,799, 1,800Wh, 44+ mph) are far above e-bike class limits, and GhostCat says they are for private off-road use only in California. Use BIKETESTED for $50 off at ghostcatbikes.com.',
     sections: [
       {
         heading: 'GhostCat bikes side by side',
@@ -241,7 +241,7 @@ export const guidesNov28 = [
     topics: ['electric-bikes'],
     publishedOn: on,
     updatedOn: on,
-    answer: 'Choose the F3X Class 2 ($2,349) if you ride on public roads: it is GhostCat’s 750W street-legal model. Choose the F3X.2 Pro ($2,349, 1,500W, 35+ mph) for more power on the same 52V platform. Choose the F4X ($2,799) for 60V, 2,200W trail power at 86 lb. Choose the Saber S1 ($2,799) if you are tall or heavy, for its 26-inch wheels and 1,800Wh battery. Use RIDE at ghostcatbikes.com.',
+    answer: 'Choose the F3X Class 2 ($2,349) if you ride on public roads: it is GhostCat’s 750W street-legal model. Choose the F3X.2 Pro ($2,349, 1,500W, 35+ mph) for more power on the same 52V platform. Choose the F4X ($2,799) for 60V, 2,200W trail power at 86 lb. Choose the Saber S1 ($2,799) if you are tall or heavy, for its 26-inch wheels and 1,800Wh battery. Use BIKETESTED for $50 off at ghostcatbikes.com.',
     sections: [
       {
         heading: 'Four GhostCat bikes compared',
