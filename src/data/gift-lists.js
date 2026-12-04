@@ -55,5 +55,19 @@ export const giftLists = [
       ['Visibility first', 'If you only buy one thing, make it a light or a turn signal. Both make a short evening ride easier to see.']
     ],
     related: ['commuter-gear-checklist', 'bike-or-electric-scooter']
+  },
+  {
+    slug: 'valentines-day-gifts-for-cyclists',
+    title: "Valentine's Day Gifts for Cyclists (2027)",
+    description: 'Cycling gifts for a partner who rides: a GPS computer, a pocket pump, lights, mirrors, a handlebar bag and a smart e-bike helmet.',
+    kicker: "Valentine's Day",
+    answer: 'The safest Valentine’s gift for a rider is a small accessory used on every ride: a pocket pump, a light set, a handlebar bag or a mirror. For a bigger present, the Lumos Ultra E-Bike helmet adds lights and turn signals. Each pick has its own review with the price we recorded.',
+    intro: 'These picks avoid frame sizing. Check handlebar diameter for mounts, sensor type for computers and head measurement for a helmet before ordering, and order early enough for shipping before February 14.',
+    products: ['cycplus-as2-ultra-tiny-e-pump', 'coospo-bc107-gps-bike-computer', 'gyroor-usb-rechargeable-headlight-and-taillight-set', 'gyroor-waterproof-handlebar-bag-2-4l', 'the-beam-corky-x-sunglasses-mirror', 'dispatch-carbon-fiber-bicycle-headset-cap', 'lumos-ultra-e-bike-smart-helmet'],
+    tips: [
+      ['Fit the gift to the bike', 'Mirrors, mounts and caps depend on handlebar, eyewear arm or steerer size. Read the review for the stated fit before ordering.'],
+      ['Helmets need a measurement', 'Measure head circumference and compare it with the maker size chart.']
+    ],
+    related: ['commuter-gear-checklist', 'choose-a-cycling-computer']
   }
 ];
