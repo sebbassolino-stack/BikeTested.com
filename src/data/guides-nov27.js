@@ -97,8 +97,8 @@ export const guidesNov27 = [
     category: 'Buying guide',
     topics: ['electric-mobility'],
     publishedOn: on,
-    updatedOn: on,
-    answer: 'For a light commute, the Hiboy S2 Pro (19 mph, 37.4 lb) is the easy pick. For more power and range, the Ausom K20 Pro lists two 1,400W peak motors and an 864Wh battery, and Ausom takes $50 off with SEBASTIANBASSOL. If you want to sit, the Gyroor C2 Max has a seat, dual baskets and UL 2272 certification. Check local rules on speed and where scooters may be ridden.',
+    updatedOn: '2026-12-05',
+    answer: 'For a light commute, the Hiboy S2 Pro (19 mph, 37.4 lb) is the easy pick. For more power and range, the Ausom K20 Pro lists two 1,400W peak motors and an 864Wh battery, and Ausom takes $50 off with SEBASTIANBASSOL. If you want to sit, the Gyroor C2 Max has a seat, dual baskets and UL 2272 certification. Use BIKE for 8% off at FinBike and biketesting for EUR20 off at Joyor (EU). Check local rules on speed and where scooters may be ridden.',
     sections: [
       {
         heading: 'Nine reviewed electric scooters',

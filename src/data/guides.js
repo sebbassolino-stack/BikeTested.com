@@ -1919,7 +1919,7 @@ export const guides = [
     "description": "Compare four BikeTested CYCPLUS pump reviews by carry weight, pressure ceiling, controls, and dated U.S. listing price.",
     "image": "/images/products/cycplus-as2-ultra-tiny-e-pump.webp",
     "category": "Buying guide",
-    "answer": "Choose around how you carry and use the pump. The AS2 Ultra is the lightest reviewed option at a maker-listed 87 g; the AS2 Pro Max has a larger 205 g body and manufacturer-listed fill references; the A8 is a fuller-featured 461 g pump with a 150 PSI ceiling; and the A4 Mini has an integrated rotating hose. Prices below are dated U.S. variant listings checked October 22 or 24, 2026.",
+    "answer": "Use SEBASTIANBASSOL for 5% off at CYCPLUS on any of these pumps. Choose around how you carry and use the pump. The AS2 Ultra is the lightest reviewed option at a maker-listed 87 g; the AS2 Pro Max has a larger 205 g body and manufacturer-listed fill references; the A8 is a fuller-featured 461 g pump with a 150 PSI ceiling; and the A4 Mini has an integrated rotating hose. Prices below are dated U.S. variant listings checked October 22 or 24, 2026.",
     "sections": [
       {
         "heading": "Compare four reviewed CYCPLUS pumps",
@@ -1949,7 +1949,7 @@ export const guides = [
       }
     ],
     "publishedOn": "2026-11-21",
-    "updatedOn": "2026-11-21",
+    "updatedOn": "2026-12-05",
     "topics": ["gear-and-tech", "cycling-technology"],
     "related": ["commuter-gear-checklist", "presta-vs-schrader", "bike-tire-pressure"],
     "products": ["cycplus-as2-ultra-tiny-e-pump", "cycplus-as2-pro-max-tiny-e-pump", "cycplus-a8-electric-air-pump", "cycplus-a4-mini-electric-air-pump"],
