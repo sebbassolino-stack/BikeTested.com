@@ -1,3 +1,4 @@
+import { addPartnerPlacements } from './partner-guides-dec04.js';
 import { guidesNov27 } from './guides-nov27.js';
 import { guidesNov28 } from './guides-nov28.js';
 import { guidesDec04 } from './guides-dec04.js';
@@ -1976,3 +1977,4 @@ guides.push(...guidesNov27);
 guides.push(...guidesNov28);
 guides.push(...guidesDec04);
 guides.push(...guidesDec04b);
+addPartnerPlacements(guides);
