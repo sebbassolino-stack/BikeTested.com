@@ -987,5 +987,11 @@
     "retrievedOn": "2026-12-02",
     "variant": "Default Title (single variant, SKU VC-VS2PRO-18.2AH-GY); not visually verified, fallback featured image: https://cdn.shopify.com/s/files/1/0723/2395/6994/files/vipcoo_vs2pro_dual_motor_electric_scooter_with_scooter_bag.jpg?v=1784700751",
     "transformation": "Official product image from the maker’s or store’s own product gallery, rendered at up to 800 px wide, plain margin trimmed and saved as WebP."
+  },
+  {
+    "file": "/images/products/kingsong-s16-pro.webp",
+    "owner": "KingSong",
+    "source": "https://cdn.shopify.com/s/files/1/0944/8911/6985/files/kingsong-s16-pro-electric-unicycle-left-side-view.jpg?v=1792681228",
+    "retrievedOn": "2026-12-05"
   }
 ]

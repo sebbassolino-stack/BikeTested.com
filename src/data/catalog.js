@@ -2,6 +2,7 @@ import { productsNov27 } from './products-nov27.js';
 import { productsNov28 } from './products-nov28.js';
 import { productsDec02 } from './products-dec02.js';
 import { productsDec02b } from './products-dec02b.js';
+import { productsDec05 } from './products-dec05.js';
 import { partners } from './partners.js';
 import { discountLabel, formatMinor, priceDateLabel } from '../lib/pricing.js';
 export const updated = '2026-10-24';
@@ -8967,7 +8968,8 @@ export const products = [
   ...productsNov27,
   ...productsNov28,
   ...productsDec02,
-  ...productsDec02b
+  ...productsDec02b,
+  ...productsDec05
 ];
 for(const p of products){p.publishedOn??='2026-10-19';p.updatedOn??=p.publishedOn;p.specsCheckedOn??=p.publishedOn;}
 const checkoutProductsFor=brand=>products.filter(p=>p.brand===brand&&p.checkoutObservation);

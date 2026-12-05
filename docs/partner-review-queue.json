@@ -1832,6 +1832,17 @@
       "code": null,
       "reportedBenefit": null,
       "nextStep": "Select an exact audience-relevant road or gravel model and obtain official specifications and imagery before authoring a review."
+    },
+    {
+      "brand": "KingSong",
+      "brandSlug": "kingsong",
+      "status": "review-published",
+      "priority": 3,
+      "affiliateUrl": "https://www.kingsong.com/?ref=BIKE",
+      "nextStep": "Review published December 5, 2026.",
+      "category": "electric-mobility",
+      "reviewUrl": "/reviews/kingsong-s16-pro-electric-unicycle",
+      "product": "KingSong S16 Pro Electric Unicycle"
     }
   ]
 }

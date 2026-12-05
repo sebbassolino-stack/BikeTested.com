@@ -20,6 +20,8 @@ for(const row of nov25){const i=added.findIndex(r=>r.brand===row.brand);if(i>=0)
 for(const row of JSON.parse(fs.readFileSync('docs/partners-2026-11-27.json','utf8'))){let hit=false;for(const list of [added,launchUpdates]){const i=list.findIndex(r=>r.brand===row.brand);if(i>=0){list[i]=row;hit=true;}}if(!hit&&!offers.find(x=>x.name===row.brand&&launchUpdates.includes(row)))added.push(row);}
 // December 3 master sheet: GhostCat's typable BIKETESTED code replaces RIDE.
 for(const row of JSON.parse(fs.readFileSync('docs/partners-2026-12-03.json','utf8'))){let hit=false;for(const list of [added,launchUpdates]){const i=list.findIndex(r=>r.brand===row.brand);if(i>=0){list[i]=row;hit=true;}}if(!hit)added.push(row);}
+// December 5: KingSong added as a link-only partner.
+for(const row of JSON.parse(fs.readFileSync('docs/partners-2026-12-05.json','utf8')))added.push(row);
 for(const row of launchUpdates){const o=offers.find(x=>x.name===row.brand);assert.equal(o.url,row.url);assert.equal(o.code,row.code);}
 for(const row of added){const o=offers.find(x=>x.name===row.brand);assert(o,'Missing new partner '+row.brand);assert.equal(o.url,row.url);assert.equal(o.code,row.code);}
 assert.equal(offers.length,52+added.length);assert.equal(offers.filter(o=>o.code).length,28+added.filter(x=>x.code).length);assert.equal(offers.filter(o=>o.benefit).length,22+added.filter(x=>x.benefit).length);assert.equal(new Set(offers.map(o=>o.brand)).size,52+added.length);

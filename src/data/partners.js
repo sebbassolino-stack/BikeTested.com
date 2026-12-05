@@ -1534,5 +1534,19 @@ export const partners = [
   "evidence": "Owner-supplied master deals sheet, December 3, 2026",
   "checkoutTestedOn": null,
   "description": "Fat-tire, full-suspension electric bikes built for off-road and street riding. Compare motor power, top speed and local e-bike rules for the exact model."
-}
+},
+  {
+    "slug": "kingsong",
+    "name": "KingSong",
+    "url": "https://www.kingsong.com/?ref=BIKE",
+    "code": null,
+    "benefit": null,
+    "category": "electric-mobility",
+    "platform": "GoAffPro",
+    "reportedOn": "2026-12-05",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 4, 2026",
+    "checkoutTestedOn": null,
+    "description": "KingSong makes electric unicycles and scooters. Compare weight, battery, top speed and your local riding rules for the exact model."
+  }
 ];
