@@ -3,6 +3,7 @@ import { guidesNov27 } from './guides-nov27.js';
 import { guidesNov28 } from './guides-nov28.js';
 import { guidesDec04 } from './guides-dec04.js';
 import { guidesDec04b } from './guides-dec04b.js';
+import { guidesDec05 } from './guides-dec05.js';
 // Canonical guide content. Dates are editorial dates, never build timestamps.
 export const guides = [
   {
@@ -1977,4 +1978,5 @@ guides.push(...guidesNov27);
 guides.push(...guidesNov28);
 guides.push(...guidesDec04);
 guides.push(...guidesDec04b);
+guides.push(...guidesDec05);
 addPartnerPlacements(guides);
