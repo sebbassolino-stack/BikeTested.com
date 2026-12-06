@@ -17,3 +17,11 @@ export const guideGroups = [
   {id:'care-for-your-bike',name:'Care for your bike',description:'Clear starting points for pressure checks, chain care, and compatible upgrades.',slugs:['bike-tire-pressure','presta-vs-schrader','how-to-clean-lube-bike-chain','plan-your-bike-upgrades']},
   {id:'build-your-setup',name:'Build your everyday setup',description:'Luggage, useful technology, and the equipment behind a repeatable commute.',slugs:['commuter-gear-checklist','panniers-vs-backpack','choose-a-cycling-computer','scooter-and-bike-accessories-essentials','night-ride-and-cockpit-upgrades','lights-signals-horn-and-alarm-for-scooters-and-e-bikes','helmet-and-gloves-for-scooter-and-e-bike-riding','tools-mounts-and-carry-gear-for-scooter-and-e-bike-commuting','best-cycplus-bike-pumps-2026','cycplus-review','best-indoor-bike-trainers']}
 ];
+// Big-brand pilot pages, December 6, 2026.
+const bigBrandHub = {
+  'choose-a-bike': ['rad-power-bikes-alternatives', 'specialized-turbo-alternatives', 'lectric-xpress-2-alternatives', 'trek-powerfly-alternatives', 'trek-vs-specialized', 'trek-or-specialized-worth-the-money', 'what-size-bike-do-i-need'],
+  'understand-your-ebike': ['class-1-vs-class-2-vs-class-3-ebikes'],
+  'care-for-your-bike': ['shimano-vs-sram', 'shimano-105-vs-ultegra', 'shimano-groupsets-explained', 'tubeless-vs-tubed-bike-tires'],
+  'build-your-setup': ['peloton-bike-alternatives', 'what-you-need-to-ride-zwift', 'wahoo-vs-garmin-bike-computers', 'garmin-edge-alternatives'],
+};
+for (const [id, slugs] of Object.entries(bigBrandHub)) guideGroups.find(g => g.id === id).slugs.push(...slugs);

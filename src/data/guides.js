@@ -4,6 +4,9 @@ import { guidesNov28 } from './guides-nov28.js';
 import { guidesDec04 } from './guides-dec04.js';
 import { guidesDec04b } from './guides-dec04b.js';
 import { guidesDec05 } from './guides-dec05.js';
+import { guidesBb1 } from './guides-bb-1.js';
+import { guidesBb2 } from './guides-bb-2.js';
+import { guidesBb3 } from './guides-bb-3.js';
 // Canonical guide content. Dates are editorial dates, never build timestamps.
 export const guides = [
   {
@@ -1979,4 +1982,24 @@ guides.push(...guidesNov28);
 guides.push(...guidesDec04);
 guides.push(...guidesDec04b);
 guides.push(...guidesDec05);
+guides.push(...guidesBb1);
+guides.push(...guidesBb2);
+guides.push(...guidesBb3);
+const bigBrandBacklinks = {
+  'choose-a-cycling-computer': 'garmin-edge-alternatives',
+  'best-indoor-bike-trainers': 'peloton-bike-alternatives',
+  'best-commuter-electric-bikes': 'lectric-xpress-2-alternatives',
+  'mid-drive-vs-hub-motor': 'specialized-turbo-alternatives',
+  'fat-tire-vs-regular-tire-ebikes': 'rad-power-bikes-alternatives',
+  'plan-your-bike-upgrades': 'shimano-vs-sram',
+  'bike-tire-pressure': 'tubeless-vs-tubed-bike-tires',
+  'choose-your-first-ebike': 'class-1-vs-class-2-vs-class-3-ebikes',
+  'how-to-choose-a-budget-bike': 'trek-vs-specialized',
+  'road-gravel-or-hybrid': 'what-size-bike-do-i-need',
+  'best-electric-dirt-bikes': 'trek-powerfly-alternatives',
+};
+for (const [slug, target] of Object.entries(bigBrandBacklinks)) {
+  const g = guides.find((entry) => entry.slug === slug);
+  if (g) g.related = [target, ...(g.related || []).filter((x) => x !== target)];
+}
 addPartnerPlacements(guides);
