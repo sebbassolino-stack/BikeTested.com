@@ -7,6 +7,7 @@ import { guidesDec05 } from './guides-dec05.js';
 import { guidesBb1 } from './guides-bb-1.js';
 import { guidesBb2 } from './guides-bb-2.js';
 import { guidesBb3 } from './guides-bb-3.js';
+import { guidesBb4 } from './guides-bb-4.js';
 // Canonical guide content. Dates are editorial dates, never build timestamps.
 export const guides = [
   {
@@ -1985,6 +1986,7 @@ guides.push(...guidesDec05);
 guides.push(...guidesBb1);
 guides.push(...guidesBb2);
 guides.push(...guidesBb3);
+guides.push(...guidesBb4);
 const bigBrandBacklinks = {
   'choose-a-cycling-computer': 'garmin-edge-alternatives',
   'best-indoor-bike-trainers': 'peloton-bike-alternatives',
@@ -1997,6 +1999,8 @@ const bigBrandBacklinks = {
   'how-to-choose-a-budget-bike': 'trek-vs-specialized',
   'road-gravel-or-hybrid': 'what-size-bike-do-i-need',
   'best-electric-dirt-bikes': 'trek-powerfly-alternatives',
+  'best-kids-bikes': 'specialized-rockhopper-alternatives',
+  'torque-sensor-vs-cadence-sensor': 'aventon-pace-5-vs-ride1up-roadster-v3',
 };
 for (const [slug, target] of Object.entries(bigBrandBacklinks)) {
   const g = guides.find((entry) => entry.slug === slug);

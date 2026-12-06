@@ -19,8 +19,8 @@ export const guideGroups = [
 ];
 // Big-brand pilot pages, December 6, 2026.
 const bigBrandHub = {
-  'choose-a-bike': ['rad-power-bikes-alternatives', 'specialized-turbo-alternatives', 'lectric-xpress-2-alternatives', 'trek-powerfly-alternatives', 'trek-vs-specialized', 'trek-or-specialized-worth-the-money', 'what-size-bike-do-i-need'],
-  'understand-your-ebike': ['class-1-vs-class-2-vs-class-3-ebikes'],
+  'choose-a-bike': ['rad-power-bikes-alternatives', 'specialized-turbo-alternatives', 'lectric-xpress-2-alternatives', 'trek-powerfly-alternatives', 'trek-vs-specialized', 'trek-or-specialized-worth-the-money', 'what-size-bike-do-i-need', 'trek-fx-alternatives-hybrid-bikes-under-500', 'specialized-rockhopper-alternatives', 'aventon-pace-5-vs-ride1up-roadster-v3'],
+  'understand-your-ebike': ['class-1-vs-class-2-vs-class-3-ebikes', 'bosch-vs-shimano-ebike-motors'],
   'care-for-your-bike': ['shimano-vs-sram', 'shimano-105-vs-ultegra', 'shimano-groupsets-explained', 'tubeless-vs-tubed-bike-tires'],
   'build-your-setup': ['peloton-bike-alternatives', 'what-you-need-to-ride-zwift', 'wahoo-vs-garmin-bike-computers', 'garmin-edge-alternatives'],
 };
