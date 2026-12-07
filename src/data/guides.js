@@ -2018,7 +2018,7 @@ for (const [slug, target] of Object.entries(bigBrandBacklinks)) {
 }
 for (const [slug, targets] of Object.entries(bigBrandBacklinks2)) {
   const g = guides.find((entry) => entry.slug === slug);
-  if (g) g.related = [...new Set([...(g.related || []), ...targets])];
+  if (g) g.related = [...new Set([...targets, ...(g.related || [])])];
 }
 for (const depth of [depthA, depthB, depthC]) {
   for (const [slug, extra] of Object.entries(depth)) {
