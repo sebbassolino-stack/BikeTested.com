@@ -9,6 +9,8 @@ import { guidesBb2 } from './guides-bb-2.js';
 import { guidesBb3 } from './guides-bb-3.js';
 import { guidesBb4 } from './guides-bb-4.js';
 import { depthA } from './guides-bb-depth-a.js';
+import { depthB } from './guides-bb-depth-b.js';
+import { depthC } from './guides-bb-depth-c.js';
 // Canonical guide content. Dates are editorial dates, never build timestamps.
 export const guides = [
   {
@@ -2003,11 +2005,22 @@ const bigBrandBacklinks = {
   'best-kids-bikes': 'specialized-rockhopper-alternatives',
   'torque-sensor-vs-cadence-sensor': 'aventon-pace-5-vs-ride1up-roadster-v3',
 };
+const bigBrandBacklinks2 = {
+  'plan-your-bike-upgrades': ['shimano-groupsets-explained', 'shimano-105-vs-ultegra'],
+  'choose-a-cycling-computer': ['wahoo-vs-garmin-bike-computers'],
+  'mid-drive-vs-hub-motor': ['bosch-vs-shimano-ebike-motors'],
+  'best-indoor-bike-trainers': ['what-you-need-to-ride-zwift'],
+  'how-to-choose-a-budget-bike': ['trek-or-specialized-worth-the-money', 'trek-fx-alternatives-hybrid-bikes-under-500'],
+};
 for (const [slug, target] of Object.entries(bigBrandBacklinks)) {
   const g = guides.find((entry) => entry.slug === slug);
   if (g) g.related = [target, ...(g.related || []).filter((x) => x !== target)];
 }
-for (const depth of [depthA]) {
+for (const [slug, targets] of Object.entries(bigBrandBacklinks2)) {
+  const g = guides.find((entry) => entry.slug === slug);
+  if (g) g.related = [...new Set([...(g.related || []), ...targets])];
+}
+for (const depth of [depthA, depthB, depthC]) {
   for (const [slug, extra] of Object.entries(depth)) {
     const g = guides.find((entry) => entry.slug === slug);
     if (!g) throw new Error('Missing depth target ' + slug);
