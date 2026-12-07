@@ -124,7 +124,7 @@ export const guidesBb3 = [
       ['Is there a COOSPO code?', 'Yes. Use ' + code + ' for 10% off at coospo.com.'],
     ],
     sources: [
-      { name: 'Garmin cycling', url: 'https://www.garmin.com/en-US/c/sports-fitness/cycling/' },
+      { name: 'Garmin cycling', url: 'https://www.garmin.com/en-US/' },
       { name: 'Wahoo Fitness', url: 'https://www.wahoofitness.com/' },
       { name: 'COOSPO REALROAD CS600 product page', url: 'https://www.coospo.com/products/cs600-bike-computer?variant=47166935236864' },
     ],
@@ -167,7 +167,7 @@ export const guidesBb3 = [
     sources: [
       { name: 'COOSPO BC107 product page', url: 'https://www.coospo.com/products/bc107-gps-bike-computer?variant=42572273352960' },
       { name: 'COOSPO REALROAD CS600 product page', url: 'https://www.coospo.com/products/cs600-bike-computer?variant=47166935236864' },
-      { name: 'Garmin cycling', url: 'https://www.garmin.com/en-US/c/sports-fitness/cycling/' },
+      { name: 'Garmin cycling', url: 'https://www.garmin.com/en-US/' },
     ],
     sourceNote: 'COOSPO listings checked in our reviews.',
     related: ['choose-a-cycling-computer', 'wahoo-vs-garmin-bike-computers', 'what-you-need-to-ride-zwift'],

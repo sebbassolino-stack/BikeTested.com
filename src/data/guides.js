@@ -8,6 +8,7 @@ import { guidesBb1 } from './guides-bb-1.js';
 import { guidesBb2 } from './guides-bb-2.js';
 import { guidesBb3 } from './guides-bb-3.js';
 import { guidesBb4 } from './guides-bb-4.js';
+import { depthA } from './guides-bb-depth-a.js';
 // Canonical guide content. Dates are editorial dates, never build timestamps.
 export const guides = [
   {
@@ -2005,5 +2006,15 @@ const bigBrandBacklinks = {
 for (const [slug, target] of Object.entries(bigBrandBacklinks)) {
   const g = guides.find((entry) => entry.slug === slug);
   if (g) g.related = [target, ...(g.related || []).filter((x) => x !== target)];
+}
+for (const depth of [depthA]) {
+  for (const [slug, extra] of Object.entries(depth)) {
+    const g = guides.find((entry) => entry.slug === slug);
+    if (!g) throw new Error('Missing depth target ' + slug);
+    g.sections = [...g.sections, ...(extra.sections || [])];
+    g.faq = [...(g.faq || []), ...(extra.faq || [])];
+    g.sources = [...(g.sources || []), ...(extra.sources || [])];
+    if (extra.sourceNote) g.sourceNote = extra.sourceNote;
+  }
 }
 addPartnerPlacements(guides);
