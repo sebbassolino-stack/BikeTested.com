@@ -1503,7 +1503,7 @@ export const productsDec02b = [
    ],
    [
     "Price and where to buy",
-    "The Silver MT6 with no extra pads listed at $210.00 on maintebike.com on December 2, 2026, a sale price against a $360.00 compare-at price. The Silver kit with four extra pads listed at $240.00, and the Red versions at $230.00 and $250.00. No reader code is listed for Maintebike; the link goes to the official Maintebike store at maintebike.com."
+    "The Silver MT6 with no extra pads listed at $210.00 on maintebike.com on December 2, 2026, a sale price against a $360.00 compare-at price. The Silver kit with four extra pads listed at $240.00, and the Red versions at $230.00 and $250.00. Use BIKETESTED for 8% off at maintebike.com; the link goes to the official Maintebike store."
    ]
   ],
   "publishedOn": "2026-12-02",

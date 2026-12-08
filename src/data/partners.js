@@ -858,13 +858,14 @@ export const partners = [
     "slug": "maintebike",
     "name": "Maintebike",
     "url": "https://maintebike.com/?ref=BIKE",
-    "code": null,
-    "benefit": null,
+    "code": "BIKETESTED",
+    "benefit": "8% off",
+    "discount": {"type": "percent", "value": 8, "scope": "Owner-supplied reader benefit; store product eligibility and promotion-combination terms apply."},
     "category": "electric-bikes",
     "platform": "GoAffPro",
-    "reportedOn": "2026-10-28",
+    "reportedOn": "2026-12-08",
     "status": "active",
-    "evidence": "Owner-supplied Bike Tested partner roster, October 28, 2026",
+    "evidence": "Owner-supplied master deals sheet, December 8, 2026",
     "checkoutTestedOn": null,
     "description": "Explore Maintebike electric bikes through our partner store link. Review the exact bike’s fit, equipment, assembly needs and support terms before ordering."
   },
@@ -1009,13 +1010,14 @@ export const partners = [
   "slug": "victrip",
   "name": "Victrip",
   "url": "https://victripebike.com?bg_ref=U48aDNp68C",
-  "code": null,
-  "benefit": null,
+  "code": "BIKE",
+  "benefit": "$50.00 off",
+  "discount": {"type": "fixed", "value": 50, "currency": "USD", "scope": "BIKE takes $50 off at victripebike.com, per the owner master deals sheet, December 8, 2026."},
   "category": "electric-bikes",
   "platform": "BixGrow",
-  "reportedOn": "2026-10-29",
+  "reportedOn": "2026-12-08",
   "status": "active",
-  "evidence": "Owner-supplied BikeTested partner sheet received October 29, 2026",
+  "evidence": "Owner-supplied master deals sheet, December 8, 2026",
   "checkoutTestedOn": null,
   "description": "Electric bikes and accessories. Match the frame and battery configuration with your daily route and storage space."
 },
@@ -1548,5 +1550,43 @@ export const partners = [
     "evidence": "Owner-supplied master deals sheet, December 4, 2026",
     "checkoutTestedOn": null,
     "description": "KingSong makes electric unicycles and scooters. Compare weight, battery, top speed and your local riding rules for the exact model."
+  },
+  {
+    "slug": "totguard-ebike",
+    "name": "TotGuard eBike",
+    "url": "https://totguardebike.com/?ref=SEBASTIANBASSOLINO",
+    "code": "SEBASTIANBASSOL",
+    "benefit": "5% off",
+    "category": "electric-bikes",
+    "platform": "GoAffPro",
+    "reportedOn": "2026-12-08",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 8, 2026",
+    "checkoutTestedOn": null,
+    "description": "Mountain, snow, commuter, folding and fat-tire e-bikes, plus batteries, motors and accessories. Compare motor, battery and frame size for the exact model.",
+    "discount": {
+      "type": "percent",
+      "value": 5,
+      "scope": "Owner-supplied reader benefit; store product eligibility and promotion-combination terms apply."
+    }
+  },
+  {
+    "slug": "wooken-bike",
+    "name": "Wooken Bike",
+    "url": "https://wookenebike.com/?ref=SEBASTIANBASSOLINO",
+    "code": "SEBASTIANBASSOL",
+    "benefit": "5% off",
+    "category": "electric-bikes",
+    "platform": "GoAffPro",
+    "reportedOn": "2026-12-08",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 8, 2026",
+    "checkoutTestedOn": null,
+    "description": "Mountain, commuter, fat-tire, folding and city e-bikes, plus e-trikes and scooters. Compare motor, battery and frame size for the exact model.",
+    "discount": {
+      "type": "percent",
+      "value": 5,
+      "scope": "Owner-supplied reader benefit; store product eligibility and promotion-combination terms apply."
+    }
   }
 ];

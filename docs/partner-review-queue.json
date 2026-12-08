@@ -1302,17 +1302,17 @@
       "brand": "Maintebike",
       "brandSlug": "maintebike",
       "category": "electric-bikes",
-      "status": "link-only-partner-added",
+      "status": "research-needed",
       "priority": 4,
       "product": null,
       "officialSource": null,
       "reviewUrl": null,
       "affiliateUrl": "https://maintebike.com/?ref=BIKE",
-      "code": null,
-      "reportedBenefit": null,
+      "code": "BIKETESTED",
+      "reportedBenefit": "8% off",
       "offerDetailNeeded": false,
       "checkoutTestedOn": null,
-      "nextStep": "Partner link added to the deals directory. No supplied reader code or discount is listed."
+      "nextStep": "December 8, 2026: BIKETESTED (8% off) added. Select an exact model and obtain official specifications and imagery before authoring a review."
     },
     {
       "brand": "ADO e-bike",
@@ -1433,8 +1433,8 @@
       "status": "research-needed",
       "priority": 3,
       "affiliateUrl": "https://victripebike.com?bg_ref=U48aDNp68C",
-      "code": null,
-      "reportedBenefit": null,
+      "code": "BIKE",
+      "reportedBenefit": "$50 off",
       "nextStep": "Select an exact audience-relevant model and obtain official specifications and imagery before authoring a review."
     },
     {
@@ -1843,6 +1843,28 @@
       "category": "electric-mobility",
       "reviewUrl": "/reviews/kingsong-s16-pro-electric-unicycle",
       "product": "KingSong S16 Pro Electric Unicycle"
+    },
+    {
+      "brand": "TotGuard eBike",
+      "brandSlug": "totguard-ebike",
+      "category": "electric-bikes",
+      "status": "research-needed",
+      "priority": 3,
+      "affiliateUrl": "https://totguardebike.com/?ref=SEBASTIANBASSOLINO",
+      "code": "SEBASTIANBASSOL",
+      "reportedBenefit": "5% off",
+      "nextStep": "Partner added December 8, 2026. Select an exact model and obtain official specifications and imagery before authoring a review."
+    },
+    {
+      "brand": "Wooken Bike",
+      "brandSlug": "wooken-bike",
+      "category": "electric-bikes",
+      "status": "research-needed",
+      "priority": 3,
+      "affiliateUrl": "https://wookenebike.com/?ref=SEBASTIANBASSOLINO",
+      "code": "SEBASTIANBASSOL",
+      "reportedBenefit": "5% off",
+      "nextStep": "Partner added December 8, 2026. Select an exact model and obtain official specifications and imagery before authoring a review."
     }
   ]
 }
