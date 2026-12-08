@@ -8,6 +8,6 @@ const {offer:o,placement='offers'}=Astro.props;const brand=brands.find(b=>b.slug
   {o.code&&<div class="code-row"><code>{o.code}</code><button class="code-button" data-copy-code={o.code} data-brand={o.brand} data-placement={placement} aria-label={`Copy ${brand.name} code ${o.code}`} aria-live="polite">Copy code</button></div>}
   <p class="note">{o.code?(o.benefit?`${o.benefit} with code ${o.code}.`:'A reader code is listed; no savings amount is stated.'):'No reader code supplied. This link does not promise an automatic discount.'}</p>
   {o.storeNotice&&<p class="store-notice">Store availability needs checking.</p>}
-  <a class="button blue" href={o.url} target="_blank" rel="sponsored noopener" data-outbound data-affiliate="true" data-brand={o.brand} data-placement={placement}>Shop {brand.name} ↗</a>
-  <small class="disclosure">We may earn a commission on qualifying purchases.</small><a class="text-link" href={offerPath(o)}>{o.code?'Code & offer details':'Store & buying advice'} →</a>
+  <a class="button blue" href={o.url} target="_blank" rel="sponsored noopener" data-outbound data-affiliate="true" data-brand={o.brand} data-placement={placement}>Shop {brand.name}</a>
+  <small class="disclosure">We may earn a commission on qualifying purchases.</small><a class="text-link" href={offerPath(o)}>{o.code?'Code & offer details':'Store & buying advice'}</a>
 </article>

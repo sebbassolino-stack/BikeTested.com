@@ -29,11 +29,11 @@ export function priceState(product, offer) {
   const price=product?.price;
   if(!price || !Number.isSafeInteger(price.amountMinor) || price.amountMinor<0 || !price.currency || minorDigits(price.currency)===null || !price.region || !price.variantId || !price.variantLabel || !price.source || !dateIsValid(price.checkedOn)) return {kind:'unresolved',message:'Check current price and availability at the store.'};
   const base={amountMinor:price.amountMinor,currency:price.currency,label:price.variantLabel,checkedOn:price.checkedOn,formatted:formatMinor(price.amountMinor,price.currency)};
-  if(!offer?.code || !offerIsCurrent(offer) || !offer.discount) return {kind:'price-only',base,message:'Check the current price and code terms at the store.'};
+  if(!offer?.code || !offerIsCurrent(offer) || !offer.discount) return {kind:'price-only',base,message:''};
   const eligibility=product.eligibility;
   // `program-supplied`: the partner program supplies the code for the brand; the saving is calculated from the listed price only (never a cart observation).
   const supplied=eligibility?.status==='program-supplied' && eligibility.variantId===price.variantId;
-  if(!supplied && (eligibility?.status!=='eligible' || eligibility.variantId!==price.variantId || !eligibility.evidence)) return {kind:'eligibility-unconfirmed',base,message:`Check whether ${offer.code} applies to this model and variant at checkout.`};
+  if(!supplied && (eligibility?.status!=='eligible' || eligibility.variantId!==price.variantId || !eligibility.evidence)) return {kind:'eligibility-unconfirmed',base,message:`Use ${offer.code} at checkout.`};
   const discount=offer.discount;
   if(discount.type!=='percent'&&discount.type!=='fixed') return {kind:'terms-unresolved',base,message:`Check the discount terms for ${offer.code} at checkout.`};
   if(discount.type==='percent'&&(!Number.isFinite(discount.value)||discount.value<=0||discount.value>100)) return {kind:'terms-unresolved',base,message:`Check the discount terms for ${offer.code} at checkout.`};
@@ -75,4 +75,26 @@ export function discountAmountMinor(amountMinor, discount, currency) {
 export function priceDateLabel(date) {
   if(!dateIsValid(date))return date||'';
   return new Intl.DateTimeFormat('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`));
+}
+
+// Quick Answer that opens each review: product, listed price and the reader code math.
+export function quickAnswer(product, offer) {
+  if (product.quickAnswer) return product.quickAnswer;
+  const lead = String(product.verdict || '').split(/(?<=[.!?])\s+(?=[A-Z])/)[0];
+  const parts = [lead];
+  const price = product.price;
+  const listed = price && Number.isSafeInteger(price.amountMinor) ? formatMinor(price.amountMinor, price.currency) : null;
+  if (listed) parts.push(`The ${product.name} was listed at ${listed} on ${priceDateLabel(price.checkedOn)}.`);
+  let host = '';
+  try { host = offer?.url ? new URL(offer.url).hostname.replace(/^www\./, '') : ''; } catch {}
+  if (offer?.code && offerIsCurrent(offer)) {
+    const label = discountLabel(offer.discount);
+    let line = `Use ${offer.code}${label ? ` for ${label}` : ''}${host ? ` at ${host}` : ''}`;
+    const off = listed && offer.discount ? discountAmountMinor(price.amountMinor, offer.discount, price.currency) : null;
+    if (off !== null && off > 0) line += `: ${listed} becomes ${formatMinor(price.amountMinor - off, price.currency)}`;
+    parts.push(line + '.');
+  } else {
+    parts.push('No code needed.');
+  }
+  return parts.join(' ');
 }

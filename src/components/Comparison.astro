@@ -30,7 +30,7 @@ const categoryPath = `/category/${a.category}`;
             </a>
             <h2>{product.name}</h2>
             <p>{product.label}</p>
-            <a class="text-link" href={`/reviews/${product.slug}`}>Full review →</a>
+            <a class="text-link" href={`/reviews/${product.slug}`}>Full review</a>
           </th>
         ))}
       </tr>
@@ -72,9 +72,9 @@ const categoryPath = `/category/${a.category}`;
 <section class="section">
   <h2>Keep exploring.</h2>
   <ul>
-    <li><a class="text-link" href={`/reviews/${a.slug}`}>{a.name}: full review →</a></li>
-    <li><a class="text-link" href={`/reviews/${b.slug}`}>{b.name}: full review →</a></li>
-    <li><a class="text-link" href={categoryPath}>Explore related bikes and gear →</a></li>
+    <li><a class="text-link" href={`/reviews/${a.slug}`}>{a.name}: full review</a></li>
+    <li><a class="text-link" href={`/reviews/${b.slug}`}>{b.name}: full review</a></li>
+    <li><a class="text-link" href={categoryPath}>Explore related bikes and gear</a></li>
   </ul>
   <p class="disclosure">This comparison summarizes the Bike Tested reviews linked above and the manufacturer information they cite. Manufacturer range and performance figures are not Bike Tested measurements.</p>
 </section>

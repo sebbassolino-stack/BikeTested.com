@@ -10,7 +10,7 @@ const schema=[{'@type':'CollectionPage',name:'Cycling guides and e-bike advice',
     <nav class="guide-hub-nav" aria-label="Browse guide topics">{guideGroups.map(group=><a href={`#${group.id}`}>{group.name} <span>↓</span></a>)}</nav>
     {guideGroups.map(group=><section class="section guide-group" id={group.id}>
       <div class="section-heading"><div><h2>{group.name}</h2><p>{group.description}</p></div></div>
-      <div class="guide-hub-grid">{group.slugs.map(slug=>guides.find(g=>g.slug===slug)).map(g=><article class="guide-hub-card"><span class="kicker">{g.category} · {readingMinutes(g)} min read</span><h3><a href={`/guides/${g.slug}`}>{g.title}</a></h3><p>{g.description}</p><a class="text-link" href={`/guides/${g.slug}`}>Read the guide →</a></article>)}</div>
+      <div class="guide-hub-grid">{group.slugs.map(slug=>guides.find(g=>g.slug===slug)).map(g=><article class="guide-hub-card"><span class="kicker">{g.category} · {readingMinutes(g)} min read</span><h3><a href={`/guides/${g.slug}`}>{g.title}</a></h3><p>{g.description}</p><a class="text-link" href={`/guides/${g.slug}`}>Read the guide</a></article>)}</div>
     </section>)}
   </div>
 </Layout>
