@@ -24,6 +24,8 @@ for(const row of JSON.parse(fs.readFileSync('docs/partners-2026-12-03.json','utf
 for(const row of JSON.parse(fs.readFileSync('docs/partners-2026-12-05.json','utf8')))added.push(row);
 // December 8 master sheet: Maintebike BIKETESTED and Victrip BIKE replace their link-only rows; TotGuard eBike and Wooken Bike added. Maintebike is a launch-roster brand, so the launch coded count goes 28 -> 29 and the stated-benefit count 22 -> 23.
 for(const row of JSON.parse(fs.readFileSync('docs/partners-2026-12-08.json','utf8'))){let hit=false;for(const list of [added,launchUpdates]){const i=list.findIndex(r=>r.brand===row.brand);if(i>=0){list[i]=row;hit=true;}}if(!hit)added.push(row);}
+// December 9 master sheet: 16 partner links move to the sheet's current link, and 17 brands are added (6 coded, 11 link-only).
+for(const row of JSON.parse(fs.readFileSync('docs/partners-2026-12-09.json','utf8'))){let hit=false;for(const list of [added,launchUpdates]){const i=list.findIndex(r=>r.brand===row.brand);if(i>=0){list[i]=row;hit=true;}}if(!hit)(row.new?added:launchUpdates).push(row);}
 for(const row of launchUpdates){const o=offers.find(x=>x.name===row.brand);assert.equal(o.url,row.url);assert.equal(o.code,row.code);}
 for(const row of added){const o=offers.find(x=>x.name===row.brand);assert(o,'Missing new partner '+row.brand);assert.equal(o.url,row.url);assert.equal(o.code,row.code);}
 assert.equal(offers.length,52+added.length);assert.equal(offers.filter(o=>o.code).length,29+added.filter(x=>x.code).length);assert.equal(offers.filter(o=>o.benefit).length,23+added.filter(x=>x.benefit).length);assert.equal(new Set(offers.map(o=>o.brand)).size,52+added.length);

@@ -56,7 +56,7 @@ export const partners = [
   {
     "slug": "inmotion",
     "name": "Inmotion",
-    "url": "https://inmotionworld.com/?ref=wtdgotdr",
+    "url": "https://inmotionworld.com/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "electric-mobility",
@@ -112,7 +112,7 @@ export const partners = [
   {
     "slug": "nanrobot",
     "name": "Nanrobot",
-    "url": "https://nanrobot.com/?ref=wilxmfxk",
+    "url": "https://www.nanrobot.com/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "electric-mobility",
@@ -188,7 +188,7 @@ export const partners = [
   {
     "slug": "circooter",
     "name": "Circooter",
-    "url": "https://circooter.com/?ref=ehovjsez",
+    "url": "https://circooter.com/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "electric-mobility",
@@ -251,7 +251,7 @@ export const partners = [
   {
     "slug": "livall",
     "name": "Livall",
-    "url": "https://livall.co.uk/?ref=kzzjpqmd",
+    "url": "https://livall.co.uk/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "gear-and-tech",
@@ -315,7 +315,7 @@ export const partners = [
   {
     "slug": "bezior",
     "name": "Bezior",
-    "url": "https://www.bezior.com/?ref=firaruyc",
+    "url": "https://www.bezior.com/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "electric-bikes",
@@ -329,7 +329,7 @@ export const partners = [
   {
     "slug": "philodo",
     "name": "Philodo",
-    "url": "https://philodo.com/?ref=lzlgjjno",
+    "url": "https://philodo.com/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "electric-bikes",
@@ -411,7 +411,7 @@ export const partners = [
   {
     "slug": "levy-electric",
     "name": "Levy Electric",
-    "url": "https://shop.levyelectric.com/?ref=klwnjwlz",
+    "url": "https://shop.levyelectric.com/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "electric-mobility",
@@ -655,7 +655,7 @@ export const partners = [
   {
     "slug": "emax-usa",
     "name": "Emax USA",
-    "url": "https://shop.emax-usa.com/?ref=npacukkv",
+    "url": "https://shop.emax-usa.com/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "rc-equipment",
@@ -709,7 +709,7 @@ export const partners = [
   {
     "slug": "flipsky",
     "name": "Flipsky",
-    "url": "https://flipsky.net/?ref=SebastianB",
+    "url": "https://flipsky.net/?ref=BIKE",
     "code": "SebastianB",
     "benefit": "$10.00 off",
     "discount": {
@@ -762,7 +762,7 @@ export const partners = [
   {
     "slug": "gunai",
     "name": "Gunai",
-    "url": "https://gunai.store/?ref=enfvmkid",
+    "url": "https://gunai.store/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "electric-bikes",
@@ -829,7 +829,7 @@ export const partners = [
   {
     "slug": "fvking",
     "name": "FVKING",
-    "url": "https://fvkingbike.com/?ref=fhqsyxiw",
+    "url": "https://fvkingbike.com/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "electric-bikes",
@@ -872,7 +872,7 @@ export const partners = [
   {
     "slug": "ado-e-bike",
     "name": "ADO e-bike",
-    "url": "https://www.adoebike.com/?ref=aprddsrt",
+    "url": "https://www.adoebike.com/?ref=BIKE",
     "code": null,
     "benefit": null,
     "category": "electric-bikes",
@@ -967,7 +967,7 @@ export const partners = [
 {
   "slug": "ecomobl",
   "name": "Ecomobl",
-  "url": "https://www.ecomobl.com/?ref=funwdogg",
+  "url": "https://www.ecomobl.com/?ref=BIKE",
   "code": null,
   "benefit": null,
   "category": "electric-mobility",
@@ -1024,7 +1024,7 @@ export const partners = [
 {
   "slug": "souke-sports",
   "name": "SOUKE Sports",
-  "url": "https://www.souke-cycling.com/?ref=wytynwkg",
+  "url": "https://www.souke-cycling.com/?ref=BIKE",
   "code": null,
   "benefit": null,
   "category": "gear-and-tech",
@@ -1057,7 +1057,7 @@ export const partners = [
 {
   "slug": "jking",
   "name": "JKING",
-  "url": "https://jkingboard.com/?ref=whnoqgzm",
+  "url": "https://jkingboard.com/?ref=BIKE",
   "code": null,
   "benefit": null,
   "category": "electric-mobility",
@@ -1202,7 +1202,7 @@ export const partners = [
 {
   "slug": "coospo",
   "name": "COOSPO",
-  "url": "https://www.coospo.com/?ref=zfofvpsw",
+  "url": "https://www.coospo.com/?ref=BIKE",
   "code": "SEBASTIANBASSOL",
   "benefit": "10% off",
   "category": "gear-and-tech",
@@ -1588,5 +1588,276 @@ export const partners = [
       "value": 5,
       "scope": "Owner-supplied reader benefit; store product eligibility and promotion-combination terms apply."
     }
+  },
+  {
+    "slug": "stogies-mtb",
+    "name": "Stogies MTB",
+    "url": "https://stogiesmtb.co.uk/?ref=SEBASTIANBASSOLINO",
+    "code": "SEBASTIANBASSOL",
+    "benefit": "10% off",
+    "category": "gear-and-tech",
+    "platform": "GoAffPro (stogiesmtb.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "UK mountain bike apparel: MTB riding trousers, hoodies, beanies and heavyweight long sleeve riding tees. The Black Tech Trousers list at $170 and hoodies at $80 on sale from $105. Use SEBASTIANBASSOL for 10% off at stogiesmtb.co.uk.",
+    "discount": {
+      "type": "percent",
+      "value": 10,
+      "scope": "Owner-supplied reader benefit; store product eligibility and promotion-combination terms apply."
+    }
+  },
+  {
+    "slug": "bkre-e-mobility",
+    "name": "BKRE E-Mobility",
+    "url": "https://ebikerepairfactory.com/?ref=mkclhtlk",
+    "code": "SEBASTIANBASSOL",
+    "benefit": "5% off",
+    "category": "components",
+    "platform": "GoAffPro (ebikerepairfactory.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "BKRE (ebikerepairfactory.com) sells e-bike repair parts: brake rotors from $5.99, e-bike chains, spokes, chargers, displays and brake sensor sets, many matched to specific Eunorau models. Use SEBASTIANBASSOL for 5% off at ebikerepairfactory.com.",
+    "discount": {
+      "type": "percent",
+      "value": 5,
+      "scope": "Owner-supplied reader benefit; store product eligibility and promotion-combination terms apply."
+    }
+  },
+  {
+    "slug": "atmose",
+    "name": "ATMOSE",
+    "url": "https://shop.atmosecargobike.com/?ref=SEBASTIANBASSOLINO",
+    "code": "SEBASTIANBASSOL",
+    "benefit": "5% off",
+    "category": "electric-bikes",
+    "platform": "GoAffPro (atmosebikes.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "ATMOSE makes electric cargo bikes and sells parts for them. The Model Q compact urban cargo bike lists at $2,878, with spare 540Wh and 720Wh batteries, Bafang displays and motors, and an ABUS lock. Use SEBASTIANBASSOL for 5% off at shop.atmosecargobike.com.",
+    "discount": {
+      "type": "percent",
+      "value": 5,
+      "scope": "Owner-supplied reader benefit; store product eligibility and promotion-combination terms apply."
+    }
+  },
+  {
+    "slug": "foride-ebike",
+    "name": "Foride Ebike",
+    "url": "https://foride.com/?ref=BIKE",
+    "code": "SEBASTIANBASSOL",
+    "benefit": "€50.00 off",
+    "category": "electric-bikes",
+    "platform": "GoAffPro (foride.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Foride sells e-bikes in Europe, including the Roamer, Urbano and Xtremer lines, plus replacement 468Wh batteries from €219 and accessories such as LED wheel lights. Use SEBASTIANBASSOL for €50.00 off at foride.com.",
+    "discount": {
+      "type": "fixed",
+      "value": 50,
+      "currency": "EUR",
+      "scope": "Owner-supplied reader benefit; store product eligibility and promotion-combination terms apply."
+    }
+  },
+  {
+    "slug": "romatlink",
+    "name": "Romatlink",
+    "url": "https://www.romatlink.com/?ref=hrjwvxsn",
+    "code": "SEBASTIANBASSOL",
+    "benefit": "$50.00 off",
+    "category": "electric-bikes",
+    "platform": "GoAffPro",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Romatlink sells the Dolphin and Rhino e-bikes, bundles and spare parts. The Dolphin Adventure Bundle lists at $1,098, with brake pads, rotors, pedals and bags from $19. Use SEBASTIANBASSOL for $50.00 off at romatlink.com.",
+    "discount": {
+      "type": "fixed",
+      "value": 50,
+      "currency": "USD",
+      "scope": "Owner-supplied reader benefit; store product eligibility and promotion-combination terms apply."
+    }
+  },
+  {
+    "slug": "osloh",
+    "name": "Osloh",
+    "url": "https://www.osloh.com/?ref=hpdsmitd",
+    "code": "SEBASTIANBASSOL",
+    "benefit": "$5.00 off",
+    "category": "gear-and-tech",
+    "platform": "GoAffPro (osloh.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Osloh makes bicycle jeans for riding, such as the Indigo Denim Gravel Stretch Jean at $119, and also carries Brooklyn Bicycle Co. bikes, helmets, lights, bells and locks. Use SEBASTIANBASSOL for $5.00 off at osloh.com.",
+    "discount": {
+      "type": "fixed",
+      "value": 5,
+      "currency": "USD",
+      "scope": "Owner-supplied reader benefit; store product eligibility and promotion-combination terms apply."
+    }
+  },
+  {
+    "slug": "formula-100",
+    "name": "Formula 100",
+    "url": "https://formula100.com/?ref=BIKE",
+    "code": null,
+    "benefit": null,
+    "category": "components",
+    "platform": "GoAffPro",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Formula 100 makes bike chain lube and care kits. All Conditions Chain Lube starts at $9.95 for 50mL, the 300mL aerosol is $19.95 and the Bike Wash Kit is $24. No code needed: shop through our partner link."
+  },
+  {
+    "slug": "yamee-bikes",
+    "name": "Yamee Bikes",
+    "url": "https://yameebike.com/?ref=BIKE",
+    "code": null,
+    "benefit": null,
+    "category": "electric-bikes",
+    "platform": "GoAffPro",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Yamee sells e-bikes plus parts and accessories: 48V batteries from $499, chargers from $89.99, a $55.99 bike seat, a $79.99 bike cover and a $30.99 lock. No code needed: shop through our partner link."
+  },
+  {
+    "slug": "gocio",
+    "name": "GOCIO",
+    "url": "https://gocioebike.com/?ref=BIKE",
+    "code": null,
+    "benefit": null,
+    "category": "electric-bikes",
+    "platform": "GoAffPro",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "GOCIO sells budget folding e-bikes, such as a 14 inch foldable e-bike at $339.99 and a 26 inch 750W peak folding electric mountain bike at $559.99. No code needed: shop through our partner link."
+  },
+  {
+    "slug": "wallke",
+    "name": "Wallke",
+    "url": "https://wallkeebike.eu/?ref=BIKE",
+    "code": null,
+    "benefit": null,
+    "category": "electric-bikes",
+    "platform": "GoAffPro",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Wallke sells full-suspension, foldable fat-tire e-bikes through its EU store. Its models use dual motors for all-wheel drive, four-piston hydraulic brakes and app control, and carry EN 15194 certification. No code needed: shop through our partner link."
+  },
+  {
+    "slug": "intheair-bikes",
+    "name": "Intheair Bikes",
+    "url": "https://www.intheairbike.com/?ref=wztrhteb",
+    "code": null,
+    "benefit": null,
+    "category": "electric-bikes",
+    "platform": "GoAffPro (intheairebike.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Intheair sells commuter e-bikes, such as the 17sr at $799.99 and the 15s ZNH at $599.99, plus accessories like a $15.99 saddle bag. No code needed: shop through our partner link."
+  },
+  {
+    "slug": "emojo-bike",
+    "name": "Emojo Bike",
+    "url": "https://emojobike.com/?ref=SEBASTIANBASSOLINO",
+    "code": null,
+    "benefit": null,
+    "category": "electric-bikes",
+    "platform": "GoAffPro (emojobike.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Emojo sells electric trikes and e-bikes: the Dexter at $1,599, the Bull at $1,999, the Caddy Pro at $2,599 and the Bison Pro at $2,999. No code needed: shop through our partner link."
+  },
+  {
+    "slug": "eilleo-bike",
+    "name": "Eilleo Bike",
+    "url": "https://www.eilleobike.com/?ref=SEBASTIANBASSOLINO",
+    "code": null,
+    "benefit": null,
+    "category": "electric-bikes",
+    "platform": "GoAffPro (eilleobike.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Eilleo sells e-bikes such as the Flow Flex at $559.99, the Flow Breeze at $699.99 and the Wilder Apex X1 at $899.99, plus the Haven Haul at $399.99 and accessories. No code needed: shop through our partner link."
+  },
+  {
+    "slug": "jaro",
+    "name": "Jaro",
+    "url": "https://www.jarocyclingwear.com/?ref=SEBASTIANBASSOLINO",
+    "code": null,
+    "benefit": null,
+    "category": "gear-and-tech",
+    "platform": "GoAffPro (jarocyclingwear.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Jaro makes aero cycling wear: base layers from $95, aero shoe covers from $32 on sale, aero socks from $28 and the AirFuse vest at $84. No code needed: shop through our partner link."
+  },
+  {
+    "slug": "drvetion-e-bike",
+    "name": "Drvetion E-Bike",
+    "url": "https://drvetionebike.com/?ref=SEBASTIANBASSOLINO",
+    "code": null,
+    "benefit": null,
+    "category": "electric-bikes",
+    "platform": "GoAffPro (drvetionebike.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Drvetion sells commuter e-bikes in Europe along with spare parts such as fat tire inner tubes, rear lights, brake discs and warranty extensions. No code needed: shop through our partner link."
+  },
+  {
+    "slug": "vitilan-e-bike",
+    "name": "Vitilan E-Bike",
+    "url": "https://www.vitilanebike.com/?ref=BIKE",
+    "code": null,
+    "benefit": null,
+    "category": "electric-bikes",
+    "platform": "GoAffPro (vitilanebike.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "Vitilan sells electric dirt bikes and fat-tire e-bikes for off-road riding, plus replacement tires from $55, inner tubes and color LCD displays. No code needed: shop through our partner link."
+  },
+  {
+    "slug": "onecna",
+    "name": "ONECNA",
+    "url": "https://onecnascooter.com/?ref=BIKE",
+    "code": null,
+    "benefit": null,
+    "category": "electric-mobility",
+    "platform": "GoAffPro (onecna-scooter-partners.goaffpro.com)",
+    "reportedOn": "2026-12-09",
+    "status": "active",
+    "evidence": "Owner-supplied master deals sheet, December 9, 2026",
+    "checkoutTestedOn": null,
+    "description": "ONECNA sells electric scooters, such as the T3 10 inch 1000W model, along with accessories like anti-slip gloves, spare parts and chargers. Its scooters are listed as UL 2272 certified. No code needed: shop through our partner link."
   }
 ];
