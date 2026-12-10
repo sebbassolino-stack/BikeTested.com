@@ -583,3 +583,13 @@
 .fam-plate-light { background: #fff; }
 /* Edition heroes keep their own ground colours: the family's .lede colour is for its own light page heads. */
 [data-family] .eh .lede { color: color-mix(in oklab, var(--hi) 84%, var(--hb)); }
+/* Long reader codes never push a card grid past a phone screen. */
+[data-family] :is(.grid-2, .grid-3, .grid-4) > * { min-width: 0; }
+[data-family] .code-pill > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+/* A wide wordmark shrinks before the header bar spills past a phone screen. */
+.sp-logo { flex: 0 1 auto; min-width: 0; }
+.sp-logo img { max-width: 100%; height: auto; max-height: 40px; }
+@media (max-width: 960px) { .sp-logo img { max-height: 34px; } }
+@media (max-width: 520px) { .sp-logo img { max-height: 26px; } .sp-nav { flex: none; } }
+/* Edition hero buttons keep the edition's own button pair (family button rules would repaint only the fill). */
+[data-family] .eh .btn.eh-btn { --b: var(--hbtn); --bt: var(--hbtni); }

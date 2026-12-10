@@ -41,6 +41,7 @@ import LOGO from '../logo.mjs';
       <a class="sp-desk" href="/guides" aria-current={cur('/guides')}>Guides</a>
       <button class="sp-desk" popovertarget="topics" type="button">Topics</button>
       {hasDeals && <a class="sp-desk sp-deals" href="/deals" aria-current={cur('/deals')}><span>Deals</span></a>}
+      <a class="sp-desk nav-brands" href="/work-with-us" aria-current={cur('/work-with-us')}>For brands</a>
       <a class="sp-icon" href="/search" aria-label="Search"><Icon name="search" /></a>
       <button class="sp-icon sp-menu" popovertarget="mnav" type="button" aria-label="Open menu"><Icon name="menu" /></button>
     </nav>
@@ -70,3 +71,10 @@ import LOGO from '../logo.mjs';
     <a href="/work-with-us">Work with us<small>For brands and partners</small></a>
   </nav>
 </div>
+
+<style>
+  /* brand-inbound: the "For brands" link sits a step quieter than the main nav. */
+  .nav-brands { font-size: .9em; white-space: nowrap; }
+  /* Narrow desktops: the menu and the footer carry the link, so the bar keeps its room. */
+  @media (max-width: 1099px) { .nav-brands { display: none !important; } }
+</style>
