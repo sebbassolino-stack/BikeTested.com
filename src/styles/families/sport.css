@@ -593,3 +593,5 @@
 @media (max-width: 520px) { .sp-logo img { max-height: 26px; } .sp-nav { flex: none; } }
 /* Edition hero buttons keep the edition's own button pair (family button rules would repaint only the fill). */
 [data-family] .eh .btn.eh-btn { --b: var(--hbtn); --bt: var(--hbtni); }
+/* The review badge chip carries an inline accent-text colour made for light heroes: on the dark kit hero it reads in volt. */
+.fam-sport .review-hero .chip[style] { color: var(--sp-volt) !important; border-color: var(--sp-volt) !important; }
