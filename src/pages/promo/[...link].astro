@@ -49,6 +49,7 @@ const faqs = [
   { q: `Do I need to enter anything at checkout?`, a: linkSaving ? `No. Open ${store} through our link and the saving is applied for you.` : `No. There is no code to enter; open ${store} through our link and check out as normal.` },
   ...(cat ? [{ q: `Where can I compare other ${cat.name.toLowerCase()} brands?`, a: `See every ${cat.name.toLowerCase()} brand and reader code on our deals page and the ${cat.name} category page.` }] : []),
 ];
+import BrandInvite from '../../components/BrandInvite.astro';
 ---
 <Layout title={headline} description={`${answer}${p.blurb ? ' ' + p.blurb : ''}`} path={path}
   schema={[breadcrumbs(crumbs), faqPage(faqs)]} hideAnnc>
@@ -90,5 +91,6 @@ const faqs = [
       <div class="grid-3">{reviews.map((r) => <ReviewCard entry={r} />)}</div>
     </div></section>
   )}
+  <BrandInvite kind="code" />
   <PaidLinks urls={[p.url]} />
 </Layout>

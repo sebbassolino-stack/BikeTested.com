@@ -8,6 +8,7 @@ export const org = () => ({
   logo: abs(site.logo.square),
   email: site.email,
   description: site.description,
+  contactPoint: { '@type': 'ContactPoint', contactType: 'partnerships', email: site.email, url: abs('/work-with-us') },
 });
 
 export const website = () => ({

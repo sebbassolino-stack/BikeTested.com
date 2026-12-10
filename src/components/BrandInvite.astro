@@ -1,0 +1,26 @@
+---
+// Quiet invitation for brands (brand-inbound, December 10, 2026). Always placed below the reader's content:
+// never above a code box or a shop button. kind: review (end of a review), code (end of a code page), deals (last card in the deals grid).
+import { site } from '../lib/site.mjs';
+const { kind = 'review' } = Astro.props;
+const Subject = site.subject.charAt(0).toUpperCase() + site.subject.slice(1);
+---
+{kind === 'deals' ? (
+  <article class="deal-card bi-card">
+    <span class="dc-brand">Brands: add your code</span>
+    <p class="dc-blurb">Send us a reader code and a tracked link to be listed here.</p>
+    <div class="dc-actions"><a class="dc-more" href="/work-with-us">Work with us</a></div>
+  </article>
+) : (
+  <div class="wrap bi-wrap">
+    <p class="brand-invite">{kind === 'code'
+      ? <>Brand owner? <a href="/work-with-us">Get your reader code listed</a>.</>
+      : <>{Subject} brands: <a href="/work-with-us">send us your products for review</a>.</>}</p>
+  </div>
+)}
+<style>
+  .bi-wrap { margin-top: 8px; margin-bottom: 36px; }
+  .brand-invite { margin: 0; padding-top: 14px; border-top: 1px solid var(--line, rgba(127,127,127,.25)); font-size: .88rem; color: var(--ink-2, inherit); }
+  .brand-invite a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .bi-card { border-style: dashed; background: transparent; }
+</style>

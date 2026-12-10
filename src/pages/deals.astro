@@ -10,6 +10,7 @@ import { hasGifts } from '../lib/catalog.mjs';
 const month = edition();
 const sorted = [...activePartners].sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0) || a.brand.localeCompare(b.brand));
 const links = [...linkPartners].sort((a, b) => a.brand.localeCompare(b.brand));
+import BrandInvite from '../components/BrandInvite.astro';
 ---
 <Layout title={`${site.subjectTitle} Discount Codes (${month})`} description={`Every active ${site.name} reader code for ${site.subject} brands in one place. Tap to copy, shop, and paste at checkout.`} path="/deals"
   schema={[breadcrumbs([['Home', '/'], ['Deals & codes', '/deals']])]} noindex={sorted.length + links.length === 0}>
@@ -48,6 +49,7 @@ const links = [...linkPartners].sort((a, b) => a.brand.localeCompare(b.brand));
             </div>
           </article>
         ))}
+        <BrandInvite kind="deals" />
       </div>
     )}
   </div>

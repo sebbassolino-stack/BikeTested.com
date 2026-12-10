@@ -36,6 +36,7 @@ const shopLabel = partner ? `Shop ${p.brand} with code ${partner.code}` : `Shop 
 import FAM from '../../families/active.mjs';
 const FamReview = FAM?.Review;
 const FamScore = FAM?.Scoreboard;
+import BrandInvite from '../../components/BrandInvite.astro';
 ---
 <Layout
   title={d.title}
@@ -150,6 +151,7 @@ const FamScore = FAM?.Scoreboard;
   )}
 
   </>)}
+  <BrandInvite kind="review" />
   <div class="mobile-buy">
     <div class="mb-price num">{p.price ? (after ? money(after, p.currency) : money(p.price, p.currency)) : p.brand}<small>{partner ? `Code ${partner.code}` : 'Official store'}</small></div>
     <ShopButton href={p.url} brand={p.brand} slug={entry.id} placement="review-mobile-bar" label="Shop now" code={partner?.code} />

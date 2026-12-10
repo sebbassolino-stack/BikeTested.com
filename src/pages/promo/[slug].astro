@@ -86,6 +86,7 @@ const offer = {
     { '@type': 'PropertyValue', name: 'Benefit', value: p.benefit },
   ],
 };
+import BrandInvite from '../../components/BrandInvite.astro';
 ---
 <Layout title={headline} description={`${codeSentence(p)}${math ? ' ' + math : ''}${bf ? ' Works Black Friday and Cyber Monday 2026.' : ''}`} path={path}
   schema={[breadcrumbs(crumbs), faqPage(faqs), offer]} hideAnnc alternate={`/agents/promo/${p.slug}.md`}>
@@ -205,5 +206,6 @@ const offer = {
   <section class="section-tight"><div class="wrap-narrow">
     <p>{cat && <><a class="text-link" href={catPath(cat.slug)}>More {cat.name.toLowerCase()} →</a> &nbsp; </>}<a class="text-link" href="/brands">All brands →</a> &nbsp; <a class="text-link" href="/deals">Every reader code →</a>{hasGifts(activePartners) && <> &nbsp; <a class="text-link" href="/gift-guide">Gift guide →</a></>}</p>
   </div></section>
+  <BrandInvite kind="code" />
   <PaidLinks urls={[p.url]} />
 </Layout>
