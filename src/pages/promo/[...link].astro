@@ -1,0 +1,94 @@
+---
+import { guidePath, catPath } from '../../lib/site.mjs';
+// Brand page for a link-only partner (partners.mjs record with linkOnly: true and no code). Same /promo/<slug> URL
+// pattern as the code pages, so a brand keeps its page when it later issues a code. When the link itself takes money
+// off, `benefit` says so ("10% off through our link") and percentOff/amountOff carry the number.
+import Layout from '../../layouts/Layout.astro';
+import PaidLinks from '../../components/PaidLinks.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ShopButton from '../../components/ShopButton.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import FAQ from '../../components/FAQ.astro';
+import { getReviews, getGuides } from '../../lib/content.mjs';
+import { linkPartners, edition, categoryBySlug, abs } from '../../lib/site.mjs';
+import { breadcrumbs, faqPage } from '../../lib/schema.mjs';
+import { storeName } from '../../lib/offers.mjs';
+
+export function getStaticPaths() {
+  return linkPartners.map((p) => ({ params: { link: p.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const month = edition();
+const store = storeName(p);
+const linkSaving = p.benefit && /\d/.test(p.benefit) ? p.benefit : '';
+const savingTitle = linkSaving ? linkSaving.replace(/\s*through our link$/i, '').replace(/\boff\b/, 'Off') + ', ' : '';
+const candidates = [
+  `${p.brand} Deals (${month}): ${savingTitle}No Code Needed`,
+  `${p.brand} Deals: ${savingTitle}No Code Needed`,
+  `${p.brand} Deals: No Code Needed`,
+  `${p.brand} Deals`,
+];
+const headline = candidates.find((t) => t.length <= 60) ?? candidates[candidates.length - 1];
+const cat = categoryBySlug(p.category);
+const reviews = (await getReviews()).filter((r) => r.data.product.brand.toLowerCase() === p.brand.toLowerCase());
+const allGuides = await getGuides();
+const priority = (guide: (typeof allGuides)[number]) => guide.id === p.relatedGuide ? 2 : guide.data.category === p.category ? 1 : 0;
+const related = allGuides.filter((guide) => priority(guide) > 0).sort((a, b) => priority(b) - priority(a)).slice(0, 3);
+const path = `/promo/${p.slug}`;
+const host = new URL(abs('/')).hostname;
+const catLink = cat ? catPath(cat.slug) : '';
+const catLabel = cat ? `More ${cat.name.toLowerCase()} on ${host}` : '';
+const crumbs: [string, string][] = [['Home', '/'], ['Deals & codes', '/deals'], [`${p.brand} deals`, path]];
+const answer = linkSaving
+  ? `No code needed: shop ${store} through our link for ${linkSaving.replace(/\s*through our link$/i, '')}. The saving comes off automatically.`
+  : `No code needed: shop ${p.brand} at ${store} through our link. There is no code to type at checkout.`;
+const faqs = [
+  { q: `Is there a ${p.brand} discount code?`, a: answer },
+  { q: `How do I shop ${p.brand} through ${host}?`, a: `Tap the shop button on this page. It opens ${store}; pick what you want and check out as normal.` },
+  ...(p.blurb ? [{ q: `What does ${p.brand} sell?`, a: p.blurb }] : []),
+  { q: `Do I need to enter anything at checkout?`, a: linkSaving ? `No. Open ${store} through our link and the saving is applied for you.` : `No. There is no code to enter; open ${store} through our link and check out as normal.` },
+  ...(cat ? [{ q: `Where can I compare other ${cat.name.toLowerCase()} brands?`, a: `See every ${cat.name.toLowerCase()} brand and reader code on our deals page and the ${cat.name} category page.` }] : []),
+];
+---
+<Layout title={headline} description={`${answer}${p.blurb ? ' ' + p.blurb : ''}`} path={path}
+  schema={[breadcrumbs(crumbs), faqPage(faqs)]} hideAnnc>
+  <section class="promo-top"><div class="wrap-narrow">
+    <Breadcrumbs items={crumbs} />
+    <h1>{headline}</h1>
+    <div class="code-box">
+      <div class="promo-code-row">
+        <span class="code-pill code-none" data-no-code>No code needed</span>
+        {linkSaving && <span class="promo-benefit">{linkSaving}</span>}
+      </div>
+      <ShopButton href={p.url} brand={p.brand} placement="promo-top" label={`Shop ${p.brand}`} block />
+    </div>
+    <p class="promo-answer">{answer}</p>
+    <p class="active-stamp">Active {month}</p>
+
+    {p.blurb && (
+      <section style="margin:48px 0">
+        <h2>About {p.brand}</h2>
+        <p>{p.blurb}</p>
+        {catLink && <p><a class="text-link" href={catLink}>{catLabel} →</a></p>}
+      </section>
+    )}
+
+    <FAQ faqs={faqs} title={`${p.brand} questions`} />
+
+    {related.length > 0 && (
+      <section style="margin-top:48px">
+        <h2>Read before you buy</h2>
+        <ul class="link-list">{related.map((g) => <li><a href={guidePath(g)}>{g.data.title}</a></li>)}</ul>
+      </section>
+    )}
+    <p style="margin-top:32px"><a class="text-link" href="/deals">Every reader code and partner deal →</a></p>
+  </div></section>
+
+  {reviews.length > 0 && (
+    <section class="section section-alt"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">Our {p.brand} picks</div><h2>{p.brand} reviews</h2></div></div>
+      <div class="grid-3">{reviews.map((r) => <ReviewCard entry={r} />)}</div>
+    </div></section>
+  )}
+  <PaidLinks urls={[p.url]} />
+</Layout>

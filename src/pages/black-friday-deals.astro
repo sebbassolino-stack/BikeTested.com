@@ -1,15 +1,61 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import HolidayShopping from "../components/HolidayShopping.astro";
-import {config,offers} from "../data/holiday-2026.js";
-import {niches} from "../data/bf-niches.js";
+// Black Friday hub: every active reader code, grouped by the site's own categories so each niche has its own section.
+// Built to answer "<niche> Black Friday codes" in search and AI answers from one quotable page.
+import Layout from '../layouts/Layout.astro';
+import PaidLinks from '../components/PaidLinks.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CodePill from '../components/CodePill.astro';
+import ShopButton from '../components/ShopButton.astro';
+import FAQ from '../components/FAQ.astro';
+import { site, activePartners, abs } from '../lib/site.mjs';
+import { breadcrumbs, faqPage, itemList } from '../lib/schema.mjs';
+import { codeSentence, mathSentence } from '../lib/offers.mjs';
+import { BF_PATH, bfRank } from '../lib/blackfriday.mjs';
+
+const codes = [...activePartners].sort(bfRank);
+const live = codes.length > 0;
+const groups = site.categories
+  .map((c) => ({ c, items: codes.filter((p) => p.category === c.slug) }))
+  .filter((g) => g.items.length);
+const top = codes.slice(0, 3);
+const n = codes.length;
+const title = n ? `Black Friday ${site.subjectTitle} Discount Codes 2026: ${n} Code${n === 1 ? '' : 's'}` : `Black Friday ${site.subjectTitle} Deals 2026`;
+const answer = 'Browse current reader offers and see each brand page for its offer terms.';
+const faqs = [
+  { q: 'Where can I find current discount codes?', a: answer },
+  ...top.map((p) => ({ q: 'What is the ' + p.brand + ' reader code?', a: codeSentence(p) })),
+];
+const crumbs: [string, string][] = [['Home', '/'], ['Deals & codes', '/deals'], ['Black Friday', BF_PATH]];
 ---
-<Layout title={`Black Friday & Cyber Monday Cycling Deals (2026) | BikeTested`} description="Browse Black Friday and Cyber Monday partner offers and current reader codes. Each brand page lists its offer terms.">
-<nav class="shop-cats" aria-label="Shop by category"><p>Shop by category</p>{niches.map((niche) => <a href={`/black-friday-deals/${niche.slug}`}>{niche.label}</a>)}</nav>
-<HolidayShopping kind="deals" config={config} offers={offers}/>
+<Layout title={title} description={answer || `Black Friday ${site.subject} codes from ${site.name}.`} path={BF_PATH}
+  schema={live ? [breadcrumbs(crumbs), faqPage(faqs), itemList(codes.map((p) => [`${p.brand} Black Friday code ${p.code}`, `/promo/${p.slug}`]))] : [breadcrumbs(crumbs)]}
+  noindex={!live} hideAnnc>
+  <header class="page-head"><div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <div class="kicker">Black Friday &amp; Cyber Monday 2026</div>
+    <h1>Black Friday {site.subjectTitle.toLowerCase()} discount codes 2026</h1>
+    {live && <p class="lede">{answer}</p>}
+  </div></header>
+  <div class="wrap section-tight">
+    {!live && <div class="empty">Our Black Friday codes will be listed here. See every current code on the <a href="/deals">deals page</a>.</div>}
+    {live && groups.map((g) => (
+      <section style="margin-bottom:48px">
+        <h2>{g.c.name} Black Friday codes</h2>
+        {g.items.map((p) => (
+          <div style="margin:0 0 22px">
+            <div class="deal-row">
+              <a class="dr-brand" href={`/promo/${p.slug}`} style="text-decoration:none">{p.brand}</a>
+              <span class="dr-benefit">{p.benefit}</span>
+              <CodePill code={p.code} brand={p.brand} slug={p.slug} placement="black-friday" class="code-inline" />
+              <ShopButton href={p.url} brand={p.brand} placement="black-friday" label="Shop" variant="dark" code={p.code} />
+            </div>
+            <p class="muted" style="margin:8px 0 0">{codeSentence(p)}{mathSentence(p) ? ' ' + mathSentence(p) : ''}{p.blurb ? ' ' + p.blurb : ''} <a class="text-link" href={`/promo/${p.slug}`}>{p.brand} code details →</a></p>
+          </div>
+        ))}
+      </section>
+    ))}
+    {live && <FAQ faqs={faqs} title="Black Friday code questions" />}
+    <p style="margin-top:32px"><a class="text-link" href="/deals">Every reader code →</a> &nbsp; <a class="text-link" href="/guides">Buying guides →</a></p>
+  </div>
+  {live && <PaidLinks all />}
 </Layout>
-<style>
-  .shop-cats {max-width: 1120px; margin: 24px auto 0; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;}
-  .shop-cats p {margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .08em;}
-  .shop-cats a {font-size: 16px;}
-</style>

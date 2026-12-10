@@ -1,0 +1,41 @@
+---
+// Site-wide age confirmation for sites with site.ageGate set (18 or 21). Content stays in the HTML for search engines;
+// the overlay is added by script, remembered for a year in localStorage, and "No" leaves the site.
+import { site } from '../lib/site.mjs';
+const age = site.ageGate;
+---
+<div class="age-gate" id="age-gate" hidden role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
+  <div class="age-gate-box">
+    <img src={site.logo.header} alt={site.name} width={site.logo.w} height={site.logo.h} />
+    <h2 id="age-gate-title">Are you {age} or older?</h2>
+    <p>{site.name} is for adults {age} and over. Please confirm your age to continue.</p>
+    <div class="age-gate-actions">
+      <button type="button" class="btn" data-age="yes">Yes, I am {age} or older</button>
+      <button type="button" class="btn btn-ghost" data-age="no">No, leave</button>
+    </div>
+  </div>
+</div>
+<script is:inline define:vars={{ age }}>
+  (function () {
+    var key = 'age-ok-' + age, gate = document.getElementById('age-gate');
+    var ok = false;
+    try { var v = localStorage.getItem(key); ok = !!v && Date.now() - Number(v) < 31536000000; } catch (e) {}
+    if (ok || !gate) return;
+    gate.hidden = false; document.documentElement.style.overflow = 'hidden';
+    gate.querySelector('[data-age="yes"]').focus();
+    gate.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-age]'); if (!b) return;
+      if (b.dataset.age === 'yes') { try { localStorage.setItem(key, String(Date.now())); } catch (e) {} gate.hidden = true; document.documentElement.style.overflow = ''; }
+      else location.href = 'https://www.google.com/';
+    });
+  })();
+</script>
+<style>
+  .age-gate { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: color-mix(in oklab, var(--deep) 92%, transparent); backdrop-filter: blur(6px); }
+  .age-gate[hidden] { display: none; }
+  .age-gate-box { max-width: 440px; width: 100%; background: var(--paper); color: var(--ink); border-radius: var(--radius-lg); padding: 32px 24px; text-align: center; box-shadow: 0 20px 60px rgb(0 0 0 / .35); }
+  .age-gate-box img { height: 56px; width: auto; margin: 0 auto 16px; }
+  .age-gate-box h2 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.6rem; margin: 0 0 8px; }
+  .age-gate-box p { color: var(--ink-2); margin: 0 0 20px; }
+  .age-gate-actions { display: grid; gap: 10px; }
+</style>

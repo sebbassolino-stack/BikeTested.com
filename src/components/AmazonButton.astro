@@ -1,0 +1,11 @@
+---
+// Secondary buy path. Brand partner links and reader codes stay first.
+import Icon from './Icon.astro';
+import { amazonUrl, AMAZON_DISCLOSURE } from '../lib/amazon.mjs';
+interface Props { asin: string; brand: string; slug?: string; placement: string; secondary?: boolean }
+const { asin, brand, slug = '', placement, secondary = false } = Astro.props;
+---
+<a class="btn btn-ghost btn-block" href={amazonUrl(asin)} target="_blank" rel="sponsored nofollow noopener" data-affiliate-out data-brand={brand} data-slug={slug} data-placement={placement}>{secondary ? 'Also on Amazon: check price' : 'Check price on Amazon'} <Icon name="arrow-ne" size={18} class="arrow" /></a>
+<style>
+  .amazon-note { font-size: .78rem; line-height: 1.4; color: var(--ink-2); margin: 0; }
+</style>

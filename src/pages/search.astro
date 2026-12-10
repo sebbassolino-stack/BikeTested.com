@@ -1,4 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { site } from '../lib/site.mjs';
 ---
-<Layout title="Search Bike Tested"><div class="wrap"><div class="narrow"><div class="page-head"><h1>Find your<br/>next good read.</h1><p class="intro">Search bikes, comparisons, buying advice, and brand coverage.</p></div><div id="search"></div><p id="search-status" class="empty" hidden>Search is available in the production preview. <a href="/reviews">Browse all reviews</a></p></div></div><link href="/pagefind/pagefind-ui.css" rel="stylesheet"/><script is:inline src="/pagefind/pagefind-ui.js"></script><script is:inline>if(window.PagefindUI){new PagefindUI({element:'#search',showSubResults:true,showImages:false});}else{document.querySelector('#search-status').hidden=false;}</script></Layout>
+<Layout title="Search" description={`Search every ${site.name} review, buying guide and reader code.`} path="/search" noindex>
+  <header class="page-head"><div class="wrap-narrow"><div class="kicker">Search</div><h1>Find a review or guide</h1></div></header>
+  <div class="wrap-narrow section-tight"><div id="search"></div></div>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    });
+  </script>
+  <style is:global>
+    #search { --pagefind-ui-primary: var(--accent-text); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--paper); --pagefind-ui-border: var(--line-strong); --pagefind-ui-tag: var(--paper-2); --pagefind-ui-border-radius: 14px; --pagefind-ui-font: var(--font-body); }
+  </style>
+</Layout>

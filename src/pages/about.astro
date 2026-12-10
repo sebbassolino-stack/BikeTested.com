@@ -1,0 +1,22 @@
+---
+import StaticPage from '../components/StaticPage.astro';
+import { site, activePartners } from '../lib/site.mjs';
+import { getReviews } from '../lib/content.mjs';
+const hasReviews = (await getReviews()).length > 0;
+---
+<StaticPage title={`About ${site.name}`} h1={`About ${site.name}`} kicker="Who we are" path="/about"
+  description={site.edition && !hasReviews ? `${site.name} is an independent publication about ${site.subject}: buying guides, reference tables and plain explanations, sourced and dated.` : `${site.name} is an independent ${site.subject} publication: reviews, buying guides and reader discount codes from brands we recommend.`}
+  lede={site.aboutLede}>
+  {site.about.map((para: string) => <p set:html={para} />)}
+  <h2>What you'll find here</h2>
+  <ul>
+    {(hasReviews || !site.edition) && <li><strong>Reviews</strong> of specific products, with a clear verdict, who each one suits and the best way to buy it.</li>}
+    <li><strong>Buying guides</strong> that explain the choices in plain English before you spend.</li>
+    {(activePartners.length > 0 || !site.edition) && <li><strong>Reader codes</strong> from brands we work with, listed on our <a href="/deals">deals page</a> and on every relevant review.</li>}
+    {site.edition && <li><strong>A <a href="/glossary">glossary</a></strong> of the terms you will meet on spec sheets and product pages.</li>}
+  </ul>
+  <h2>How we make money</h2>
+  <p>When you buy through our links we may earn a commission from the retailer. It costs you nothing extra, {(activePartners.length > 0 || !site.edition) ? 'and our reader codes usually save you money. Read' : 'and it never changes what we recommend. Read'} the <a href="/affiliate-disclosure">affiliate disclosure</a> for details.</p>
+  <h2>Get in touch</h2>
+  <p>Brands, readers and partners can reach us at <a href={`mailto:${site.email}`}>{site.email}</a>. Brands can read <a href="/work-with-us">how we work with partners</a>.</p>
+</StaticPage>

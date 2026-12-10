@@ -1,0 +1,14 @@
+---
+import StaticPage from '../components/StaticPage.astro';
+import { site } from '../lib/site.mjs';
+import { getReviews } from '../lib/content.mjs';
+import { AMAZON_DISCLOSURE } from '../lib/amazon.mjs';
+const hasAmazon = (await getReviews()).some((r) => r.data.product.amazonAsin);
+---
+<StaticPage title="Affiliate Disclosure" h1="Affiliate disclosure" kicker="Transparency" path="/affiliate-disclosure"
+  description={`How ${site.name} earns money through affiliate links and reader discount codes, and why it never affects your price.`}>
+  <p>{site.name} is reader-supported. Some links on this site are affiliate links: if you click one and buy something, the retailer may pay us a commission. You pay the same price, and when we list a reader code you usually pay less.</p>
+  <p>Brands may provide reader codes or join our partner program. That relationship never buys a review, a placement or a verdict. Products earn a place on {site.name} because we think they are worth buying for the reader described on the page.</p>
+  <p>Affiliate links are marked with <code>rel="sponsored"</code> for search engines. Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  {hasAmazon && <p>{AMAZON_DISCLOSURE} Amazon links open the live listing, where Amazon shows the current price and availability.</p>}
+</StaticPage>

@@ -1,0 +1,7 @@
+---
+// The site's own drawn figure (components/figures/<motif>.astro). make-site copies only the one a site uses.
+import { site } from '../lib/site.mjs';
+const all = import.meta.glob('./figures/*.astro', { eager: true });
+const Art: any = (all[`./figures/${site.theme.motif}.astro`] as any)?.default;
+---
+{Art && <Art />}

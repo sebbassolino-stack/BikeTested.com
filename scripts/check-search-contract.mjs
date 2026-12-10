@@ -71,7 +71,7 @@ export function checkBuild(dist = 'dist') {
   }
   return {pages:htmlFiles.length,sitemapUrls:sitemap.size,errors};
 }
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const result = checkBuild(process.argv[2] || 'dist');
   if (result.errors.length) { console.error(result.errors.join('\n')); process.exitCode = 1; }
   else console.log(`Search contract passed: ${result.pages} HTML pages, ${result.sitemapUrls} sitemap URLs; no invalid Product/Review basis or sitemap/noindex contradictions.`);

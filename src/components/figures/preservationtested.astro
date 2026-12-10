@@ -1,0 +1,18 @@
+---
+const jars = [
+  { x: 40, w: 150, h: 220, fill: '#8C1C2B', top: '#B0303F', hs: 12, n: 'Jam', t: '¼ in' }, { x: 226, w: 160, h: 270, fill: '#E39A2D', top: '#F2B854', hs: 24, n: 'Peaches', t: '½ in' },
+  { x: 424, w: 176, h: 300, fill: '#C22B20', top: '#DB5142', hs: 24, n: 'Tomatoes', t: '½ in' }, { x: 638, w: 160, h: 270, fill: '#8A9A2B', top: '#A9B64B', hs: 24, n: 'Pickles', t: '½ in' },
+  { x: 836, w: 176, h: 300, fill: '#4D7A35', top: '#6C9A50', hs: 46, n: 'Green beans', t: '1 in' }, { x: 1050, w: 150, h: 220, fill: '#8A5A3B', top: '#A87857', hs: 52, n: 'Beef', t: '1 to 1 ¼ in' },
+];
+---
+<svg viewBox="0 0 1240 440" role="img" aria-label="Six canning jars showing the headspace each food needs">
+  <rect y="384" width="1240" height="16" fill="#8A6438" /><rect y="400" width="1240" height="8" fill="#5E421F" />
+  {jars.map((j) => { const by = 384, ty = by - j.h, sh = ty + 34, food = sh + j.hs; return (<g>
+    <rect x={j.x + 14} y={ty - 22} width={j.w - 28} height="36" rx="3" fill="#B9BDB9" stroke="#1D3328" stroke-width="3" /><g stroke="#8D938E" stroke-width="2">{Array.from({ length: Math.floor((j.w - 40) / 9) }).map((_, i) => <path d={`M${j.x + 22 + i * 9} ${ty - 12}V${ty + 12}`} />)}</g><rect x={j.x + 18} y={ty - 28} width={j.w - 36} height="9" rx="2" fill="#E7E4D3" stroke="#1D3328" stroke-width="2" />
+    <path d={`M${j.x + 18} ${ty + 14}Q${j.x + 18} ${sh - 6} ${j.x + 6} ${sh + 4}Q${j.x} ${sh + 10} ${j.x} ${sh + 22}V${by - 14}Q${j.x} ${by} ${j.x + 14} ${by}H${j.x + j.w - 14}Q${j.x + j.w} ${by} ${j.x + j.w} ${by - 14}V${sh + 22}Q${j.x + j.w} ${sh + 10} ${j.x + j.w - 6} ${sh + 4}Q${j.x + j.w - 18} ${sh - 6} ${j.x + j.w - 18} ${ty + 14}Z`} fill="#F4F7EE" stroke="#1D3328" stroke-width="3" />
+    <path d={`M${j.x + 5} ${food + 16}H${j.x + j.w - 5}V${by - 14}Q${j.x + j.w - 5} ${by - 5} ${j.x + j.w - 14} ${by - 5}H${j.x + 14}Q${j.x + 5} ${by - 5} ${j.x + 5} ${by - 14}Z`} fill={j.fill} /><rect x={j.x + 5} y={food + 10} width={j.w - 10} height="12" fill={j.top} />
+    <path d={`M${j.x + 16} ${food + 34}V${by - 30}`} stroke="#fff" stroke-opacity=".4" stroke-width="7" stroke-linecap="round" />
+    <path d={`M${j.x + j.w / 2 - 42} ${by - 92}h84v48h-84z`} fill="#FBF7E6" /><text class="dsp" x={j.x + j.w / 2} y={by - 62} text-anchor="middle" font-size={j.n.length > 8 ? 15 : 19} fill="#1D3328">{j.n}</text>
+    <text x={j.x + j.w / 2} y="432" text-anchor="middle" font-size="22" font-weight="600" fill="#A82219">{j.t}</text>
+  </g>); })}
+</svg>

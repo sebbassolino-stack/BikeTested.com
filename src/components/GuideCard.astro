@@ -1,0 +1,28 @@
+---
+import { guidePath, catPath } from '../lib/site.mjs';
+import Motif from './Motif.astro';
+import { site } from '../lib/site.mjs';
+interface Props { entry: any; i?: number }
+const { entry, i = 0 } = Astro.props;
+const d = entry.data;
+const kind = ({ best: 'Best of', compare: 'Comparison', release: 'New release' } as Record<string, string>)[d.kind] ?? 'Buying guide';
+---
+{site.edition ? (
+<a class="gcard" href={guidePath(entry)}>
+  <small>{d.kicker}</small>
+  <h3>{d.title}</h3>
+  <p>{d.description}</p>
+</a>
+) : (
+<a class="card reveal" href={guidePath(entry)}>
+  <div class="cover">
+    <Motif variant="cover" seed={i + entry.id.length} />
+    <span class="cover-kind">{kind}</span>
+    <span class="cover-title">{d.title.split(':')[0]}</span>
+  </div>
+  <div class="card-body">
+    <div class="meta">{d.kicker}</div>
+    <p>{d.description}</p>
+  </div>
+</a>
+)}

@@ -1,0 +1,17 @@
+---
+const cells = Array.from({ length: 35 }).map((_, i) => ({ i, d: i - 1, x: 28 + (i % 7) * 84, y: 92 + Math.floor(i / 7) * 84 }));
+const mark: Record<number, [string, string, string]> = { 8: ['#0A1A3C', 'Skip by', '#fff'], 11: ['#F58220', 'Charge', '#1B1103'], 12: ['#F58220', 'Charge', '#1B1103'], 15: ['#FFFFFF', '', '#0A1A3C'] };
+---
+<svg viewBox="0 0 644 540" role="img" aria-label="A calendar month marking the skip deadline, the renewal charge and the delivery day">
+  <rect x="14" y="14" width="616" height="512" rx="22" fill="#fff" /><path d="M14 74V36A22 22 0 0 1 36 14H608A22 22 0 0 1 630 36V74Z" fill="#0A1A3C" />
+  {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => <text x={70 + i * 84} y="52" text-anchor="middle" font-size="19" font-weight="600" fill="#FFC68A">{d}</text>)}
+  {cells.map((c) => { const day = c.d; if (day < 1 || day > 30) return null; const skipWin = day >= 4 && day <= 7; return (<g>
+    <rect x={c.x + 4} y={c.y + 2} width="76" height="76" rx="10" fill={skipWin ? '#DCE7FF' : day === 8 ? '#0A1A3C' : day === 11 ? '#F58220' : '#F4F6FB'} />
+    <text x={c.x + 14} y={c.y + 26} font-size="17" font-weight="600" fill={day === 8 ? '#fff' : '#0A1A3C'}>{day}</text>
+    {day === 8 && <text x={c.x + 42} y={c.y + 62} text-anchor="middle" font-size="17" font-weight="600" fill="#FFC68A">cutoff</text>}
+    {day === 11 && <text x={c.x + 42} y={c.y + 62} text-anchor="middle" font-size="17" font-weight="600" fill="#1B1103">charge</text>}
+    {day === 15 && <g><path d={`M${c.x + 22} ${c.y + 42}l20 -9l20 9v22l-20 9l-20 -9z`} fill="#F58220" stroke="#0A1A3C" stroke-width="2.500" stroke-linejoin="round" /><path d={`M${c.x + 22} ${c.y + 42}l20 9l20 -9M${c.x + 42} ${c.y + 51}v22`} fill="none" stroke="#0A1A3C" stroke-width="2.500" /></g>}
+    {day === 24 && <text x={c.x + 42} y={c.y + 62} text-anchor="middle" font-size="15" font-weight="600" fill="#0B4FD8">opens</text>}
+  </g>); })}
+  <path d="M30 372H112" stroke="none" />
+</svg>

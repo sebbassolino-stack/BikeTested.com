@@ -1,0 +1,19 @@
+---
+// Amazon links for a guide's picks that carry an ASIN. Renders nothing when none do.
+import { amazonUrl, AMAZON_DISCLOSURE } from '../lib/amazon.mjs';
+const { picks = [] } = Astro.props;
+const rows = picks.filter((r) => r.data.product.amazonAsin);
+---
+{rows.length > 0 && (
+  <div class="amazon-picks">
+    <h3>Also on Amazon</h3>
+    <ul>
+      {rows.map((r) => <li><a href={amazonUrl(r.data.product.amazonAsin)} target="_blank" rel="sponsored nofollow noopener" data-affiliate-out data-brand={r.data.product.brand} data-slug={r.id} data-placement="guide-amazon">{r.data.product.name}: check price on Amazon</a></li>)}
+    </ul>
+  </div>
+)}
+<style>
+  .amazon-picks { margin: 22px 0; }
+  .amazon-picks li { margin: 6px 0; overflow-wrap: anywhere; }
+  .amazon-picks p { font-size: .82rem; color: var(--ink-2); }
+</style>

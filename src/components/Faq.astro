@@ -1,4 +1,17 @@
 ---
-const {items}=Astro.props;
+interface Props { faqs: { q: string; a: string }[]; title?: string }
+const { faqs, title = 'Common questions' } = Astro.props;
 ---
-<section class="faq"><h2>Your questions, answered.</h2>{items.map(([q,a])=><details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</section>
+{faqs.length > 0 && (
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">{title}</h2>
+    <div class="faq">
+      {faqs.map((f, i) => (
+        <details open={i === 0}>
+          <summary><span>{f.q}</span><span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </section>
+)}

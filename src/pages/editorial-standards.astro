@@ -1,0 +1,22 @@
+---
+import StaticPage from '../components/StaticPage.astro';
+import { site } from '../lib/site.mjs';
+---
+<StaticPage title={`Editorial Standards at ${site.name}`} h1="Editorial standards" kicker="How we work" path="/editorial-standards"
+  description={`The rules every ${site.name} page follows: sourcing, independence from brands, how we handle affiliate links, corrections and updates.`}
+  lede={`${site.name} exists to help you buy the right ${site.subject} the first time. These rules apply to every page we publish.`}>
+  <h2>Accuracy first</h2>
+  <p>Specs, sizes, prices and rules come from the primary source: {site.edition ? 'the manufacturer, the retailer\'s own store, or the body that writes the standard.' : 'the manufacturer, the retailer\'s own store, or the sport\'s governing body.'} When sources disagree, we use the manufacturer's current page and note the date we checked it.</p>
+  <h2>We never invent</h2>
+  <p>We do not invent specs, test results, discounts, testimonials or partnerships. A product is called hands-on tested only when we have used it. A brand is called a partner only when we have a signed agreement or an active reader code with them.</p>
+  <h2>Independence</h2>
+  <p>Brands cannot pay for a review, a ranking or a spot in a guide. Partner codes save readers money; they do not decide what we recommend, and a brand without a code can top a list.</p>
+  <h2>Affiliate links</h2>
+  <p>Some links earn us a commission when you buy, at no extra cost to you. Every page with shop links says so. Read the full <a href="/affiliate-disclosure">affiliate disclosure</a>.</p>
+  <h2>Safety</h2>
+  <p>{site.edition ? site.edition.safety : 'Protective gear guidance points to the certification or standard that applies, such as the governing body\'s rule or the lab standard printed on the product. We do not claim any gear prevents injury.'}</p>
+  <h2>Updates and corrections</h2>
+  <p>Every guide and review shows the date it was last updated. We revise pages when a product, price or rule changes, and fix errors as soon as we confirm them. Send corrections to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <h2>How we review</h2>
+  <p>Our <a href="/testing-methodology">testing methodology</a> explains what we check for each product type and how research-based and hands-on pages differ.</p>
+</StaticPage>

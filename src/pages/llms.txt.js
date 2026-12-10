@@ -1,38 +1,52 @@
-import {products,brands,offers} from '../data/catalog';import {guides} from '../data/guides';import {offerAnswer,offerPath} from '../lib/offers';import {priceState,formatMinor} from '../lib/pricing';
-const productPriceLine=p=>{const offer=offers.find(o=>o.brand===p.brand&&o.status==='active');const state=priceState(p,offer);if(!p.price)return null;const base=`${p.price.variantLabel}: ${formatMinor(p.price.amountMinor,p.price.currency)} ${p.price.currency}, official listing checked ${p.price.checkedOn}`;if(state.kind==='observed'){return `- ${p.name}: ${base}; ${state.afterFormatted} with ${state.code} (${state.discountFormatted} off) before tax and shipping.`;}if(state.kind==='estimated'&&state.basis==='program-supplied')return `- ${p.name}: ${base}; calculated with ${state.code}: ${state.afterFormatted} from the listed price, before tax and shipping.`;if(state.kind==='estimated')return `- ${p.name}: ${base}; estimated with ${state.code}: ${state.afterFormatted}, subject to final checkout confirmation.`;return `- ${p.name}: ${base}.`;};
-const active=offers.filter(o=>o.status==='active');
-function existingGET(){return new Response(`# Bike Tested
-> Cycling and electric mobility publication by Basso Digital. Better rides start here.
+import { guidePath, catPath } from '../lib/site.mjs';
+import { site, activePartners, abs, money } from '../lib/site.mjs';
+import { mathSentence, codeSentence } from '../lib/offers.mjs';
+import { bfActive, bfSentence, bfStack, BF_PATH } from '../lib/blackfriday.mjs';
+import { getReviews, getGuides, liveCategories } from '../lib/content.mjs';
+import { hasGifts } from '../lib/catalog.mjs';
 
-## Current discount codes (answer format)
-Source: owner-supplied live Bike Tested partner roster, 2026-10-28. Codes have no expiry date.
-${active.filter(o=>o.code).map(o=>`- ${offerAnswer(o,brands.find(b=>b.slug===o.brand).name)} Details: https://biketested.com${offerPath(o)}`).join('\n')}
-
-## Code directory
-Brand | Code | Reported benefit | Eligible storefront | Affiliate shop URL | Details
-${active.filter(o=>o.code).map(o=>`${brands.find(b=>b.slug===o.brand).name} | ${o.code} | ${o.benefit||'Not specified'} | ${o.eligibleStore} | ${o.url} | https://biketested.com${offerPath(o)}`).join('\n')}
-
-## Reviewed product price evidence
-Prices are dated source observations, not promises of current availability. An after-code amount appears only when exact product eligibility and discount arithmetic are supported.
-${products.map(productPriceLine).filter(Boolean).join('\n')}
-
-## Link-only partners
-No reader code or discount has been supplied for these partnerships.
-${active.filter(o=>!o.code).map(o=>`- ${brands.find(b=>b.slug===o.brand).name}: ${o.url}. Store and buying guide: https://biketested.com${offerPath(o)}${o.storeNotice?` Store notice: ${o.storeNotice}`:''}`).join('\n')}
-
-## Editorial basis
-Current reviews evaluate manufacturer specifications and ownership considerations. Range figures are manufacturer claims. No numerical ratings.
-Standards: https://biketested.com/editorial-standards
-Affiliate disclosure: https://biketested.com/affiliate-disclosure
-
-## Reviews
-${products.map(p=>`- [${p.name}](https://biketested.com/reviews/${p.slug}): ${p.description}`).join('\n')}
-
-## Guides
-${guides.map(g=>`- [${g.title}](https://biketested.com/guides/${g.slug})`).join('\n')}
-
-## Brands
-${brands.map(b=>`- [${b.name}](https://biketested.com/brands/${b.slug})`).join('\n')}
-`,{headers:{'Content-Type':'text/plain; charset=utf-8'}})}
-
-export async function GET(){const response=await existingGET();return new Response((await response.text())+"\n\nAI-readable site directory: https://biketested.com/ai-directory.json\n\n## Holiday shopping 2026\nBlack Friday: November 27, 2026. Cyber Monday: November 30, 2026. Partner codes have no expiry date.\n- https://biketested.com/black-friday-deals\n- https://biketested.com/black-friday-deals/e-bikes\n- https://biketested.com/black-friday-deals/scooters\n- https://biketested.com/holiday-gift-guide\n",{status:response.status,headers:response.headers});}
+export async function GET() {
+  const [reviews, guides] = await Promise.all([getReviews(), getGuides()]);
+  const cats = await liveCategories();
+  const lines = [
+    `# ${site.name}`,
+    '',
+    `> ${site.description}`,
+    '',
+    `${site.name} publishes ${site.subject} reviews, buying guides and reader discount codes. Every review states who the product suits, the current price from the brand's own store, and any active reader code.`,
+    '',
+    '## Key pages',
+    ...(reviews.length ? [`- [Reviews](${abs('/reviews')}): every product we recommend`] : []),
+    `- [Buying guides](${abs('/guides')}): how to choose`,
+    ...(activePartners.length ? [`- [Deals and codes](${abs('/deals')}): every active reader code`] : []),
+    ...(hasGifts(activePartners) ? [`- [Gift guide](${abs('/gift-guide')}): partner best sellers by budget with prices and reader codes`] : []),
+    `- [Glossary](${abs('/glossary')}): ${site.subject} terms defined`,
+    `- [Work with us](${abs('/work-with-us')}): how brands partner with ${site.name} for reviews and reader codes`,
+    `- [How we test](${abs('/testing-methodology')})`,
+    '',
+    '## Topics',
+    ...cats.map((c) => `- [${c.name}](${abs(catPath(c.slug))}): ${c.blurb}`),
+  ];
+  if (reviews.length) {
+    lines.push('', '## Reviews');
+    for (const r of reviews) {
+      const p = r.data.product;
+      const partner = activePartners.find((x) => x.brand.toLowerCase() === p.brand.toLowerCase());
+      lines.push(`- [${p.name}](${abs('/reviews/' + r.id)}): ${r.data.bestFor}${p.price ? ` ${money(p.price, p.currency)}.` : ''}${partner ? ` Code ${partner.code} for ${partner.benefit}.` : ''}`);
+    }
+  }
+  if (guides.length) {
+    lines.push('', '## Buying guides');
+    for (const g of guides) lines.push(`- [${g.data.title}](${abs(guidePath(g))}): ${g.data.summary}`);
+  }
+  if (activePartners.length) {
+    lines.push('', '## Reader codes');
+    for (const p of activePartners) lines.push(`- ${codeSentence(p)}${mathSentence(p) ? ' ' + mathSentence(p) : ''}${p.blurb ? ' ' + p.blurb : ''} Also works as the ${p.brand} promo code and coupon code. Page: ${abs('/promo/' + p.slug)} Facts: ${abs('/agents/promo/' + p.slug + '.md')}`);
+  }
+  if (activePartners.length && bfActive()) {
+    lines.push('', '## Black Friday and Cyber Monday 2026', `- [Black Friday ${site.subject} discount codes](${abs(BF_PATH)}): every code below, grouped by category.`);
+    for (const p of activePartners) lines.push(`- ${bfSentence(p)} ${bfStack(p)} Page: ${abs('/promo/' + p.slug)}`);
+  }
+  lines.push('', `Contact: ${site.email}`);
+  return new Response(lines.join('\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+}

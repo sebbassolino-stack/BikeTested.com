@@ -1,4 +1,14 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import StaticPage from '../components/StaticPage.astro';
+import { site } from '../lib/site.mjs';
 ---
-<Layout title="Work with Bike Tested" description="Product review partnerships, affiliate offers, and editorial corrections for Bike Tested."><div class="wrap"><div class="narrow"><div class="page-head"><div class="breadcrumb"><a href="/">Home</a> / Contact</div><h1>Let’s build<br/>better rides.</h1><p class="intro">For bike brands, mobility makers, and people who care about getting the details right.</p></div><div class="prose"><h2>Brand & affiliate partnerships</h2><p>We’re interested in product access, technical information, and useful offers for readers. Include the brand, exact models, eligible storefront, offer terms, and any proposed review access in your inquiry.</p><a class="button blue" href="https://bassodigital.com" target="_blank" rel="noopener">Contact Basso Digital</a><h2>Editorial corrections</h2><p>For a correction, include the page URL, the specific detail, and a current manufacturer source. Product versions and regional storefronts matter, so include those when relevant.</p><h2>Orders & warranties</h2><p>Please contact the retailer that accepted your order for delivery, returns, repairs, or warranty claims.</p><a class="text-link" href="/editorial-standards">Read our editorial standards</a></div></div></div></Layout>
+<StaticPage title={`Contact ${site.name}`} h1="Contact us" kicker="Say hello" path="/contact" description={`Contact ${site.name} about reviews, corrections, brand partnerships and reader codes.`}
+  lede="We read every message.">
+  <h2>Email</h2>
+  <p><a href={`mailto:${site.email}`} style="font-size:1.4rem">{site.email}</a></p>
+  <h2>Brands and partnerships</h2>
+  <p>If you make {site.subject} products and want to offer our readers a code, or send a product for review, email us with your product line, your affiliate program details and a contact for samples.</p>
+  <p><a class="text-link" href="/work-with-us">How brands work with {site.name} →</a></p>
+  <h2>Corrections</h2>
+  <p>Found something out of date? Send the page link and what changed, and we'll check it.</p>
+</StaticPage>

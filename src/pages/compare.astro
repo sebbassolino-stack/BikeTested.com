@@ -1,0 +1,8 @@
+---
+import KindList from '../components/KindList.astro';
+import { site } from '../lib/site.mjs';
+---
+<KindList kind="compare" path="/compare" name="Compare" title={`${site.subjectTitle} Comparisons: Head to Head`} kicker="Head to head"
+  description={`Side-by-side ${site.subject} comparisons from ${site.name}: the specs, rules and fit differences that decide which one you should buy.`}
+  h1="Compare before you choose" lede="Two options, one table, a clear call: which suits whom, and why. Built from published specs and rulebooks."
+  empty={`Our first comparisons are in progress. Start with the <a href="/guides">buying guides</a>.`} />

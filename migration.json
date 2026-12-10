@@ -1,0 +1,14 @@
+{
+  "site": "Bike Tested",
+  "domain": "biketested.com",
+  "migratedOn": "2026-12-10",
+  "routes": {
+    "kindDirs": {
+      "compare": "/compare",
+      "best": "/best"
+    },
+    "categoryBase": "/category",
+    "brandHubs": true
+  },
+  "extras": null
+}

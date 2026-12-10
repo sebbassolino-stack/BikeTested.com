@@ -1,4 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Motif from '../components/Motif.astro';
 ---
-<Layout title="Page not found"><div class="error-page"><span class="kicker">404 / A small detour</span><h1>Let’s get you<br/>back on track.</h1><p>This page isn’t on our route.</p><a href="/" class="button blue">Back to Bike Tested</a></div></Layout>
+<Layout title="Page not found" description="This page moved or never existed. Start from our reviews, buying guides or reader codes." path="/404" noindex>
+  <section class="hero"><div class="wrap hero-grid">
+    <div><div class="kicker">404</div><h1>Lost the thread?</h1><p class="lede">This page moved or never existed. Try one of these instead.</p>
+      <div class="hero-ctas"><a class="btn btn-accent" href="/reviews">Browse reviews</a><a class="btn btn-ghost" href="/guides">Buying guides</a><a class="btn btn-ghost" href="/search">Search</a></div></div>
+    <div class="hero-art"><Motif /></div>
+  </div></section>
+</Layout>

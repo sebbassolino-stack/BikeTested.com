@@ -1,0 +1,7 @@
+---
+interface Props { code: string; brand: string; slug?: string; placement: string; class?: string }
+const { code, brand, slug = '', placement, class: cls = '' } = Astro.props;
+---
+<button type="button" class={`code-pill ${cls}`} data-copy-code={code} data-brand={brand} data-slug={slug} data-placement={placement} aria-label={`Copy code ${code}`}>
+  <span>{code}</span><span class="cp-act">Copy code</span>
+</button>

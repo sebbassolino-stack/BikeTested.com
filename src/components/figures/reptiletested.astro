@@ -1,0 +1,21 @@
+<svg viewBox="0 0 640 520" role="img" aria-label="Cross-section of a reptile enclosure with a basking lamp, UVB tube, thermostat probe, hides and a temperature gradient">
+  <rect x="20" y="64" width="600" height="352" rx="6" fill="#23301A" stroke="#4A5A3A" stroke-width="6" />
+  <path d="M190 70L60 340H330Z" fill="#F5B233" fill-opacity=".2" /><path d="M190 70L110 340H280Z" fill="#F5B233" fill-opacity=".22" />
+  <g fill="#8CC4FF" fill-opacity=".14"><path d="M96 76H372L420 330H60Z" /></g>
+  <!-- fixtures -->
+  <path d="M150 44h80l14 40h-108z" fill="#39412F" stroke="#EEF4E4" stroke-width="2.500" /><path d="M160 84q30 34 60 0z" fill="#FFD77A" /><rect x="252" y="76" width="150" height="14" rx="7" fill="#CFE6FF" stroke="#EEF4E4" stroke-width="2" /><rect x="242" y="66" width="170" height="10" fill="#39412F" stroke="#EEF4E4" stroke-width="2" />
+  <g stroke="#EEF4E4" stroke-opacity=".7" stroke-width="2" fill="none"><path d="M136 92Q190 138 244 92M136 92H244M154 92V106M172 92V114M190 92V117M208 92V114M226 92V106" /></g>
+  <!-- substrate -->
+  <path d="M24 352Q160 330 300 350T616 344V412H24Z" fill="#7A5230" /><path d="M24 380Q200 366 340 384T616 376V412H24Z" fill="#5C3B20" /><g fill="#9A6F46">{Array.from({ length: 70 }).map((_, i) => <circle cx={34 + ((i * 83) % 572)} cy={362 + ((i * 29) % 44)} r={1.500 + (i % 3)} />)}</g>
+  <!-- basking rock + lizard -->
+  <path d="M92 352Q96 296 150 290H240Q292 296 296 352Z" fill="#A08A6A" stroke="#5E4D35" stroke-width="3" /><path d="M150 352q0-34 34-34t34 34z" fill="#2B2114" />
+  <g fill="#E8B23C" stroke="#5B3D0C" stroke-width="2.500" stroke-linejoin="round"><path d="M120 286Q96 292 70 322Q104 298 128 298Q170 300 206 292Q222 304 232 300L222 288Q240 284 252 272Q272 270 280 256Q272 242 254 246Q240 246 228 262Q176 258 148 268Q130 274 120 286Z" /><path d="M140 296l-10 14l-12 0M206 290l10 16l12 0" fill="none" stroke-width="6" stroke="#E8B23C" /></g><circle cx="262" cy="254" r="3.500" fill="#1A1206" />{[150, 168, 186, 204].map((x, i) => <circle cx={x} cy={278 - i * 2} r="4" fill="#5B3D0C" />)}
+  <!-- cool side -->
+  <path d="M440 348Q444 300 500 298Q556 300 560 348Z" fill="#6C7A58" stroke="#3B4630" stroke-width="3" /><path d="M476 348q0-28 24-28t24 28z" fill="#10160A" /><g fill="#5FA02A"><path d="M590 346q-6-60 4-120q10 60 6 120z" /><path d="M596 300q-30-14-36-50q32 14 38 44zM598 280q18-20 18-54q-20 18-22 48z" /></g><path d="M360 352q4-18 36-18t36 18z" fill="#6FA9C9" stroke="#3B4630" stroke-width="3" />
+  <path d="M320 344Q360 250 440 220L520 236" fill="none" stroke="#6B4A2B" stroke-width="14" stroke-linecap="round" />
+  <!-- probes -->
+  <path d="M244 286V210H40V30" fill="none" stroke="#A0D636" stroke-width="3" /><circle cx="244" cy="288" r="6" fill="#A0D636" /><rect x="22" y="8" width="112" height="40" rx="5" fill="#0D1408" stroke="#A0D636" stroke-width="2.500" /><text x="78" y="34" text-anchor="middle" font-size="17" font-weight="600" fill="#A0D636">thermostat</text><path d="M134 28H168V44" fill="none" stroke="#A0D636" stroke-width="3" />
+  <path d="M582 300V24H540" fill="none" stroke="#8CC4FF" stroke-width="3" /><circle cx="582" cy="302" r="6" fill="#8CC4FF" /><rect x="430" y="4" width="112" height="40" rx="5" fill="#0D1408" stroke="#8CC4FF" stroke-width="2.500" /><text x="486" y="30" text-anchor="middle" font-size="17" font-weight="600" fill="#8CC4FF">cool end</text>
+  <!-- scale -->
+  <g>{Array.from({ length: 12 }).map((_, i) => <rect x={20 + i * 50} y="440" width="50" height="20" fill={['#E4572E', '#EA6F2B', '#F08A2B', '#F5A333', '#F5B233', '#D9BE45', '#A9BF5A', '#7DB36F', '#5FA58A', '#4F97A3', '#4688B2', '#3F79BD'][i]} />)}</g><g font-size="19" font-weight="600" fill="#EEF4E4"><text x="20" y="490">Warm end: heat and UVB</text><text x="620" y="490" text-anchor="end">Cool end: shade</text></g>
+</svg>

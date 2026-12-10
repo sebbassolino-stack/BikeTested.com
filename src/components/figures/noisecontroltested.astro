@@ -1,0 +1,14 @@
+---
+const bar = (i: number) => 30 + 150 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37 + 1)) + 26 * Math.abs(Math.sin(i * 2.3));
+---
+<svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A loud sound wave meeting a layered wall and leaving as a faint one">
+  <rect width="1440" height="420" fill="#081226" />
+  <path d="M0 210H1440" stroke="#1B2B4A" stroke-width="2" />
+  <g fill="#EAF2F5">{Array.from({ length: 42 }).map((_, i) => { const h = bar(i); return <rect x={18 + i * 14} y={210 - h} width="7" height={h * 2} rx="3.500" fill-opacity={0.55 + (i % 5) * 0.09} />; })}</g>
+  <!-- wall -->
+  <g><rect x="628" y="0" width="26" height="420" fill="#D8DEE6" /><rect x="654" y="0" width="7" height="420" fill="#3FD6B0" /><rect x="661" y="0" width="26" height="420" fill="#C3CCD7" />
+    <rect x="687" y="0" width="90" height="420" fill="#4A4333" /><g stroke="#7C7053" stroke-width="3" fill="none">{Array.from({ length: 15 }).map((_, i) => <path d={`M687 ${i * 30 - 6}q22 24 45 0t45 0`} />)}</g><g stroke="#63583F" stroke-width="2" fill="none">{Array.from({ length: 15 }).map((_, i) => <path d={`M687 ${i * 30 + 10}q22-20 45 0t45 0`} />)}</g>
+    {[40, 200, 360].map((y) => <path d={`M777 ${y}h6l8 14h14v10h-18l-10 -12z`} fill="#8FA2B8" />)}<rect x="805" y="0" width="26" height="420" fill="#D8DEE6" /></g>
+  <g fill="#3FD6B0">{Array.from({ length: 40 }).map((_, i) => { const h = bar(i) * 0.1 + 2; return <rect x={852 + i * 14} y={210 - h} width="7" height={h * 2} rx="3.500" fill-opacity={Math.max(0.15, 0.8 - i * 0.017)} />; })}</g>
+  <g class="lbl" font-size="18" font-weight="500" fill="#EAF2F5"><g stroke="#EAF2F5" stroke-opacity=".5" fill="none"><path d="M657 40H900" /><path d="M732 96H900" /><path d="M794 354H900" /><path d="M818 310H900" /></g><text x="912" y="46">Two layers of drywall, damping compound between</text><text x="912" y="102">Cavity filled with mineral wool</text><text x="912" y="316">Single layer, sealed at every edge</text><text x="912" y="360">Resilient channel</text></g>
+</svg>

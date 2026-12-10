@@ -1,0 +1,12 @@
+<svg viewBox="0 0 640 540" role="img" aria-label="Front and back of a team jersey with the crest, number and name positions marked">
+  <rect width="640" height="540" fill="#0A1A35" /><g stroke="#fff" stroke-opacity=".16" stroke-width="2" fill="none"><path d="M320 0V540M0 270H640" /><circle cx="320" cy="270" r="96" /><path d="M0 150H76V390H0M640 150H564V390H640" /></g>
+  {[{ x: 0, back: false }, { x: 310, back: true }].map((j) => (<g transform={`translate(${j.x} 0)`}>
+    <path d="M110 96L40 136L14 236L72 256L84 220V444H246V220L258 256L316 236L290 136L220 96Q206 120 165 120Q124 120 110 96Z" fill="#fff" stroke="#0A1A35" stroke-width="3" />
+    <path d="M110 96Q124 120 165 120Q206 120 220 96L208 92Q196 104 165 104Q134 104 122 92Z" fill="#C8161E" /><path d="M18 220L76 240L72 256L14 236ZM312 220L254 240L258 256L316 236Z" fill="#C8161E" /><path d="M84 220V444H98V190ZM246 220V444H232V190Z" fill="#C8161E" />
+    {!j.back && <g><path d="M118 152h40v22q0 22-20 32q-20-10-20-32z" fill="#1667C2" stroke="#0A1A35" stroke-width="2" /><path d="M126 172l9 9l16-18" fill="none" stroke="#fff" stroke-width="5" /></g>}
+    {j.back && <text class="dsp" x="165" y="172" text-anchor="middle" font-size="32" font-weight="800" fill="#0A1A35" letter-spacing="2">RIVERA</text>}
+    <text class="dsp" x="165" y={j.back ? 312 : 320} text-anchor="middle" font-size={j.back ? 132 : 92} font-weight="800" fill="#0A1A35">23</text>
+  </g>))}
+  <g stroke="#FFC233" stroke-width="2.500" fill="none"><path d="M276 254V320M268 254H284M268 320H284" /><path d="M580 218V312M572 218H588M572 312H588" /><path d="M392 130H558" stroke-dasharray="5 5" /></g>
+  <g font-size="18" font-weight="600" fill="#fff" text-anchor="middle"><text x="165" y="488">Front: crest and number</text><text x="475" y="488">Back: name and number</text><text x="165" y="514" font-size="16" fill="#9FC4F0">Vector art, two colors</text><text x="475" y="514" font-size="16" fill="#9FC4F0">Roster checked by a parent</text></g>
+</svg>

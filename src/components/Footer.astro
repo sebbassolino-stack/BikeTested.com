@@ -1,0 +1,64 @@
+---
+import { guidePath, catPath } from '../lib/site.mjs';
+import { site, activePartners } from '../lib/site.mjs';
+import { getGuides, getReviews, liveCategories } from '../lib/content.mjs';
+import { brands } from '../data/brands.mjs';
+import { hasGifts } from '../lib/catalog.mjs';
+const kinds = new Set((await getGuides()).map((g) => g.data.kind));
+const year = new Date().getUTCFullYear();
+const cats = await liveCategories();
+const hasReviews = (await getReviews()).length > 0;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        {site.logo.footerMarkOnly ? (
+          <div class="foot-brand"><img src={site.logo.footer} alt="" width={site.logo.fw} height={site.logo.fh} loading="lazy" /><span>{site.name}</span></div>
+        ) : (
+          <img src={site.logo.footer} alt={site.name} width={site.logo.fw} height={site.logo.fh} loading="lazy" />
+        )}
+        <p>{site.description}</p>
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          {hasReviews && <li><a href="/reviews">Reviews</a></li>}
+          <li><a href="/guides">Buying guides</a></li>
+          {activePartners.length > 0 && <li><a href="/deals">Deals &amp; codes</a></li>}
+          {kinds.has('best') && <li><a href="/best">Best of</a></li>}
+          {kinds.has('compare') && <li><a href="/compare">Comparisons</a></li>}
+          {kinds.has('release') && <li><a href="/new-releases">New releases</a></li>}
+          {brands.length > 0 && <li><a href="/brands">Brands</a></li>}
+          {hasGifts(activePartners) && <li><a href="/gift-guide">Gift guide {year}</a></li>}
+          <li><a href="/glossary">Glossary</a></li>
+          <li><a href="/search">Search</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Topics</h4>
+        <ul>{cats.map((c) => <li><a href={catPath(c.slug)}>{c.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/testing-methodology">{site.edition && !hasReviews ? 'Our method' : 'How we test'}</a></li>
+          <li><a href="/editorial-standards">Editorial standards</a></li>
+          <li><a href="/affiliate-disclosure">Affiliate disclosure</a></li>
+          <li><a href="/work-with-us">Work with us</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-big" aria-hidden="true">{site.name}</div>
+    {site.notice && <p class="foot-notice">{site.notice}</p>}
+    <div class="foot-bottom">
+      <span>© {year} {site.name}. {site.tagline}</span>
+      <span>We may earn a commission when you buy through our links, at no extra cost to you.</span>
+    </div>
+  </div>
+</footer>

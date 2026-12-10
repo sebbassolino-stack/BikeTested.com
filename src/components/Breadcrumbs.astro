@@ -1,0 +1,7 @@
+---
+interface Props { items: [string, string][] }
+const { items } = Astro.props;
+---
+<ol class="crumbs">
+  {items.map(([name, href], i) => <li>{i < items.length - 1 ? <a href={href}>{name}</a> : <span aria-current="page">{name}</span>}</li>)}
+</ol>

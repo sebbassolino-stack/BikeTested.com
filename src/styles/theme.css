@@ -1,0 +1,13 @@
+/* Bike Tested brand tokens (migrated from the original site) */
+:root {
+  color-scheme: light;
+  --paper: #FFFFFF; --paper-2: #F3F5F4; --ink: #101B20; --ink-2: #5D666A;
+  --line: color-mix(in oklab, #101B20 12%, transparent); --line-strong: color-mix(in oklab, #101B20 24%, transparent);
+  --accent: #006CE5; --accent-ink: #FFFFFF; --accent-text: #0060CC;
+  --accent-2: #B7F400; --accent-3: #101B20;
+  --deep-2: #0A1215; --deep: #101B20; --deep-ink: #F3F5F4; --media-bg: #F3F5F4;
+  --radius: 0px; --radius-lg: 0px;
+  --font-display: 'DM Sans Variable', Arial, sans-serif; --font-body: 'DM Sans Variable', Arial, sans-serif;
+  --display-weight: 750; --display-tracking: -0.04em; --display-style: normal;
+  --display-case: none; --logo-h: 34px;
+}

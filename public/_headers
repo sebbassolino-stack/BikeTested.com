@@ -1,11 +1,35 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-/images/*
-  Cache-Control: public, max-age=604800
-/pagefind/*
-  Cache-Control: public, max-age=3600
+  X-Frame-Options: SAMEORIGIN
+
 /
-  Link: </llms.txt>; rel="alternate"; type="text/plain", </agent.json>; rel="describedby"; type="application/json"
+  Link: </llms.txt>; rel="alternate"; type="text/plain", </ai-directory.json>; rel="alternate"; type="application/json"
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=2592000
+
+/brand/*
+  Cache-Control: public, max-age=2592000
+
+/agents/*
+  X-Robots-Tag: noindex
+  Content-Type: text/markdown; charset=utf-8
+
+# Feeds and AI text files are for readers and agents, not search results (no canonical tag possible:
+# Search Console reported them as "Duplicate without user-selected canonical").
+/rss.xml
+  X-Robots-Tag: noindex
+
+/llms.txt
+  X-Robots-Tag: noindex
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

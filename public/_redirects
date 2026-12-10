@@ -1,2 +1,9 @@
+/how-we-review /testing-methodology 301
+/promo /deals 301
+# Kept from the original site
 /promo-codes /deals 301
 /discount-codes /deals 301
+# Migration 301s (old URL to factory URL)
+/black-friday-deals/e-bikes /black-friday-deals 301
+/black-friday-deals/scooters /black-friday-deals 301
+/holiday-gift-guide /best 301

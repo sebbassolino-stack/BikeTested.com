@@ -1,13 +1,55 @@
 ---
-// Calendar edition for promo titles (build month, New York); the monthly rebuild rolls it over. Not a verification date.
-const editionMonth = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/New_York' });
-import Layout from '../layouts/Layout.astro';import OfferBox from '../components/OfferBox.astro';import Faq from '../components/Faq.astro';import {offers,categories} from '../data/catalog';import {faqSchema} from '../lib/offers';
+import Layout from '../layouts/Layout.astro';
 import PaidLinks from '../components/PaidLinks.astro';
-const active=offers.filter(o=>o.status==='active');const coded=active.filter(o=>o.code);const linkOnly=active.filter(o=>!o.code);
-const faq=[['How do Bike Tested discount codes work?','Copy the exact code from the brand’s offer page, open its partner store link and enter the code at checkout.'],['Do all affiliate links include a discount?','No. Some partners supplied a reader code; others supplied an affiliate link only. A link-only partnership does not establish an automatic saving.'],['Have these codes been checked on specific products?','Some offer pages record code acceptance for one exact model and variant. That observation does not establish a completed order or broader eligibility. Each offer page separates the reported benefit from unspecified eligibility, stacking and expiry terms.']];
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CodePill from '../components/CodePill.astro';
+import ShopButton from '../components/ShopButton.astro';
+import { site, activePartners, linkPartners, edition } from '../lib/site.mjs';
+import { breadcrumbs } from '../lib/schema.mjs';
+import { hasGifts } from '../lib/catalog.mjs';
+const month = edition();
+const sorted = [...activePartners].sort((a, b) => (b.top ? 1 : 0) - (a.top ? 1 : 0) || a.brand.localeCompare(b.brand));
+const links = [...linkPartners].sort((a, b) => a.brand.localeCompare(b.brand));
 ---
-<Layout title={`E-bike & scooter discount codes and partner offers (${editionMonth})`} description={`${coded.length} reader codes and ${linkOnly.length} link-only partners for electric bikes, scooters, cycling gear and more. Copy the exact code and check the storefront and terms.`} schema={[faqSchema(faq)]}>
-<div class="wrap"><div class="page-head offers-head"><div><div class="breadcrumb"><a href="/">Home</a> / Offers & codes</div><span class="kicker">The Bike Tested partner directory</span><h1>A better ride.<br/>A considered buy.</h1><PaidLinks /><p><a href="/black-friday-deals">Compare these partner codes for Black Friday and Cyber Monday</a></p><p class="intro">Reader codes, useful buying advice and a direct route to our partner stores.</p></div><div class="offer-stat"><strong>{coded.length}</strong><span>reader codes</span><strong>{linkOnly.length}</strong><span>link-only partners</span></div></div>
-<p class="offer-source">Partner roster supplied <time datetime="2026-10-28">October 28, 2026</time>. Reported discounts are identified on each page; eligibility and code acceptance are specific to the merchant’s product configuration. We may earn a commission on qualifying purchases.</p>
-<div class="partner-controls"><label>Find a brand<input type="search" id="partner-search" placeholder="Brand name or code" autocomplete="off"/></label><label>Offer type<select id="partner-type"><option value="all">All partners</option><option value="code">Reader codes</option><option value="link">Partner links only</option></select></label><label>Explore<select id="partner-category"><option value="all">All categories</option>{categories.filter(c=>active.some(o=>o.category===c.slug)).map(c=><option value={c.slug}>{c.name}</option>)}<option value="rc-equipment">FPV & RC equipment</option></select></label></div>
-<p class="note" id="partner-count" role="status" aria-live="polite">{active.length} partners</p><div class="brand-grid partner-grid">{active.map(o=><OfferBox offer={o}/>)}</div><p class="offer-note" id="partner-empty" hidden>No partners match these filters. Try another name or choose all categories.</p><div class="narrow section"><Faq items={faq}/><p class="note">Looking for an editorial review? <a href="/reviews">Explore our published reviews</a> or <a href="/guides">start with a buying guide</a>.</p></div></div></Layout>
+<Layout title={`${site.subjectTitle} Discount Codes (${month})`} description={`Every active ${site.name} reader code for ${site.subject} brands in one place. Tap to copy, shop, and paste at checkout.`} path="/deals"
+  schema={[breadcrumbs([['Home', '/'], ['Deals & codes', '/deals']])]} noindex={sorted.length + links.length === 0}>
+  <header class="page-head"><div class="wrap">
+    <Breadcrumbs items={[['Home', '/'], ['Deals & codes', '/deals']]} />
+    <div class="kicker">{month}</div>
+    <h1>{site.subjectTitle} discount codes</h1>
+    <p class="lede">Tap a code to copy it, shop through the link, then paste it at checkout.</p>
+    {hasGifts(activePartners) && <p><a class="text-link" href="/gift-guide">Gift guide {new Date().getUTCFullYear()}: best sellers by budget, with these codes →</a></p>}
+  </div></header>
+  <div class="wrap section-tight">
+    {sorted.length + links.length === 0 && <div class="empty">Reader codes are being added. Check back soon.</div>}
+    {sorted.length + links.length > 0 && (
+      <div class="deal-grid">
+        {sorted.map((p) => (
+          <article class="deal-card">
+            <a class="dc-brand" href={`/promo/${p.slug}`}>{p.brand}</a>
+            <span class="dc-benefit">{p.benefit}</span>
+            {p.blurb && <p class="dc-blurb">{p.blurb}</p>}
+            <CodePill code={p.code} brand={p.brand} slug={p.slug} placement="deals-grid" class="code-inline" />
+            <div class="dc-actions">
+              <ShopButton href={p.url} brand={p.brand} placement="deals-grid" label="Shop" variant="dark" code={p.code} />
+              <a class="dc-more" href={`/promo/${p.slug}`}>Code details →</a>
+            </div>
+          </article>
+        ))}
+        {links.map((p) => (
+          <article class="deal-card">
+            <a class="dc-brand" href={`/promo/${p.slug}`}>{p.brand}</a>
+            <span class="dc-benefit">{p.benefit && /\d/.test(p.benefit) ? p.benefit : 'Partner link'}</span>
+            {p.blurb && <p class="dc-blurb">{p.blurb}</p>}
+            <span class="code-pill code-inline code-none" data-no-code>No code needed</span>
+            <div class="dc-actions">
+              <ShopButton href={p.url} brand={p.brand} placement="deals-grid" label="Shop" variant="dark" />
+              <a class="dc-more" href={`/promo/${p.slug}`}>Details →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+  </div>
+  <PaidLinks all />
+</Layout>

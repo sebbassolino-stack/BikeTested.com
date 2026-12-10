@@ -1,0 +1,651 @@
+{
+  "/images/pace-5.webp": {
+    "w": 1146,
+    "h": 680,
+    "cut": true
+  },
+  "/images/roadster-v3.webp": {
+    "w": 1144,
+    "h": 676,
+    "cut": true
+  },
+  "/images/xpress2.webp": {
+    "w": 1080,
+    "h": 780,
+    "cut": true
+  },
+  "/images/products/mooncool-tk2-folding-electric-trike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/ausom-gosoul-2-electric-scooter.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/cycplus-as2-pro-max-tiny-e-pump.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/finbike-eb8-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/hiknight-h2pro-off-road-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/hiknight-gtx2-electric-dirt-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/ekx-x21-max-electric-dirt-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/leoout-t85-electric-scooter.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/voltrover-m5-electric-dirt-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/young-electric-tire-press-2-ebike-rack.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/gebike-g01-compact-folding-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/gebike-g03-city-commuter-ebike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/ancheer-hummer-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/burchda-u8-step-thru-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/eunorau-meta275-2-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/gyroor-c5-electric-trike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/hycline-code-bones-fat-tire-set.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/hiboy-ex11-full-suspension-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/hiboy-ex6f-foldable-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/tomofree-t1max-folding-ebike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/tomofree-r700-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/zwheel-d3-d-electric-scooter.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/happyrun-g300-se-ultra-electric-dirt-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/eskute-nova-rr-5500w-electric-dirt-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/actbest-cozy-wide-tire-step-through-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/actbest-striker-max-awd-moped-ebike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/lankeleisi-mg740plus-dual-motor-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/cycplus-as2-ultra-tiny-e-pump.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/cycplus-a8-electric-air-pump.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/cycplus-t7-smart-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/eahora-m1ps-ironbone-horse.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/mooncool-tk2-pro-electric-trike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/mooncool-ft1-fat-tire-electric-trike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/mooncool-pop-folding-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/cycplus-r200-smart-trainer.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/ausom-l2-max-dual-electric-scooter.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/ausom-k20-pro-dual-motor-electric-scooter.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/young-electric-e-scout-pro-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/eunorau-urus-2-electric-mountain-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/eunorau-s1-electric-dirt-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/gebike-gt20-fat-tire-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/gebike-g02-hybrid-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/cycplus-a4-mini-electric-air-pump.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/mooncool-tk-pro-electric-trike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/ancheer-streetrider-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/hiboy-s2-pro-electric-scooter.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/actbest-summit-plus-full-suspension-fat-tire-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/happyrun-g100-pro-6000w-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/lankeleisi-x3000-max-dual-motor-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/eunorau-new-trike-2-electric-trike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/gyroor-c2-max-electric-scooter-with-seat-and-baskets.webp": {
+    "w": 1200,
+    "h": 1058,
+    "cut": true
+  },
+  "/images/products/cycplus-t2-bldc-direct-drive-smart-trainer.webp": {
+    "w": 728,
+    "h": 1241,
+    "cut": true
+  },
+  "/images/products/ecarpat-velostride-700x35c-hybrid-bike.webp": {
+    "w": 1200,
+    "h": 1051,
+    "cut": true
+  },
+  "/images/products/zukka-blaze-27-5-mountain-bike.webp": {
+    "w": 1200,
+    "h": 965,
+    "cut": true
+  },
+  "/images/products/kiapalno-iii-26-mountain-bike.webp": {
+    "w": 1200,
+    "h": 1106,
+    "cut": true
+  },
+  "/images/products/ecarpat-corex-26-full-suspension-mountain-bike.webp": {
+    "w": 1200,
+    "h": 1242,
+    "cut": true
+  },
+  "/images/products/ecarpat-elecony-24x4-fat-tire-bike.webp": {
+    "w": 1200,
+    "h": 1242,
+    "cut": true
+  },
+  "/images/products/zukka-crossroll-20-folding-bike.webp": {
+    "w": 1200,
+    "h": 1190,
+    "cut": true
+  },
+  "/images/products/gyroor-round-rearview-mirrors-e-bike-scooter.webp": {
+    "w": 1200,
+    "h": 1311,
+    "cut": true
+  },
+  "/images/products/gyroor-electric-scooter-handlebar-bag.webp": {
+    "w": 1200,
+    "h": 977,
+    "cut": true
+  },
+  "/images/products/gyroor-waterproof-e-bike-scooter-cover.webp": {
+    "w": 1200,
+    "h": 1094,
+    "cut": true
+  },
+  "/images/products/gyroor-folding-scooter-lock.webp": {
+    "w": 1200,
+    "h": 1274,
+    "cut": true
+  },
+  "/images/products/gyroor-cycling-sunglasses-5-lens-set.webp": {
+    "w": 1200,
+    "h": 784,
+    "cut": true
+  },
+  "/images/products/gyroor-led-safety-light-2-pack-red.webp": {
+    "w": 1200,
+    "h": 1232,
+    "cut": true
+  },
+  "/images/products/gyroor-usb-rechargeable-headlight-and-taillight-set.webp": {
+    "w": 1200,
+    "h": 1018,
+    "cut": true
+  },
+  "/images/products/gyroor-turn-signals-for-e-bike-scooter.webp": {
+    "w": 1200,
+    "h": 805,
+    "cut": true
+  },
+  "/images/products/gyroor-electronic-scooter-horn-black.webp": {
+    "w": 1200,
+    "h": 1270,
+    "cut": true
+  },
+  "/images/products/gyroor-anti-theft-alarm-for-scooters-and-e-bikes.webp": {
+    "w": 1200,
+    "h": 1334,
+    "cut": true
+  },
+  "/images/products/gyroor-combination-bike-chain-lock-2-6-ft.webp": {
+    "w": 1200,
+    "h": 1153,
+    "cut": true
+  },
+  "/images/products/gyroor-waterproof-handlebar-bag-2-4l.webp": {
+    "w": 1200,
+    "h": 980,
+    "cut": true
+  },
+  "/images/products/ecarpat-xr1-26-mountain-bike.webp": {
+    "w": 1200,
+    "h": 1097,
+    "cut": true
+  },
+  "/images/products/ecarpat-cirle-wind-20-kids-bike.webp": {
+    "w": 1200,
+    "h": 1227,
+    "cut": true
+  },
+  "/images/products/ecarpat-arena-20x4-kids-fat-tire-bike.webp": {
+    "w": 1200,
+    "h": 1039,
+    "cut": true
+  },
+  "/images/products/ecarpat-rock-rod-26-youth-mountain-bike.webp": {
+    "w": 1200,
+    "h": 1079,
+    "cut": true
+  },
+  "/images/products/gyroor-adult-e-bike-scooter-helmet-black-medium.webp": {
+    "w": 1142,
+    "h": 1269,
+    "cut": true
+  },
+  "/images/products/gyroor-youth-helmet-black-52-56cm.webp": {
+    "w": 1200,
+    "h": 1433,
+    "cut": true
+  },
+  "/images/products/gyroor-touchscreen-gloves-for-ebike-escooter-large.webp": {
+    "w": 1200,
+    "h": 1230,
+    "cut": true
+  },
+  "/images/products/gyroor-phone-mount-holder-1s-lock-release.webp": {
+    "w": 1200,
+    "h": 1327,
+    "cut": true
+  },
+  "/images/products/gyroor-led-light-strips-for-scooter-green.webp": {
+    "w": 1200,
+    "h": 775,
+    "cut": true
+  },
+  "/images/products/gyroor-repair-tool-kit-for-e-scooters-and-e-bikes.webp": {
+    "w": 1200,
+    "h": 1013,
+    "cut": true
+  },
+  "/images/products/gyroor-cargo-net-for-electric-scooter.webp": {
+    "w": 1200,
+    "h": 822,
+    "cut": true
+  },
+  "/images/products/gyroor-360-rotation-cup-holder-for-e-bike-scooter.webp": {
+    "w": 1200,
+    "h": 1655,
+    "cut": true
+  },
+  "/images/products/finbike-m50-electric-bike.webp": {
+    "w": 1584,
+    "h": 1565,
+    "cut": true
+  },
+  "/images/products/finbike-w3-commuter-electric-scooter.webp": {
+    "w": 739,
+    "h": 955,
+    "cut": true
+  },
+  "/images/products/touroll-s3-folding-fat-tire-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/touroll-urbano-3-mid-drive-electric-bike-cutout.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/touroll-u2-pro-mountain-electric-bike.webp": {
+    "w": 1472,
+    "h": 1140,
+    "cut": true
+  },
+  "/images/products/coospo-bc107-gps-bike-computer.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/coospo-realroad-cs600-gps-bike-computer.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/the-beam-corky-urban-bike-mirror.webp": {
+    "w": 1600,
+    "h": 1202,
+    "cut": true
+  },
+  "/images/products/dispatch-carbon-fiber-bicycle-headset-cap.webp": {
+    "w": 1173,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/amyet-v9-g60-electric-bike-black.webp": {
+    "w": 1166,
+    "h": 1298,
+    "cut": true
+  },
+  "/images/products/vipcoo-h3-electric-dirt-bike.webp": {
+    "w": 1441,
+    "h": 978,
+    "cut": true
+  },
+  "/images/products/the-beam-corky-x-sunglasses-mirror.jpg": {
+    "w": 3024,
+    "h": 3024
+  },
+  "/images/products/eleglide-t1-step-thru-trekking-electric-bike.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/joyor-c10e-electric-scooter.webp": {
+    "w": 540,
+    "h": 540,
+    "cut": true
+  },
+  "/images/products/engwe-p275-se-grey.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/ghostcat-f3x-class-2-blackout.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  },
+  "/images/products/ekx-gts-x22-electric-dirt-bike.webp": {
+    "w": 900,
+    "h": 808,
+    "cut": true
+  },
+  "/images/products/engwe-o20-boost-electric-bike.webp": {
+    "w": 837,
+    "h": 908,
+    "cut": true
+  },
+  "/images/products/engwe-zip-folding-electric-bike.webp": {
+    "w": 803,
+    "h": 816,
+    "cut": true
+  },
+  "/images/products/engwe-l20-3-0-boost-electric-bike.webp": {
+    "w": 946,
+    "h": 940,
+    "cut": true
+  },
+  "/images/products/ghostcat-f4x-electric-bike.webp": {
+    "w": 1161,
+    "h": 1042,
+    "cut": true
+  },
+  "/images/products/ghostcat-saber-s1-electric-bike.webp": {
+    "w": 1145,
+    "h": 994,
+    "cut": true
+  },
+  "/images/products/engwe-engine-pro-3-0-boost-uk.webp": {
+    "w": 521,
+    "h": 562,
+    "cut": true
+  },
+  "/images/products/engwe-e26-3-0-pro-de.webp": {
+    "w": 604,
+    "h": 526,
+    "cut": true
+  },
+  "/images/products/engwe-e26-nl.webp": {
+    "w": 683,
+    "h": 445,
+    "cut": true
+  },
+  "/images/products/engwe-engine-x-se.webp": {
+    "w": 590,
+    "h": 518,
+    "cut": true
+  },
+  "/images/products/engwe-ep-2-3-0-boost-dk.webp": {
+    "w": 570,
+    "h": 612,
+    "cut": true
+  },
+  "/images/products/engwe-ep-2-boost-es.webp": {
+    "w": 538,
+    "h": 601,
+    "cut": true
+  },
+  "/images/products/engwe-l20-3-0-pro-it.webp": {
+    "w": 666,
+    "h": 697,
+    "cut": true
+  },
+  "/images/products/engwe-p20-fr.webp": {
+    "w": 559,
+    "h": 626,
+    "cut": true
+  },
+  "/images/products/gaciron-raptor-3000-bike-front-light.webp": {
+    "w": 528,
+    "h": 486,
+    "cut": true
+  },
+  "/images/products/hoverfly-et1-folding-electric-trike.webp": {
+    "w": 800,
+    "h": 624,
+    "cut": true
+  },
+  "/images/products/hx-q5-shark-electric-bike.webp": {
+    "w": 760,
+    "h": 465,
+    "cut": true
+  },
+  "/images/products/inmotion-v9-electric-unicycle.webp": {
+    "w": 533,
+    "h": 731,
+    "cut": true
+  },
+  "/images/products/lumos-ultra-e-bike-smart-helmet.webp": {
+    "w": 579,
+    "h": 563,
+    "cut": true
+  },
+  "/images/products/maintebike-mt6-6-piston-hydraulic-disc-brake.webp": {
+    "w": 726,
+    "h": 780,
+    "cut": true
+  },
+  "/images/products/niu-kqi-300p-electric-scooter.webp": {
+    "w": 487,
+    "h": 724,
+    "cut": true
+  },
+  "/images/products/reddydy-rd2-dual-motor-electric-scooter.webp": {
+    "w": 694,
+    "h": 955,
+    "cut": true
+  },
+  "/images/products/ridstar-mn26-fat-tire-electric-bike.webp": {
+    "w": 800,
+    "h": 710,
+    "cut": true
+  },
+  "/images/products/shyre-eastie-20-kids-mountain-bike.webp": {
+    "w": 670,
+    "h": 475,
+    "cut": true
+  },
+  "/images/products/unagi-model-one-classic-refurbished-electric-scooter.webp": {
+    "w": 594,
+    "h": 312,
+    "cut": true
+  },
+  "/images/products/vakole-vt4-folding-electric-bike.webp": {
+    "w": 734,
+    "h": 568,
+    "cut": true
+  },
+  "/images/products/victrip-r6-off-road-fat-tire-electric-bike.webp": {
+    "w": 684,
+    "h": 500,
+    "cut": true
+  },
+  "/images/products/vipcoo-vs2-pro-dual-motor-electric-scooter.webp": {
+    "w": 451,
+    "h": 790,
+    "cut": true
+  },
+  "/images/products/kingsong-s16-pro.webp": {
+    "w": 1200,
+    "h": 1200,
+    "cut": true
+  }
+}

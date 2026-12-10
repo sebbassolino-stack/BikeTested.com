@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+// Every shop button copies the reader code (when the brand has one) as the shopper leaves.
+interface Props { href: string; brand: string; slug?: string; placement: string; label?: string; variant?: 'accent' | 'dark' | 'ghost'; block?: boolean; code?: string }
+const { href, brand, slug = '', placement, label = `Shop at ${brand}`, variant = 'accent', block = false, code } = Astro.props;
+const cls = ['btn', variant === 'accent' ? 'btn-accent' : variant === 'ghost' ? 'btn-ghost' : '', block ? 'btn-block' : ''].join(' ');
+---
+<a class={cls} href={href} target="_blank" rel="sponsored nofollow noopener" data-affiliate-out data-brand={brand} data-slug={slug} data-placement={placement} data-shop-code={code}>{label} <Icon name="arrow-ne" size={18} class="arrow" /></a>

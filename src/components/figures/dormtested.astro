@@ -1,0 +1,24 @@
+---
+// Plan of a 12 x 16 ft shared double. 1 ft = 36 units.
+const bed = (x: number, y: number) => ({ x, y, w: 38 * 3, h: 80 * 3 });
+const A = bed(62, 62), B = bed(462, 62);
+---
+<svg viewBox="0 0 640 560" role="img" aria-label="Floor plan of a shared dorm room with two Twin XL beds, two desks, two wardrobes and a shared fridge, drawn to scale">
+  <rect x="0" y="0" width="640" height="560" fill="#EAF3FC" />
+  <g stroke="#B5D2EE" stroke-width="1">{Array.from({ length: 17 }).map((_, i) => <path d={`M${32 + i * 36} 34V500`} />)}{Array.from({ length: 13 }).map((_, i) => <path d={`M32 ${50 + i * 36}H608`} />)}</g>
+  <path d="M56 56H584V494H470M370 494H56Z" fill="none" stroke="#0B1F3F" stroke-width="12" stroke-linejoin="miter" />
+  <path d="M370 494A100 100 0 0 1 470 594" fill="none" />
+  <path d="M470 494V398A96 96 0 0 0 374 494" fill="none" stroke="#0B1F3F" stroke-width="2" stroke-dasharray="5 5" /><path d="M470 494V398" stroke="#0B1F3F" stroke-width="5" />
+  <path d="M236 56H404" stroke="#EAF3FC" stroke-width="13" /><path d="M236 50H404M236 56H404M236 62H404" stroke="#0B1F3F" stroke-width="2" />
+  {[A, B].map((b) => (<g>
+    <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="5" fill="#D98A3D" /><rect x={b.x + 5} y={b.y + 9} width={b.w - 10} height={b.h - 14} rx="7" fill="#fff" />
+    <rect x={b.x + 16} y={b.y + 18} width={b.w - 32} height="42" rx="10" fill="#CFE3F7" stroke="#0B1F3F" stroke-opacity=".25" />
+    <path d={`M${b.x + 5} ${b.y + 78}H${b.x + b.w - 5}V${b.y + b.h - 12}Q${b.x + b.w - 5} ${b.y + b.h - 5} ${b.x + b.w - 12} ${b.y + b.h - 5}H${b.x + 12}Q${b.x + 5} ${b.y + b.h - 5} ${b.x + 5} ${b.y + b.h - 12}Z`} fill="#1473E6" /><path d={`M${b.x + 5} ${b.y + 78}H${b.x + b.w - 5}V${b.y + 104}H${b.x + 5}Z`} fill="#0F5CBE" />
+  </g>))}
+  <g stroke="#0B1F3F" stroke-width="2"><rect x="196" y="64" width="112" height="66" fill="#E9B377" /><rect x="332" y="64" width="112" height="66" fill="#E9B377" /><circle cx="252" cy="158" r="22" fill="#fff" /><circle cx="388" cy="158" r="22" fill="#fff" /><rect x="222" y="76" width="54" height="34" fill="#0B1F3F" /><rect x="358" y="76" width="54" height="34" fill="#0B1F3F" /><circle cx="292" cy="80" r="8" fill="#FFD166" /><circle cx="428" cy="80" r="8" fill="#FFD166" /></g>
+  <g stroke="#0B1F3F" stroke-width="2"><rect x="62" y="386" width="66" height="100" fill="#E9B377" /><path d="M128 436H118" /><rect x="512" y="386" width="66" height="100" fill="#E9B377" /><path d="M512 436H522" /><rect x="186" y="420" width="64" height="66" fill="#DDE5EE" /><path d="M186 476H250" /></g>
+  <rect x="180" y="206" width="280" height="164" rx="4" fill="#fff" stroke="#0B1F3F" stroke-width="2" /><rect x="192" y="218" width="256" height="140" fill="none" stroke="#1473E6" stroke-width="2" stroke-dasharray="3 6" />
+  <g fill="#0B1F3F" font-size="18" font-weight="600" text-anchor="middle"><text x="119" y="230" fill="#fff">38 × 80</text><text x="519" y="230" fill="#fff">38 × 80</text><text x="320" y="284">The only floor</text><text x="320" y="308">you can furnish</text><text x="218" y="450" font-size="15">fridge</text></g>
+  <g stroke="#0B1F3F" stroke-width="1.5" fill="none"><path d="M56 528H584M56 520V536M584 520V536" /><path d="M618 56V494M610 56H626M610 494H626" /></g>
+  <g fill="#0B1F3F" font-size="17" font-weight="600" text-anchor="middle"><rect x="288" y="516" width="64" height="24" fill="#EAF3FC" /><text x="320" y="534">16 ft</text><rect x="604" y="262" width="28" height="30" fill="#EAF3FC" /><text x="616" y="283" font-size="15">12 ft</text></g>
+</svg>

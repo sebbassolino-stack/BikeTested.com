@@ -1,0 +1,25 @@
+---
+import StaticPage from '../components/StaticPage.astro';
+import { site } from '../lib/site.mjs';
+const criteria = site.criteria ?? [];
+---
+<StaticPage title={`Testing Methodology: How We Review ${site.subjectTitle}`} h1="Testing methodology" kicker="Our method" path="/testing-methodology"
+  description={`How ${site.name} researches, evaluates and recommends ${site.subject}: our sources, what we check for each product type, and how we label hands-on testing.`}
+  lede={`Every recommendation on ${site.name} follows the same process, so you can compare pages with confidence.`}>
+  {site.pillars.map((p: { title: string; body: string }) => (<><h2>{p.title}</h2><p>{p.body}</p></>))}
+  <h2>Where our facts come from</h2>
+  <p>{site.method}</p>
+  {criteria.length > 0 && (
+    <>
+      <h2>What we check, by product type</h2>
+      <table class="specs"><tbody>{criteria.map((c: { name: string; checks: string }) => <tr><th>{c.name}</th><td>{c.checks}</td></tr>)}</tbody></table>
+    </>
+  )}
+  {site.edition?.sources?.length > 0 && (<><h2>Standards and guidance we cite</h2><ul>{site.edition.sources.map(([n, u, w]: string[]) => <li><a href={u} rel="noopener">{n}</a>: {w}</li>)}</ul></>)}
+  <h2>{site.edition ? 'Research and hands-on reviews' : 'Hands-on testing versus research'}</h2>
+  {site.edition ? <p>Our guides are research-based: they are built from published specifications, product manuals and the standards listed here. A review carries a "Hands-on tested" badge only when our team has used the product, and it lists the date and what we did.</p> : <p>A review carries a "Hands-on tested" badge only when our team has used the product, and it lists the date and what we did. Every other page is built from published specs, governing-body rules, the brand's own documentation and owner feedback, and says so. Comparisons are research-based unless marked otherwise.</p>}
+  <h2>Prices and codes</h2>
+  <p>Prices come from each brand's own store and are dated on every review. {site.edition ? 'When we list a reader code, it comes directly from the brand.' : 'Reader codes come directly from the brands we partner with.'} When a brand changes an offer, we update the code everywhere it appears on the site at once.</p>
+  <h2>Corrections</h2>
+  <p>If you spot something out of date, email <a href={`mailto:${site.email}`}>{site.email}</a> and we'll check it and fix it.</p>
+</StaticPage>

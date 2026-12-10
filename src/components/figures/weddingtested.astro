@@ -1,0 +1,16 @@
+---
+const sprig = (n: number) => Array.from({ length: n });
+---
+<svg viewBox="0 0 1080 420" role="img" aria-label="An invitation suite: a five by seven card, its envelope with a wax seal, and a reply card">
+  <!-- envelope A7 back, open flap -->
+  <g><rect x="120" y="150" width="440" height="318" fill="#E3B9AE" /><path d="M120 150L340 22L560 150Z" fill="#D7A396" /><path d="M120 150L340 22L560 150" fill="none" stroke="#B97F74" stroke-width="1.5" /><path d="M140 150L340 36L540 150Z" fill="#8C3B4C" /><g stroke="#E6BE82" stroke-opacity=".55" stroke-width="1.200" fill="none">{sprig(9).map((_, i) => <path d={`M${180 + i * 40} 150Q${176 + i * 40} 118 ${188 + i * 40} 92M${180 + i * 40} 128q-12-4-14-16q13 2 14 16M${184 + i * 40} 110q12-4 16-14q-14 0-16 14`} />)}</g><path d="M120 150L340 320L560 150" fill="none" stroke="#C4907F" stroke-width="1.5" /></g>
+  <!-- invitation 5x7 -->
+  <g transform="rotate(-4 470 250)"><rect x="384" y="62" width="274" height="384" fill="#FFFDFB" stroke="#D9B7AC" /><rect x="398" y="76" width="246" height="356" fill="none" stroke="#C49A4A" stroke-width="1.200" />
+    <g text-anchor="middle" fill="#35101F"><text class="dsp" x="521" y="150" font-size="17">Together with their families</text><text class="dsp" x="521" y="208" font-size="46" font-style="italic">Anna</text><text class="dsp" x="521" y="240" font-size="24" font-style="italic" fill="#97394C">and</text><text class="dsp" x="521" y="286" font-size="46" font-style="italic">Daniel</text><text class="dsp" x="521" y="338" font-size="17">Saturday, the twelfth of June</text><text class="dsp" x="521" y="362" font-size="17">at half past four</text></g>
+    <g stroke="#6F8463" stroke-width="1.600" fill="none"><path d="M521 118C500 112 484 100 470 92M521 118C542 112 558 100 572 92" />{[[508, 114], [494, 107], [482, 99]].map(([x, y]) => <path d={`M${x} ${y}q-10-10-4-18q8 6 4 18M${x} ${y}q-12 2-16 10q10 2 16-10`} fill="#A9BB9C" />)}{[[534, 114], [548, 107], [560, 99]].map(([x, y]) => <path d={`M${x} ${y}q10-10 4-18q-8 6-4 18M${x} ${y}q12 2 16 10q-10 2-16-10`} fill="#A9BB9C" />)}</g></g>
+  <!-- reply envelope + card -->
+  <g transform="rotate(5 800 250)"><rect x="704" y="120" width="282" height="200" fill="#EBCDC3" stroke="#CDA092" /><path d="M704 120L845 222L986 120" fill="none" stroke="#CDA092" stroke-width="1.500" /><circle cx="845" cy="214" r="26" fill="#8C3B4C" /><path d="M823 204q4-16 20-16q8-4 16 4q12 2 12 16q6 10-2 20q-4 12-20 10q-12 6-20-4q-12-6-8-16q-4-6 2-14z" fill="#97394C" /><text class="dsp" x="845" y="224" font-size="26" font-style="italic" fill="#F3D9C8" text-anchor="middle">A</text></g>
+  <g transform="rotate(-7 820 350)"><rect x="704" y="282" width="268" height="192" fill="#FFFDFB" stroke="#D9B7AC" /><text class="dsp" x="838" y="332" font-size="22" font-style="italic" text-anchor="middle" fill="#35101F">Kindly reply by the first of May</text><path d="M732 372H944M732 402H944" stroke="#C49A4A" /></g>
+  <!-- rings -->
+  <g fill="none" stroke="#C49A4A" stroke-width="7"><circle cx="640" cy="372" r="26" /><circle cx="672" cy="384" r="26" /></g><path d="M640 346l-8-9 8-8 8 8z" fill="#fff" stroke="#8A6A2A" stroke-width="1.500" />
+</svg>

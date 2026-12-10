@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { breadcrumbs } from '../lib/schema.mjs';
+interface Props { title: string; h1: string; kicker: string; description: string; path: string; lede?: string }
+const { title, h1, kicker, description, path, lede } = Astro.props;
+---
+<Layout title={title} description={description} path={path} schema={[breadcrumbs([['Home', '/'], [h1, path]])]}>
+  <header class="page-head"><div class="wrap-narrow" style="width:min(100% - 32px, 860px)">
+    <Breadcrumbs items={[['Home', '/'], [h1, path]]} />
+    <div class="kicker">{kicker}</div>
+    <h1>{h1}</h1>
+    {lede && <p class="lede">{lede}</p>}
+  </div></header>
+  <div class="wrap-narrow section-tight prose" style="width:min(100% - 32px, 860px)"><slot /></div>
+</Layout>

@@ -1,16 +1,29 @@
 ---
+import { guidePath, catPath } from '../../lib/site.mjs';
 import Layout from '../../layouts/Layout.astro';
-import { guides } from '../../data/guides';
-import { guideGroups, readingMinutes } from '../../lib/guides';
-const schema=[{'@type':'CollectionPage',name:'Cycling guides and e-bike advice',url:'https://biketested.com/guides',description:'Practical bike comparisons, how-tos and e-bike ownership advice.'},{'@type':'ItemList',itemListElement:guideGroups.flatMap(group=>group.slugs).map((slug,i)=>({'@type':'ListItem',position:i+1,url:`https://biketested.com/guides/${slug}`,name:guides.find(g=>g.slug===slug).title}))}];
+import GuideCard from '../../components/GuideCard.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getGuides } from '../../lib/content.mjs';
+import { site } from '../../lib/site.mjs';
+import { breadcrumbs, itemList } from '../../lib/schema.mjs';
+const guides = await getGuides();
+const groups = site.categories.map((c) => ({ c, items: guides.filter((g) => g.data.category === c.slug) })).filter((g) => g.items.length);
 ---
-<Layout title="Cycling guides, e-bike advice & bike maintenance how-tos" description="Clear cycling guides on e-bike motors, sensors, range, tire pressure, chain care, frame types, and commuter gear. Find the answer and your next step." schema={schema}>
-  <div class="wrap">
-    <div class="page-head"><div class="breadcrumb"><a href="/">Home</a> / Guides</div><h1>A little knowledge.<br/>A better ride.</h1><p class="intro">Choose a bike with confidence. Make sense of the technology. Keep your everyday setup working.</p></div>
-    <nav class="guide-hub-nav" aria-label="Browse guide topics">{guideGroups.map(group=><a href={`#${group.id}`}>{group.name} <span>↓</span></a>)}</nav>
-    {guideGroups.map(group=><section class="section guide-group" id={group.id}>
-      <div class="section-heading"><div><h2>{group.name}</h2><p>{group.description}</p></div></div>
-      <div class="guide-hub-grid">{group.slugs.map(slug=>guides.find(g=>g.slug===slug)).map(g=><article class="guide-hub-card"><span class="kicker">{g.category} · {readingMinutes(g)} min read</span><h3><a href={`/guides/${g.slug}`}>{g.title}</a></h3><p>{g.description}</p><a class="text-link" href={`/guides/${g.slug}`}>Read the guide</a></article>)}</div>
-    </section>)}
+<Layout title={`${site.subjectTitle} Buying Guides and How-Tos`} description={`Plain-English ${site.subject} buying guides and how-tos from ${site.name}: how to choose, what the specs mean, and which picks suit which buyer.`} path="/guides"
+  schema={[breadcrumbs([['Home', '/'], ['Buying guides', '/guides']]), itemList(guides.map((g) => [g.data.title, guidePath(g)]))]}>
+  <header class="page-head"><div class="wrap">
+    <Breadcrumbs items={[['Home', '/'], ['Buying guides', '/guides']]} />
+    <div class="kicker">{guides.length} buying guides</div>
+    <h1>Choose with confidence</h1>
+    <p class="lede">{site.guidesLede}</p>
+    <nav class="az" aria-label="Jump to topic">{groups.map((g) => <a href={`#${g.c.slug}`}>{g.c.name}</a>)}<a href="/glossary">Glossary</a></nav>
+  </div></header>
+  <div class="wrap section-tight">
+    {groups.map((g) => (
+      <section id={g.c.slug} style="margin-bottom:72px;scroll-margin-top:100px">
+        <div class="section-head"><div><h2>{g.c.name}</h2><p class="muted">{g.c.blurb}</p></div><a class="text-link" href={catPath(g.c.slug)}>{g.c.name} hub →</a></div>
+        <div class="grid-3">{g.items.map((x, i) => <GuideCard entry={x} i={i} />)}</div>
+      </section>
+    ))}
   </div>
 </Layout>

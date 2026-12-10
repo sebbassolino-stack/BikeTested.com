@@ -1,0 +1,10 @@
+---
+import StaticPage from '../components/StaticPage.astro';
+import { site } from '../lib/site.mjs';
+---
+<StaticPage title="Terms of Use" h1="Terms of use" kicker="Legal" path="/terms" description={`The terms for using ${site.name}, including how to read our reviews, prices and reader codes.`}>
+  <p>{site.name} publishes reviews, guides and offers for general information. Prices, availability and offers are set by retailers and can change after we publish; the retailer's checkout shows the final price.</p>
+  <p>Content on this site is owned by {site.name}. You may quote short passages with a link back to the page. Product names, logos and images belong to their owners and are used to identify the products we review.</p>
+  <p>We link to third-party stores we don't control. Your purchase is with that retailer, under its terms.</p>
+  <p>Questions: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+</StaticPage>

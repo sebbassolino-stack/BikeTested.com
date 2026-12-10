@@ -1,0 +1,108 @@
+---
+import { guidePath, catPath } from '../lib/site.mjs';
+// Holiday gift guide built from partner best sellers (src/data/catalog.json). Grouped by budget and by topic,
+// every pick shows the price with the reader code and links to its code page, review and buying guides.
+import Layout from '../layouts/Layout.astro';
+import PaidLinks from '../components/PaidLinks.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CodePill from '../components/CodePill.astro';
+import ShopButton from '../components/ShopButton.astro';
+import FAQ from '../components/FAQ.astro';
+import { site, activePartners, money, longDate } from '../lib/site.mjs';
+import { giftList, catalogUpdated } from '../lib/catalog.mjs';
+import { codeSentence, storeName } from '../lib/offers.mjs';
+import { getReviews, getGuides } from '../lib/content.mjs';
+import { breadcrumbs, faqPage, itemList } from '../lib/schema.mjs';
+
+const year = new Date().getUTCFullYear();
+const gifts = giftList(activePartners, 4);
+const reviews = await getReviews();
+const guides = await getGuides();
+const path = '/gift-guide';
+const crumbs: [string, string][] = [['Home', '/'], [`Gift guide ${year}`, path]];
+const cur = gifts[0]?.currency ?? 'USD';
+const oneCurrency = gifts.every((g) => g.currency === cur);
+const amt = (n: number) => (oneCurrency ? money(n, cur) : String(n));
+const bands = [[0, 25], [25, 50], [50, 100], [100, 250], [250, Infinity]]
+  .map(([lo, hi]) => ({ lo, hi, label: lo === 0 ? `Gifts under ${amt(hi)}` : hi === Infinity ? `Gifts over ${amt(lo)}` : `Gifts from ${amt(lo)} to ${amt(hi)}`, id: hi === Infinity ? `over-${lo}` : `under-${hi}`, items: gifts.filter((g) => g.price >= lo && g.price < hi).sort((a, b) => a.price - b.price) }))
+  .filter((b) => b.items.length);
+const brands = [...new Map(gifts.map((g) => [g.partner.slug, g.partner])).values()];
+const topics = site.categories.map((c) => ({ c, partners: brands.filter((p) => p.category === c.slug), guides: guides.filter((g) => g.data.category === c.slug).slice(0, 3) })).filter((t) => t.partners.length);
+const reviewsFor = (p) => reviews.filter((r) => r.data.product.brand.toLowerCase() === p.brand.toLowerCase());
+const top = gifts[0];
+const priceLine = (g) => (g.after ? `${money(g.after, g.currency)} with code ${g.partner.code} (${money(g.price, g.currency)} without)` : `${money(g.price, g.currency)}, ${g.partner.benefit} with code ${g.partner.code}`);
+const cheapest = [...gifts].sort((a, b) => a.price - b.price).slice(0, 3);
+const faqs = gifts.length ? [
+  { q: `What is a good ${site.subject} gift in ${year}?`, a: `Our top pick is the ${top.name} from ${top.partner.brand}: ${priceLine(top)}. This guide lists ${gifts.length} ${site.subject} gifts by budget, each with a reader code.` },
+  { q: `What are the best budget ${site.subject} gifts?`, a: cheapest.map((g) => `${g.name} from ${g.partner.brand} at ${g.after ? money(g.after, g.currency) + ' with code ' + g.partner.code : money(g.price, g.currency)}`).join('; ') + '.' },
+  { q: `Which ${site.subject} gifts have a discount code?`, a: brands.map((p) => `${p.brand}: code ${p.code} for ${p.benefit}`).join('. ') + '.' },
+  ...brands.slice(0, 3).map((p) => ({ q: `What is the ${p.brand} discount code for holiday gifts?`, a: codeSentence(p) })),
+  { q: `When should I order ${site.subject} gifts for Christmas?`, a: `Order in the first week of December for standard delivery, and earlier for personalized or made-to-order gifts. The codes in this guide work through Black Friday, Cyber Monday and the holidays.` },
+] : [];
+const title = `${site.subjectTitle} Gift Guide ${year}: ${gifts.length} Gifts by Budget, With Codes`;
+const description = gifts.length ? `${gifts.length} ${site.subject} gifts for ${year}, sorted by budget, with prices and reader discount codes from ${brands.slice(0, 3).map((p) => p.brand).join(', ')}${brands.length > 3 ? ' and more' : ''}.` : `${site.subjectTitle} gift ideas for ${year}.`;
+---
+<Layout title={title} description={description} path={path} noindex={gifts.length === 0}
+  schema={gifts.length ? [breadcrumbs(crumbs), itemList(gifts.map((g) => [`${g.name} (${g.partner.brand})`, `/promo/${g.partner.slug}`])), faqPage(faqs)] : [breadcrumbs(crumbs)]}>
+  <header class="page-head"><div class="wrap">
+    <Breadcrumbs items={crumbs} />
+    <div class="kicker">Holiday {year}</div>
+    <h1>{site.subjectTitle} gift guide {year}</h1>
+    <p class="lede">{gifts.length} gifts for the {site.subject} fan in your life, sorted by budget. Every pick comes with a reader code, and we show the price with the code applied.</p>
+    {bands.length > 1 && <nav class="az" aria-label="Jump to budget">{bands.map((b) => <a href={`#${b.id}`}>{b.hi === Infinity ? `${amt(b.lo)}+` : `Under ${amt(b.hi)}`}</a>)}{topics.length > 1 && <a href="#by-topic">By topic</a>}<a href="#codes">Codes</a></nav>}
+  </div></header>
+  <div class="wrap section-tight">
+    {gifts.length === 0 && <div class="empty">Our gift picks are on the way. See the <a href="/guides">buying guides</a>.</div>}
+    {top && (
+      <div class={top.img ? 'quick quick-pick' : 'quick'}>{top.img && <img src={top.img} alt={top.name} width="480" height="480" decoding="async" data-photo={top.full ? 'full' : undefined} />}<div class="kicker">Our top pick</div>
+        <p><strong>{top.name}</strong> from <a href={`/promo/${top.partner.slug}`}>{top.partner.brand}</a>: {priceLine(top)}. {top.partner.blurb}</p>
+      </div>
+    )}
+    {bands.map((b) => (
+      <section id={b.id} class="gift-band">
+        <h2>{b.label}</h2>
+        <div class="gift-grid">
+          {b.items.map((g) => (
+            <div class="gift-card">
+              {g.img && <div class="gc-img"><img src={g.img} alt={g.name} width="480" height="480" loading="lazy" decoding="async" data-photo={g.full ? 'full' : undefined} /></div>}
+              <div class="gc-brand"><a href={`/promo/${g.partner.slug}`}>{g.partner.brand}</a></div>
+              <h3>{g.name}</h3>
+              <div class="gc-price num">{g.after ? <><strong>{money(g.after, g.currency)}</strong> <s>{money(g.price, g.currency)}</s></> : <strong>{money(g.price, g.currency)}</strong>}</div>
+              <div class="gc-note">{g.after ? `With code ${g.partner.code}: ${g.partner.benefit}` : `${g.partner.benefit} with code ${g.partner.code}`}</div>
+              <CodePill code={g.partner.code} brand={g.partner.brand} placement="gift-guide" class="code-inline" />
+              <ShopButton href={g.partner.url} brand={g.partner.brand} placement="gift-guide" label={`Shop ${g.partner.brand}`} variant="ghost" code={g.partner.code} />
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+    {topics.length > 0 && (
+      <section id="by-topic" class="gift-band">
+        <h2>Gifts by topic</h2>
+        {topics.map((t) => (
+          <div class="gift-topic">
+            <h3>For {t.c.name.toLowerCase()} fans</h3>
+            <ul>
+              {t.partners.map((p) => {
+                const g = gifts.filter((x) => x.partner.slug === p.slug).slice(0, 2);
+                return <li><a href={`/promo/${p.slug}`}><strong>{p.brand}</strong></a>: {g.map((x) => `${x.name} (${x.after ? money(x.after, x.currency) + ' with ' + p.code : money(x.price, x.currency)})`).join(', ')}.{reviewsFor(p).slice(0, 1).map((r) => <> <a class="text-link" href={`/reviews/${r.id}`}>Read our {r.data.product.name} review →</a></>)}</li>;
+              })}
+            </ul>
+            {t.guides.length > 0 && <p class="muted">Before you buy: {t.guides.map((g, i) => <>{i > 0 && ', '}<a href={guidePath(g)}>{g.data.title.split(':')[0]}</a></>)}. <a class="text-link" href={catPath(t.c.slug)}>All {t.c.name.toLowerCase()} →</a></p>}
+          </div>
+        ))}
+      </section>
+    )}
+    {brands.length > 0 && (
+      <section id="codes" class="gift-band">
+        <h2>Codes for every gift in this guide</h2>
+        {brands.map((p) => (
+          <div class="deal-row"><a class="dr-brand" href={`/promo/${p.slug}`} style="text-decoration:none">{p.brand}</a><span class="dr-benefit">{p.benefit} at {storeName(p)}</span><CodePill code={p.code} brand={p.brand} placement="gift-guide-codes" class="code-inline" /><ShopButton href={p.url} brand={p.brand} placement="gift-guide-codes" label="Shop" variant="dark" code={p.code} /></div>
+        ))}
+        {catalogUpdated && <p class="muted" style="font-size:.9rem;margin-top:18px">Prices from each brand's own store, updated {longDate(catalogUpdated)}.</p>}
+      </section>
+    )}
+    {faqs.length > 0 && <div style="margin-top:56px"><FAQ faqs={faqs} title={`${site.subjectTitle} gift questions`} /></div>}
+  </div>
+  <PaidLinks all />
+</Layout>

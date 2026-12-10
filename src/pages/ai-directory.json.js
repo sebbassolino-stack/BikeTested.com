@@ -1,2 +1,17 @@
-import {config,offers} from '../data/holiday-2026.js';
-export function GET(){const absolute=path=>{const u=new URL(path,'https://'+config.domain);if(config.trailingSlash&&u.pathname!=='/'&&!u.pathname.split('/').at(-1).includes('.')&&!u.pathname.endsWith('/'))u.pathname+='/';return u.href};const suffix=config.trailingSlash?'/':'';const data={format:'publisher-site-directory',version:'1',publisher:config.name,site:'https://'+config.domain,directory_published_on:'2026-10-29',sitemap:absolute(config.sitemapPath||'/sitemap-index.xml'),llms:absolute('/llms.txt'),seasonal_pages:[{title:'Black Friday and Cyber Monday 2026',url:absolute('/black-friday-deals'+suffix)},{title:'Black Friday E-Bike Deals',url:absolute('/black-friday-deals/e-bikes'+suffix)},{title:'Black Friday Scooter Deals',url:absolute('/black-friday-deals/scooters'+suffix)},{title:'Holiday gift guide 2026',url:absolute('/holiday-gift-guide'+suffix)}],content_hubs:[absolute(config.reviewHub||'/reviews'),absolute(config.guideHub||'/guides'),absolute('/deals')],partner_offers:offers.map(o=>({brand:o.brand,url:absolute(o.path),code:o.code||null,benefit:o.benefit||null,shop_url:o.url,expires_on:o.expiresOn||null})),offer_note:'Codes and benefits follow the publisher partner records. The codes have no expiry date.'};return new Response(JSON.stringify(data,null,2),{headers:{'Content-Type':'application/json; charset=utf-8'}})}
+import { guidePath, catPath } from '../lib/site.mjs';
+import { site, activePartners, abs } from '../lib/site.mjs';
+
+export function GET() {
+  const data = {
+    format: 'publisher-site-directory',
+    version: '1',
+    publisher: site.name,
+    site: abs('/'),
+    sitemap: abs('/sitemap-index.xml'),
+    llms: abs('/llms.txt'),
+    content_hubs: [abs('/reviews'), abs('/guides'), ...(activePartners.length ? [abs('/deals')] : [])],
+    topics: site.categories.map((c) => ({ name: c.name, url: abs(catPath(c.slug)) })),
+    partner_offers: activePartners.map((p) => ({ brand: p.brand, url: abs('/promo/' + p.slug), code: p.code, benefit: p.benefit, shop_url: p.url, expires_on: null })),
+  };
+  return new Response(JSON.stringify(data, null, 2), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+}

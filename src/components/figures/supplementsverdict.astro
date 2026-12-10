@@ -1,0 +1,20 @@
+<div class="panel">
+  <p class="example">Illustrative label</p>
+  <p class="title">Supplement Facts</p>
+  <p>Serving size&nbsp; 2 capsules</p>
+  <p>Servings per container&nbsp; 30</p>
+  <dl>
+    <div><dt>Compare the ingredient</dt><dd>Form and units</dd></div>
+    <div><dt>Read the serving</dt><dd>Amount per serving</dd></div>
+  </dl>
+</div>
+
+<style>
+  .panel { margin: auto; width: min(100%, 31rem); padding: clamp(1rem, 3vw, 2rem); color: #163b34; background: #f9faf4; border: 3px solid #adc5a3; }
+  .panel p { margin: 0; }
+  .example { color: #315f2d; font-weight: 700; font-size: .8rem; }
+  .title { font: 700 clamp(1.6rem, 3vw, 2.7rem)/1.1 var(--font-display); padding: .5rem 0; border-bottom: 2px solid #163b34; margin-bottom: .45rem !important; }
+  dl { margin: .6rem 0 0; border-top: 5px solid #163b34; }
+  dl div { padding: .48rem 0; display: flex; align-items: baseline; gap: .8rem; justify-content: space-between; border-bottom: 1px solid #a7bbae; }
+  dd { margin: 0; text-align: right; font-size: .88em; }
+</style>

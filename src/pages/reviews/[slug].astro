@@ -1,12 +1,152 @@
 ---
-import Layout from '../../layouts/Layout.astro';import {guides} from '../../data/guides';import Shop from '../../components/Shop.astro';import Faq from '../../components/Faq.astro';import {products,brandFor,comparisons,offerFor,categories} from '../../data/catalog';
+import { guidePath, catPath } from '../../lib/site.mjs';
+import { render } from 'astro:content';
 import PaidLinks from '../../components/PaidLinks.astro';
-import {productOfferFaq} from '../../lib/offers';import {priceDateLabel,quickAnswer} from '../../lib/pricing';
-export function getStaticPaths(){return products.map(p=>({params:{slug:p.slug},props:{p}}))};
-const {p}=Astro.props;const brand=brandFor(p);const offer=offerFor(p);const category=categories.find(c=>c.slug===p.category);const alternatives=(p.relatedReviews||[]).map(r=>({r,product:products.find(x=>x.slug===r.slug)})).filter(x=>x.product);
-const baseFaq=p.faqs||[[`Who should choose the ${p.name}?`,p.verdict],[`What range does the ${p.name} claim?`,`The listed range is the manufacturer's claim. Real distance depends on conditions, rider load, assistance level, and route.`],[`What should I check before ordering the ${p.name}?`,p.tradeoffs.join('. ')]];
-const faq=[...baseFaq,productOfferFaq(offer,brand.name,p)];
-const schema=[{'@type':'Article',headline:`${p.name} review`,description:p.description,datePublished:p.publishedOn,dateModified:p.updatedOn,author:{'@type':'Organization',name:'Bike Tested Editorial',url:'https://biketested.com/about'},image:`https://biketested.com${p.image}`,about:{'@type':'Thing',name:p.name,description:p.description,image:`https://biketested.com${p.image}`}},{'@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://biketested.com'},{'@type':'ListItem',position:2,name:'Reviews',item:'https://biketested.com/reviews'},{'@type':'ListItem',position:3,name:p.name,item:`https://biketested.com/reviews/${p.slug}`}]}];
-const relatedGuideSlugs=[...new Set([...guides.filter(g=>g.products?.includes(p.slug)).map(g=>g.slug),...(p.relatedGuides||[])])];const relatedGuides=relatedGuideSlugs.map(slug=>guides.find(g=>g.slug===slug)).filter(Boolean);const hasEbikes=p.category==='electric-bikes'&&!relatedGuides.some(g=>g.slug==='choose-your-first-ebike');
+import { discountAnswer, discountFaqs } from '../../lib/discount-answer.mjs';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Img from '../../components/Img.astro';
+import CodePill from '../../components/CodePill.astro';
+import ShopButton from '../../components/ShopButton.astro';
+import AmazonButton from '../../components/AmazonButton.astro';
+import FAQ from '../../components/FAQ.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getReviews, relatedFor } from '../../lib/content.mjs';
+import { site, money, partnerForBrand, priceAfterCode, categoryBySlug, longDate } from '../../lib/site.mjs';
+import { breadcrumbs, faqPage, article, product } from '../../lib/schema.mjs';
+
+export async function getStaticPaths() {
+  return (await getReviews()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const p = d.product;
+const { Content } = await render(entry);
+const partner = partnerForBrand(p.brand);
+const after = priceAfterCode(p.price, partner);
+const cat = categoryBySlug(d.category);
+const path = `/reviews/${entry.id}`;
+const related = await relatedFor(entry);
+const codeAnswer = discountAnswer(partner, { review: d });
+const faqs = discountFaqs(d.faqs, [codeAnswer]);
+const crumbs: [string, string][] = [['Home', '/'], [cat.name, catPath(cat.slug)], [p.name, path]];
+const shopLabel = partner ? `Shop ${p.brand} with code ${partner.code}` : `Shop at ${p.brand}`;
 ---
-<Layout title={p.seoTitle??`${p.name} review: ${p.label.toLowerCase()}`} description={p.description} image={p.image} schema={schema}><div class="wrap"><div class="page-head"><div class="breadcrumb"><a href="/">Home</a> / <a href="/reviews">Reviews</a> / {p.name}</div><div class="review-top"><div class:list={["review-photo", p.imageTransparent && "review-photo-cutout"]}><img src={p.image} width={p.imageWidth||1200} height={p.imageHeight||800} fetchpriority="high" alt={p.imageAlt||p.name}/></div><div class="review-top-copy"><span class="kicker">{p.label}</span><h1>{p.h1??`${p.name} review`}</h1><PaidLinks /><p class="intro"><strong>Quick answer:</strong> {quickAnswer(p,offer)}</p>{p.introLink&&<p class="intro-link"><a href={p.introLink.href}>{p.introLink.text}</a></p>}<p class="meta">By <a href="/about">Bike Tested Editorial</a> · Published <time datetime={p.publishedOn}>{priceDateLabel(p.publishedOn)}</time>{p.updatedOn!==p.publishedOn&&<> · Updated <time datetime={p.updatedOn}>{priceDateLabel(p.updatedOn)}</time></>}</p><Shop product={p} placement="review-hero"/></div></div></div><div class="article-grid"><article class="prose"><div id="verdict" class="answer"><span class="kicker">The quick answer</span><p>{p.verdict}</p></div>{p.whoFor&&<div class="pros-cons who-box"><div><h3>Who it's for</h3><p>{p.whoFor}</p></div><div><h3>Who should skip it</h3><p>{p.whoSkip}</p></div></div>}<nav class="toc" aria-label="In this review"><a href="#fit">Strengths & tradeoffs</a><a href="#specifications">Specifications</a><a href="#buying-advice">Buying advice</a></nav><h2 id="fit">Where it fits.</h2><div class="pros-cons"><div><h3>What stands out</h3><ul>{p.strengths.map(s=><li>{s}</li>)}</ul></div><div><h3>Before you buy</h3><ul>{p.tradeoffs.map(s=><li>{s}</li>)}</ul></div></div><h2 id="specifications">The useful details.</h2><p class="note">Manufacturer specifications checked {priceDateLabel(p.specsCheckedOn)}. Specifications can vary by configuration.</p><table class="specs"><caption class="hidden">{p.name} manufacturer specifications</caption><tbody>{Object.entries(p.specs).map(([key,val])=><tr><th scope="row">{key}</th><td>{val}</td></tr>)}</tbody></table><p class="note">Source: <a href={p.source} target="_blank" rel="noopener">{brand.name} product page</a>{p.specs?.["Claimed range"]&&<>. Range figures are the manufacturer's claims</>}.</p>{p.sourceLinks?.length>0&&<ul class="source-links" aria-label="Additional manufacturer sources">{p.sourceLinks.map(source=><li><a href={source.url} target="_blank" rel="noopener">{source.label}</a></li>)}</ul>}{p.sections.map(([h,t],i)=><section id={i===p.sections.length-1?'buying-advice':undefined}><h2>{h}</h2><p>{t}</p></section>)}<Faq items={faq}/><h2>Keep exploring.</h2><ul>{comparisons.filter(c=>[c.a,c.b].includes(p.slug)).map(c=><li><a href={`/compare/${c.slug}`}>{c.title}</a></li>)}{alternatives.map(({r,product})=><li>{r.reason} <a href={`/reviews/${product.slug}`}>{product.name}: review</a></li>)}{relatedGuides.map(g=><li><a href={`/guides/${g.slug}`}>{g.title}</a></li>)}{hasEbikes&&<li><a href="/guides/choose-your-first-ebike">How to choose your first electric bike</a></li>}<li><a href={`/category/${p.category}`}>Explore {category?.name||'related products'}</a></li><li><a href={`/brands/${brand.slug}`}>{brand.name} brand directory</a></li>{offer?.code&&<li><a href={`/promo/${brand.slug}`}>{brand.name} offer details</a></li>}<li><a href="/black-friday-deals">See our Black Friday and Cyber Monday partner offers</a></li></ul><section class="closing-shop"><h2>Check the exact product listing.</h2><Shop product={p} placement="review-closing" compact={true}/></section></article></div></div></Layout>
+<Layout
+  title={d.title}
+  description={d.description}
+  path={path}
+  image={p.image}
+  type="product"
+  bodyClass="has-mobile-buy"
+  schema={[breadcrumbs(crumbs), article({ title: d.title, description: d.description, path, published: d.published, updated: d.updated, image: p.image }), product(p, path), faqPage(faqs)]}
+>
+  <section class="review-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class="review-hero-grid">
+        <div>
+          <div class="kicker">{p.brand}</div>
+          <h1>{p.name} Review</h1>
+          <p class="verdict-line"><strong>Best for:</strong> {d.bestFor}</p>
+          <p class="byline review-byline">By the <a href="/about">{site.name} editors</a> · <a href="/testing-methodology">How we review</a></p>
+          <div class="chips">
+            {d.testing?.status === 'hands-on' && <span class="chip tested-badge">Hands-on tested{d.testing.date ? ` ${longDate(d.testing.date)}` : ''}</span>}
+            {d.badge && <span class="chip" style="border-color:var(--accent);color:var(--accent-text);font-weight:600">{d.badge}</span>}
+            <a class="chip" href={catPath(cat.slug)}>{cat.name}</a>
+            <span class="chip">Updated {longDate(d.updated)}</span>
+          </div>
+        </div>
+        <div class="review-shot"><Img src={p.image} alt={p.imageAlt} eager style={`view-transition-name: shot-${entry.id}`} /></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap article-grid">
+    <article>
+      <div class="quick reveal">
+        <div class="kicker">Quick answer</div>
+        <p>{d.summary}</p>
+      </div>
+
+      {codeAnswer && <p class="lede" data-code-answer><strong>{codeAnswer.label}: {codeAnswer.code}.</strong> {codeAnswer.text} <a href={codeAnswer.href}>Offer details</a></p>}
+
+      <h2>Our verdict</h2>
+      <p class="lede" style="max-width:none">{d.verdict}</p>
+
+      <div class="twocol">
+        <div class="listbox good reveal"><h3><Icon name="check" /> What we like</h3><ul>{d.highlights.map((x) => <li>{x}</li>)}</ul></div>
+        <div class="listbox worth reveal"><h3><Icon name="info" /> Good to know</h3><ul>{d.considerations.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+
+      <div class="prose"><Content /></div>
+
+      {partner && (
+        <div class="code-band reveal">
+          <div><h2>Code {partner.code} works at {p.brand}</h2><p>{partner.benefit} on your order. Copy it, then paste it at checkout.</p></div>
+          <CodePill code={partner.code} brand={p.brand} slug={entry.id} placement="review-band" />
+        </div>
+      )}
+
+      <div class="fit reveal">
+        <div><b>Who it's for</b><p>{d.bestFor}</p></div>
+        <div><b>Look elsewhere if</b><p>{d.skipIf}</p></div>
+      </div>
+
+      <h2>Specs</h2>
+      <table class="specs">
+        <tbody>
+          {p.price && <tr><th>Price</th><td>{money(p.price, p.currency)}{p.compareAt ? ` (list ${money(p.compareAt, p.currency)})` : ''}</td></tr>}
+          {d.specs.map(([k, v]) => <tr><th>{k}</th><td>{v}</td></tr>)}
+          {p.mpn && <tr><th>Model / SKU</th><td>{p.mpn}</td></tr>}
+          {p.variants.length > 0 && <tr><th>Options</th><td>{p.variants.join(', ')}</td></tr>}
+        </tbody>
+      </table>
+      {d.priceChecked && <p class="muted" style="font-size:.9rem">Price checked {longDate(d.priceChecked)} on {p.brand}'s own store.</p>}
+
+      {d.testing?.status === 'hands-on' && d.testing.notes.length > 0 && (<><h2>How we tested it</h2><ul>{d.testing.notes.map((n) => <li>{n}</li>)}</ul></>)}
+
+      <FAQ faqs={faqs} />
+    </article>
+
+    <aside>
+      <div class="buybox">
+        <div class="bb-name">{p.name}</div>
+        {p.price ? (
+          <div class="bb-price num">{after ? money(after, p.currency) : money(p.price, p.currency)}{after ? <s>{money(p.price, p.currency)}</s> : p.compareAt ? <s>{money(p.compareAt, p.currency)}</s> : null}</div>
+        ) : <div style="height:12px"></div>}
+        {after && <div class="bb-save num">You save {money(Math.round((p.price - after) * 100) / 100, p.currency)}</div>}
+        <p class="bb-note">{after ? `With code ${partner.code} (${partner.benefit})` : partner ? `${partner.benefit} with code ${partner.code}` : `At ${p.brand}'s official store`}</p>
+        <div class="bb-stack">
+          {partner && <CodePill code={partner.code} brand={p.brand} slug={entry.id} placement="review-buybox" />}
+          <ShopButton href={p.url} brand={p.brand} slug={entry.id} placement="review-buybox" label={shopLabel} block code={partner?.code} />
+          {p.amazonAsin && <AmazonButton asin={p.amazonAsin} brand={p.brand} slug={entry.id} placement="review-amazon" secondary={Boolean(partner)} />}
+        </div>
+        <p class="bb-disclosure">We may earn a commission if you buy through this link. It never changes our verdict or your price.</p>
+      </div>
+    </aside>
+  </div>
+
+  {(related.reviews.length > 0 || related.guides.length > 0) && (
+    <section class="section">
+      <div class="wrap">
+        {related.reviews.length > 0 && (<>
+          <div class="section-head"><div><div class="kicker">Also worth a look</div><h2>More {cat.name.toLowerCase()} we recommend</h2></div></div>
+          <div class="grid-3">{related.reviews.map((r) => <ReviewCard entry={r} />)}</div>
+        </>)}
+        {related.guides.length > 0 && (<>
+          <div class="section-head" style="margin-top:64px"><div><div class="kicker">Buying guides</div><h2>Before you buy</h2></div></div>
+          <div class="grid-2">{related.guides.map((g, i) => <GuideCard entry={g} i={i} />)}</div>
+        </>)}
+      </div>
+    </section>
+  )}
+
+  <div class="mobile-buy">
+    <div class="mb-price num">{p.price ? (after ? money(after, p.currency) : money(p.price, p.currency)) : p.brand}<small>{partner ? `Code ${partner.code}` : 'Official store'}</small></div>
+    <ShopButton href={p.url} brand={p.brand} slug={entry.id} placement="review-mobile-bar" label="Shop now" code={partner?.code} />
+  </div>
+  <PaidLinks amazon={Boolean(p.amazonAsin)} urls={[p.url]} />
+</Layout>

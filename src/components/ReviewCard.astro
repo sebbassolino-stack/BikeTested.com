@@ -1,0 +1,26 @@
+---
+import Img from './Img.astro';
+import { money, partnerForBrand, priceAfterCode, categoryBySlug } from '../lib/site.mjs';
+interface Props { entry: any }
+const { entry } = Astro.props;
+const d = entry.data;
+const partner = partnerForBrand(d.product.brand);
+const after = priceAfterCode(d.product.price, partner);
+const cat = categoryBySlug(d.category);
+---
+<a class="card reveal" href={`/reviews/${entry.id}`}>
+  <div class="card-media">
+    <Img src={d.product.image} alt={d.product.imageAlt} style={`view-transition-name: shot-${entry.id}`} />
+    {d.badge && <span class="badge badge-accent">{d.badge}</span>}
+  </div>
+  <div class="card-body">
+    <div class="meta">{d.product.brand} · {cat?.name}</div>
+    <h3>{d.product.name}</h3>
+    <p>{d.bestFor}</p>
+    {d.product.price && (
+      <div class="price-line num">
+        {after ? <><span>{money(after, d.product.currency)} with code</span><s>{money(d.product.price, d.product.currency)}</s></> : <span>{money(d.product.price, d.product.currency)}</span>}
+      </div>
+    )}
+  </div>
+</a>

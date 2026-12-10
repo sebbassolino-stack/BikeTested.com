@@ -1,0 +1,9 @@
+---
+import KindList from '../components/KindList.astro';
+import { site } from '../lib/site.mjs';
+const year = new Date().getUTCFullYear();
+---
+<KindList kind="release" path="/new-releases" name="New releases" title={`New ${site.subjectTitle} Releases (${year})`} kicker="New releases"
+  description={`New ${site.subject} releases tracked by ${site.name}: what changed from the last model, who it suits, and whether it is worth the upgrade.`}
+  h1={`New ${site.subject} releases`} lede="What is new this season, what changed from the last model, and who should upgrade."
+  empty={`We cover new releases once the brand publishes full specs. Meanwhile, see the <a href="/guides">buying guides</a>.`} />

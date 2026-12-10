@@ -1,4 +1,227 @@
 ---
-import Layout from '../layouts/Layout.astro';import ProductCard from '../components/ProductCard.astro';import {products,categories} from '../data/catalog';import {guides} from '../data/guides';
+import { guidePath, catPath } from '../lib/site.mjs';
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Motif from '../components/Motif.astro';
+import EditionHome from '../components/EditionHome.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import GuideCard from '../components/GuideCard.astro';
+import Img from '../components/Img.astro';
+import CodePill from '../components/CodePill.astro';
+import { site, activePartners, partnerForBrand, priceAfterCode, money } from '../lib/site.mjs';
+import { getReviews, getGuides, liveCategories } from '../lib/content.mjs';
+import { itemList } from '../lib/schema.mjs';
+import { giftList } from '../lib/catalog.mjs';
+
+const reviews = await getReviews();
+const guides = await getGuides();
+// The homepage lists only topics that have pages; a topic appears by itself once its first guide or review is live.
+const cats = await liveCategories();
+const featured = reviews.find((r) => r.data.badge) ?? reviews[0];
+const fp = featured && partnerForBrand(featured.data.product.brand);
+const fAfter = featured && priceAfterCode(featured.data.product.price, fp);
+const h = site.hero;
+const count = (slug: string) => reviews.filter((r) => r.data.category === slug).length + guides.filter((g) => g.data.category === slug).length;
+const lines = h.title.map((l: string) => l.replace(/\*(.+?)\*/g, '<em>$1</em>'));
+const dark = site.theme.heroStyle === 'dark';
+// Layout variants keep the 60+ sites from sharing one homepage composition. Defaults match the original layout.
+const L = site.theme.layout ?? {};
+const heroL = L.hero ?? 'split';
+const topicsL = L.topics ?? 'rail';
+const guidesL = L.guides ?? 'cards';
+const nCats = cats.length;
+const railCols = nCats <= 4 ? nCats : nCats % 4 === 0 || nCats % 4 === 3 ? 4 : 3;
+const quick = guides.filter((g) => g.data.faqs.length).slice(0, 6).map((g) => ({ ...g.data.faqs[0], id: g.id, kind: g.data.kind, guide: g.data.title.split(':')[0] }));
 ---
-<Layout><section class="hero"><img class="hero-photo" src="/images/hero.webp" width="2000" height="2635" fetchpriority="high" alt="Two riders enjoying Aventon electric bikes by the marina"/><div class="wrap hero-content"><h1>Better rides<br/>start here.</h1><p>Find your next bike.<br/>Make every mile count.</p><div class="hero-actions"><a class="button lime" href="/reviews">Explore the reviews</a><a class="button outline" href="#find-your-ride">Find your ride</a></div></div><div class="hero-caption">The everyday escape<span>A smarter way to get there.</span></div><a href="/reviews/aventon-pace-5-rec" class="hero-count">IN FOCUS / AVENTON PACE 5 REC</a></section><div class="wrap category-strip">{categories.slice(0,4).map((c,i)=><a href={`/category/${c.slug}`}><div><small>0{i+1} / EXPLORE</small>{c.name}</div></a>)}</div><section class="wrap section"><div class="section-heading"><div><h2>A better way to choose.</h2><p>Standout bikes. Clear recommendations. The details that matter.</p></div><a class="text-link" href="/reviews">All reviews</a></div><div class="editorial-grid"><ProductCard product={products[0]} featured/><div class="editorial-side"><ProductCard product={products[1]}/><ProductCard product={products[2]}/></div></div></section><section class="ride-section" id="find-your-ride"><div class="ride-content"><h2>Your ride.<br/>Your rules.</h2><p>Different destinations, same good feeling. Start with the kind of riding you want to do.</p><div class="ride-tabs" aria-label="Choose your riding style">{['Commute','Weekend','City'].map((t,i)=><button data-ride={t.toLowerCase()} aria-pressed={i===0?'true':'false'}>{t}</button>)}</div><a class="ride-result" href="/reviews/lectric-xpress2" aria-live="polite">Meet the Lectric XPress2 Commuter</a></div><img class="ride-image" src="/images/lifestyle.webp" width="1200" height="1581" loading="lazy" alt="Aventon electric bike lifestyle photography"/></section><section class="wrap section"><div class="section-heading"><h2>The knowledge<br/>to go further.</h2><a class="text-link" href="/guides">All guides</a></div><div class="guide-grid">{['torque-sensor-vs-cadence-sensor','bike-tire-pressure','how-to-clean-lube-bike-chain'].map(slug=>guides.find(g=>g.slug===slug)).map((g,i)=><article class="guide-card"><span class="guide-num">0{i+1} / {g.category.toUpperCase()}</span><h3><a href={`/guides/${g.slug}`}>{g.title}</a></h3><p>{g.description}</p><a class="text-link" href={`/guides/${g.slug}`}>Read the guide</a></article>)}</div></section><section class="trust-band"><div class="wrap"><div><strong>Good advice earns its place.</strong><p>We put rider fit, useful details, and ownership considerations first. Every recommendation comes with its strengths and tradeoffs, never a numerical score.</p></div><a class="button dark-outline" href="/editorial-standards">Our editorial approach</a></div></section></Layout>
+<Layout title={site.homeTitle} description={site.description} path="/" schema={reviews.length ? [itemList(reviews.slice(0, 10).map((r) => [r.data.product.name, `/reviews/${r.id}`]))] : []}>
+  {site.edition ? <EditionHome /> : (<>
+  <section class={`hero hero-${heroL} ${dark ? 'hero-dark' : ''}`}>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">{h.kicker}</div>
+        <h1>{lines.map((l: string, i: number) => <span class="line"><span style={`--i:${i}`} set:html={l} /></span>)}</h1>
+        <p class="lede">{h.lede}</p>
+        <div class="hero-ctas">
+          <a class="btn btn-accent" href={reviews.length ? '/reviews' : '/guides'}>{reviews.length ? 'Browse reviews' : 'Read the buying guides'} <Icon name="arrow" size={18} class="arrow" /></a>
+          {activePartners.length ? <a class="btn btn-ghost" href="/deals">Active reader codes</a> : <a class="btn btn-ghost" href="/testing-methodology">How we test</a>}
+        </div>
+        <div class="quicklinks">
+          <span>Or browse</span>
+          {cats.map((c) => <a href={catPath(c.slug)}>{c.name}</a>)}
+        </div>
+        <div class="hero-meta">
+          <span>{guides.length} buying {guides.length === 1 ? 'guide' : 'guides'}</span>
+          {reviews.length >= 3 && <span>{reviews.length} product reviews</span>}
+          {activePartners.length >= 2 && <span>{activePartners.length} brand codes</span>}
+          <span>Updated {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</span>
+        </div>
+      </div>
+      {featured ? (
+        <a class="feature" href={`/reviews/${featured.id}`} style="text-decoration:none">
+          <div class="f-kicker">{featured.data.badge ?? "Editor's pick"}</div>
+          <h3>{featured.data.product.name}</h3>
+          <p>{featured.data.bestFor}</p>
+          <div class="f-img"><Img src={featured.data.product.image} alt={featured.data.product.imageAlt} eager /></div>
+          {featured.data.product.price && <div class="f-row"><span>Price</span><b>{fAfter ? <>{money(fAfter)} with code {fp.code}</> : money(featured.data.product.price, featured.data.product.currency)}</b></div>}
+          <div class="f-row"><span>Brand</span><b>{featured.data.product.brand}</b></div>
+          <span class="btn btn-accent btn-block">Read the review <Icon name="arrow" size={18} class="arrow" /></span>
+        </a>
+      ) : (
+        <div class="hero-art"><Motif /></div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="kicker">Shop by topic</div><h2>{site.topicsHeadline}</h2></div>
+        <p class="muted">{site.topicsLede}</p>
+      </div>
+      <div class={`cat-rail cat-${topicsL} reveal-stagger`} style={`--cats:${railCols}`}>
+        {cats.map((c) => (
+          <a class="cat-tile" href={catPath(c.slug)}>
+            <span class="ci"><Icon name={c.icon} size={22} /></span>
+            <Icon name="arrow-ne" size={20} class="go" />
+            <div><h3>{c.name}</h3><p>{c.short}</p></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {reviews.length > 0 && (
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Editor's picks</div><h2>{site.picksHeadline}</h2></div>
+          <a class="text-link" href="/reviews">All reviews →</a>
+        </div>
+        <div class="grid-3">{reviews.slice(0, 6).map((r) => <ReviewCard entry={r} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {guides.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Start with a decision</div><h2>{site.guidesHeadline}</h2></div>
+          <a class="text-link" href="/guides">All buying guides →</a>
+        </div>
+        {guidesL === 'list' ? (
+          <ol class="edlist reveal">
+            {guides.slice(0, 8).map((g, i) => (
+              <li><a href={guidePath(g)}><span class="idx">{String(i + 1).padStart(2, '0')}</span><div><h3>{g.data.title}</h3><p>{g.data.summary.split('. ')[0]}.</p></div><span class="go"><Icon name="arrow" size={18} /></span></a></li>
+            ))}
+          </ol>
+        ) : guidesL === 'feature' ? (
+          <div class="guide-feature">
+            <GuideCard entry={guides[0]} i={0} />
+            <ol class="edlist reveal">
+              {guides.slice(1, 6).map((g, i) => (
+                <li><a href={guidePath(g)}><span class="idx">{String(i + 2).padStart(2, '0')}</span><div><h3>{g.data.title}</h3><p>{g.data.kicker}</p></div><span class="go"><Icon name="arrow" size={18} /></span></a></li>
+              ))}
+            </ol>
+          </div>
+        ) : <div class="grid-3">{guides.slice(0, 3).map((g, i) => <GuideCard entry={g} i={i} />)}</div>}
+        {guidesL === 'cards' && guides.length > 3 && (
+          <ol class="edlist reveal" style="margin-top:48px">
+            {guides.slice(3, 9).map((g, i) => (
+              <li><a href={guidePath(g)}><span class="idx">{String(i + 4).padStart(2, '0')}</span><div><h3>{g.data.title}</h3><p>{g.data.kicker}</p></div><span class="go"><Icon name="arrow" size={18} /></span></a></li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </section>
+  )}
+
+  {quick.length > 0 && (
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Quick answers</div><h2>{site.subjectTitle} questions, answered</h2></div>
+          <a class="text-link" href="/glossary">Browse the glossary →</a>
+        </div>
+        <div class="qa-grid reveal-stagger">
+          {quick.map((q) => (
+            <details class="qa">
+              <summary><span>{q.q}</span><span class="pm" aria-hidden="true"></span></summary>
+              <p>{q.a}</p>
+              <a class="text-link" href={guidePath(q)}>Read: {q.guide} →</a>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section-deep">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><div class="kicker" style="color:var(--accent)">Why trust {site.name}</div><h2>{site.trustHeadline}</h2></div>
+        <a class="btn btn-accent" href="/testing-methodology">How we test <Icon name="arrow" size={18} class="arrow" /></a>
+      </div>
+      <div class="pillars reveal-stagger">
+        {site.pillars.map((p: { title: string; body: string }, i: number) => (
+          <div><span class="n">0{i + 1}</span><b>{p.title}</b><p>{p.body}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {giftList(activePartners, 1).length > 0 && (
+    <section class="section section-alt gift-strip">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Holiday {new Date().getUTCFullYear()}</div><h2>{site.subjectTitle} gifts, with codes</h2></div>
+          <a class="btn btn-accent" href="/gift-guide">See the gift guide <Icon name="arrow" size={18} class="arrow" /></a>
+        </div>
+        <div class="gift-grid">
+          {giftList(activePartners, 1).slice(0, 3).map((g) => (
+            <a class="gift-card" href={`/promo/${g.partner.slug}`} style="text-decoration:none">
+              {g.img && <div class="gc-img"><img src={g.img} alt={g.name} width="480" height="480" loading="lazy" decoding="async" data-photo={g.full ? 'full' : undefined} /></div>}
+              <div class="gc-brand">{g.partner.brand}</div>
+              <h3>{g.name}</h3>
+              <div class="gc-price num">{g.after ? <><strong>{money(g.after, g.currency)}</strong> <s>{money(g.price, g.currency)}</s></> : <strong>{money(g.price, g.currency)}</strong>}</div>
+              <div class="gc-note">{g.partner.benefit} with code {g.partner.code}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {activePartners.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div><div class="kicker">Reader codes</div><h2>Codes that work at checkout</h2></div>
+          <a class="text-link" href="/deals">Every code →</a>
+        </div>
+        <div class="grid-3">
+          {activePartners.slice(0, 6).map((p) => (
+            <div class="promo-card reveal">
+              <div class="meta muted" style="font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600">{p.brand}</div>
+              <div class="pc-benefit" style="font-size:2.2rem">{p.benefit}</div>
+              <CodePill code={p.code} brand={p.brand} placement="home-codes" />
+              <p style="margin:14px 0 0"><a class="text-link" href={`/promo/${p.slug}`}>{p.brand} code details →</a></p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal"><div><div class="kicker">Everything we cover</div><h2>The {site.subject} index</h2></div></div>
+      <ul class="index-list reveal">
+        {cats.map((c, i) => (
+          <li><a href={catPath(c.slug)}><span class="n">0{i + 1}</span><span><strong>{c.name}</strong><small>{c.blurb}</small></span><span class="count">{count(c.slug)} {count(c.slug) === 1 ? 'page' : 'pages'}</span><Icon name="arrow" size={18} class="arr" /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  </>)}
+</Layout>

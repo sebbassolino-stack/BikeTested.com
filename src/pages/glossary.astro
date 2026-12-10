@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site, abs } from '../lib/site.mjs';
+import { breadcrumbs } from '../lib/schema.mjs';
+import { glossary } from '../data/glossary.mjs';
+
+const terms = [...glossary].sort((a, b) => a.term.localeCompare(b.term));
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const letters = [...new Set(terms.map((t) => t.term[0].toUpperCase()))];
+const definedTermSet = {
+  '@type': 'DefinedTermSet',
+  '@id': abs('/glossary#terms'),
+  name: `${site.name} ${site.subject} glossary`,
+  url: abs('/glossary'),
+  hasDefinedTerm: terms.map((t) => ({ '@type': 'DefinedTerm', name: t.term, description: t.def, url: abs('/glossary#' + slug(t.term)) })),
+};
+const title = `${site.subjectTitle} Glossary: ${terms.length} Terms Explained`;
+---
+<Layout title={title} description={`Plain-English definitions of ${terms.length} ${site.subject} terms, from ${terms[0]?.term ?? 'A'} to ${terms.at(-1)?.term ?? 'Z'}, with links to the buying guides that explain each one in depth.`} path="/glossary"
+  schema={[breadcrumbs([['Home', '/'], ['Glossary', '/glossary']]), definedTermSet]} noindex={terms.length === 0}>
+  <header class="page-head"><div class="wrap">
+    <Breadcrumbs items={[['Home', '/'], ['Glossary', '/glossary']]} />
+    <div class="kicker">Glossary</div>
+    <h1>{site.subjectTitle} terms, explained</h1>
+    <p class="lede">Short, plain definitions of the words you'll see on product pages and spec sheets. Each one links to a guide when there's more to know.</p>
+    <nav class="az" aria-label="Jump to letter">{letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}</nav>
+  </div></header>
+  <div class="wrap-narrow section-tight">
+    {letters.map((l) => (
+      <section id={`letter-${l}`} class="gl-letter">
+        <h2>{l}</h2>
+        <dl class="gl">
+          {terms.filter((t) => t.term[0].toUpperCase() === l).map((t) => (
+            <div id={slug(t.term)} class="gl-item">
+              <dt>{t.term}</dt>
+              <dd>{t.def}{t.see && <> <a class="text-link" href={t.see}>Read the guide →</a></>}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div>
+</Layout>

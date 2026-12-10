@@ -1,0 +1,8 @@
+---
+// Product images are prepared by scripts/prepare-image.mjs, which records their size in images.json.
+import manifest from '../data/images.json';
+interface Props { src: string; alt: string; eager?: boolean; class?: string; style?: string }
+const { src, alt, eager = false, class: cls, style } = Astro.props;
+const dims = (manifest as Record<string, { w: number; h: number; cut?: boolean }>)[src] ?? { w: 800, h: 800 };
+---
+<img src={src} alt={alt} width={dims.w} height={dims.h} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} decoding="async" class={cls} style={style} data-photo={dims.cut === false ? 'full' : undefined} />

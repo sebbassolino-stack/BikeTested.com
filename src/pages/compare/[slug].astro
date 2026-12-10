@@ -1,6 +1,107 @@
 ---
-import Layout from '../../layouts/Layout.astro';import Comparison from '../../components/Comparison.astro';import {products,comparisons} from '../../data/catalog';import {faqSchema} from '../../lib/offers';
+import { guidePath, catPath } from '../../lib/site.mjs';
+import { render } from 'astro:content';
 import PaidLinks from '../../components/PaidLinks.astro';
-export function getStaticPaths(){return comparisons.map(c=>({params:{slug:c.slug},props:{c}}))};const {c}=Astro.props;const a=products.find(p=>p.slug===c.a),b=products.find(p=>p.slug===c.b);const schema=c.faqs?.length?[faqSchema(c.faqs)]:[];
+import { discountFaqs, guideDiscountAnswers } from '../../lib/discount-answer.mjs';
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import Motif from '../../components/Motif.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import AmazonPicks from '../../components/AmazonPicks.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import CodePill from '../../components/CodePill.astro';
+import ShopButton from '../../components/ShopButton.astro';
+import { getGuides, getReviews } from '../../lib/content.mjs';
+import { categoryBySlug, longDate, site, activePartners } from '../../lib/site.mjs';
+import { storeName } from '../../lib/offers.mjs';
+import { bfActive } from '../../lib/blackfriday.mjs';
+import { breadcrumbs, faqPage, article, itemList } from '../../lib/schema.mjs';
+
+export async function getStaticPaths() {
+  return (await getGuides()).filter((entry) => guidePath(entry).startsWith('/compare/')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+const minutes = Math.max(3, Math.round((entry.body ?? '').split(/\s+/).length / 230));
+const kindLabel = ({ best: 'Best of', compare: 'Comparison', release: 'New release' } as Record<string, string>)[d.kind] ?? 'Buying guide';
+const cat = categoryBySlug(d.category);
+const path = guidePath(entry);
+const reviews = await getReviews();
+const picks = d.picks.map((id) => reviews.find((r) => r.id === id)).filter(Boolean);
+const moreGuides = (await getGuides()).filter((g) => g.id !== entry.id && g.data.category === d.category).slice(0, 2);
+// Edition sites launch with one guide per category, so "keep reading" falls back to the site's other guides.
+const others = site.edition && moreGuides.length === 0 ? (await getGuides()).filter((g) => g.id !== entry.id && g.data.category !== d.category).sort((a, b) => Number(entry.body?.includes(`/guides/${b.id})`)) - Number(entry.body?.includes(`/guides/${a.id})`)) || (a.data.order ?? 99) - (b.data.order ?? 99)).slice(0, 3) : [];
+const catReviews = reviews.filter((r) => r.data.category === d.category && !d.picks.includes(r.id)).slice(0, 3);
+// Reader codes for this guide's category first, then the site's other codes, so every guide points to a code page.
+const codes = [...activePartners.filter((p) => p.category === d.category), ...activePartners.filter((p) => p.category !== d.category)].slice(0, 3);
+const codeAnswers = guideDiscountAnswers(d, reviews, entry.body);
+const faqs = discountFaqs(d.faqs, codeAnswers);
+const crumbs: [string, string][] = [['Home', '/'], ['Buying guides', '/guides'], [d.title.split(':')[0], path]];
 ---
-<Layout title={c.title} description={c.description} schema={schema}><div class="wrap"><div class="page-head"><div class="breadcrumb"><a href="/">Home</a> / <a href="/compare">Compare</a></div><h1>{c.title}</h1><PaidLinks /><p class="intro">{c.description}</p></div><Comparison a={a} b={b} c={c}/><div class="section"><a href="/compare" class="button blue">Build another comparison</a></div></div></Layout>
+<Layout title={d.title} description={d.description} path={path} type="article" progress
+  schema={[breadcrumbs(crumbs), article({ title: d.title, description: d.description, path, published: d.published, updated: d.updated }), faqPage(faqs), picks.length ? itemList(picks.map((r) => [r.data.product.name, `/reviews/${r.id}`])) : null].filter(Boolean)}>
+  <header class="page-head guide-head">
+    {!site.edition && <div class="guide-head-art" aria-hidden="true"><Motif variant="cover" seed={entry.id.length} /></div>}
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <div class="kicker">{d.kicker}</div>
+      <h1 style="max-width:22ch">{d.title}</h1>
+      <p class="lede">{d.description}</p>
+      <p class="byline"><span class="chip">{kindLabel}</span> By the <a href="/about">{site.name} editors</a> · Updated <time datetime={new Date(d.updated).toISOString().slice(0, 10)}>{longDate(d.updated)}</time> · {minutes} min read · <a href={catPath(cat.slug)}>{cat.name}</a></p>
+    </div>
+  </header>
+  <div class="wrap guide-grid section-tight">
+    <nav class="toc" aria-label="On this page">
+      {toc.length > 0 && (<><b>On this page</b><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></>)}
+    </nav>
+    <article>
+      <div class="quick reveal"><div class="kicker">Quick answer</div><p>{d.summary}</p></div>
+      {codeAnswers.map((answer) => <p class="lede" data-code-answer><strong>{answer.brand} {answer.label.toLowerCase()}: {answer.code}.</strong> {answer.text} <a href={answer.href}>Offer details</a></p>)}
+      {picks.length > 0 && (
+        <section style="margin-bottom:48px">
+          <h2>Our picks</h2>
+          <div class="grid-2">{picks.map((r) => <ReviewCard entry={r} />)}</div>
+          <AmazonPicks picks={picks} />
+        </section>
+      )}
+      <div class="prose"><Content /></div>
+      {d.sources.length > 0 && (<aside class="guide-sources"><h2>Sources</h2><ul>{d.sources.map((s) => <li><a href={s.url} rel="noopener">{s.name}</a></li>)}</ul></aside>)}
+      {codes.length > 0 && (
+        <aside class="code-box" style="max-width:none;margin:48px 0 0" aria-label="Reader codes">
+          <div class="kicker">{bfActive() ? 'Black Friday reader codes' : 'Reader codes'}</div>
+          {codes.map((p) => (
+            <p style="margin:0"><a class="text-link" href={`/promo/${p.slug}`}><strong>{p.brand} discount code {p.code}</strong></a>: {p.benefit} at {storeName(p)}.{p.blurb && <> <span class="muted">{p.blurb}</span></>}</p>
+          )).flatMap((row, i) => codes[i].category === d.category ? [row, (
+            <div class="code-actions">
+              <CodePill code={codes[i].code} brand={codes[i].brand} slug={entry.id} placement="guide-codes" class="code-inline" />
+              <ShopButton href={codes[i].url} brand={codes[i].brand} slug={entry.id} placement="guide-codes" label={`Shop ${storeName(codes[i])}`} variant="ghost" code={codes[i].code} />
+            </div>
+          )] : [row])}
+        </aside>
+      )}
+      <div style="margin-top:56px"><FAQ faqs={faqs} /></div>
+    </article>
+  </div>
+  {(catReviews.length > 0 || moreGuides.length > 0 || others.length > 0) && (
+    <section class="section section-alt">
+      <div class="wrap">
+        {catReviews.length > 0 && (<>
+          <div class="section-head"><div><div class="kicker">Reviews</div><h2>{cat.name} we recommend</h2></div></div>
+          <div class="grid-3">{catReviews.map((r) => <ReviewCard entry={r} />)}</div>
+        </>)}
+        {others.length > 0 && (<>
+          <div class="section-head"><div><div class="kicker">Keep reading</div><h2>Related guides</h2></div></div>
+          <div class="grid-3">{others.map((g, i) => <GuideCard entry={g} i={i} />)}</div>
+        </>)}
+        {moreGuides.length > 0 && (<>
+          <div class="section-head" style={catReviews.length ? 'margin-top:64px' : ''}><div><div class="kicker">Keep reading</div><h2>More {cat.name.toLowerCase()} guides</h2></div></div>
+          <div class="grid-2">{moreGuides.map((g, i) => <GuideCard entry={g} i={i} />)}</div>
+        </>)}
+      </div>
+    </section>
+  )}
+  <PaidLinks amazon={picks.some((r) => r.data.product.amazonAsin)} urls={picks.map((r) => r.data.product.url)} />
+</Layout>
