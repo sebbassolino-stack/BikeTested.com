@@ -32,9 +32,11 @@ const guidesL = L.guides ?? 'cards';
 const nCats = cats.length;
 const railCols = nCats <= 4 ? nCats : nCats % 4 === 0 || nCats % 4 === 3 ? 4 : 3;
 const quick = guides.filter((g) => g.data.faqs.length).slice(0, 6).map((g) => ({ ...g.data.faqs[0], id: g.id, kind: g.data.kind, guide: g.data.title.split(':')[0] }));
+import FAM from '../families/active.mjs';
+const FamHome = FAM?.Home;
 ---
 <Layout title={site.homeTitle} description={site.description} path="/" schema={reviews.length ? [itemList(reviews.slice(0, 10).map((r) => [r.data.product.name, `/reviews/${r.id}`]))] : []}>
-  {site.edition ? <EditionHome /> : (<>
+  {site.edition ? <EditionHome /> : FamHome ? <FamHome /> : (<>
   <section class={`hero hero-${heroL} ${dark ? 'hero-dark' : ''}`}>
     <div class="wrap hero-grid">
       <div>

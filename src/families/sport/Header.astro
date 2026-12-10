@@ -1,0 +1,72 @@
+---
+// Sport family header: a broadcast-style ticker bar on top, then a dark kit-colour bar with the logo, uppercase italic
+// nav and a slanted Deals tab. Same links, same popover menus (#topics, #mnav) and same copy as the base header.
+import Icon from '../../components/Icon.astro';
+import { site, activePartners } from '../../lib/site.mjs';
+import { getGuides, getReviews, liveCategories } from '../../lib/content.mjs';
+import { bfActive } from '../../lib/blackfriday.mjs';
+const { hideAnnc = false } = Astro.props;
+const cats = await liveCategories();
+const hasReviews = (await getReviews()).length > 0;
+const path = Astro.url.pathname;
+const cur = (p: string) => (path === p || path.startsWith(p + '/') ? 'page' : undefined);
+const hasDeals = activePartners.length > 0;
+const kinds = new Set((await getGuides()).map((g) => g.data.kind));
+// The dark bar needs a light-on-dark logo (family-logo.mjs picks it); with none, the header logo sits on a white plate.
+const logo = LOGO.header.dark;
+const darkLogo = !logo.plate;
+const ML = LOGO.header.light;
+import LOGO from '../logo.mjs';
+---
+{hasDeals && !hideAnnc && (
+  <div class="sp-ticker">
+    <div class="wrap">
+      <a href={bfActive() ? '/black-friday-deals' : '/deals'}>
+        <span class="sp-live"><i aria-hidden="true"></i>{bfActive() ? 'Black Friday' : 'Reader codes'}</span>
+        <u>{bfActive() ? `Black Friday codes for ${activePartners.length} ${site.subject} brands` : (site.annc ?? `Discount codes for ${activePartners.length} ${site.subject} brands`)}</u>
+        <Icon name="arrow" size={16} />
+      </a>
+    </div>
+  </div>
+)}
+<header class="sp-header">
+  <div class="wrap sp-bar">
+    <a class={`sp-logo ${darkLogo ? '' : 'sp-logo-plate'}`} href="/" aria-label={`${site.name} home`}>
+      <img src={logo.src} alt={site.name} width={logo.w} height={logo.h} />
+    </a>
+    <nav class="sp-nav" aria-label="Main">
+      {hasReviews && <a class="sp-desk" href="/reviews" aria-current={cur('/reviews')}>Reviews</a>}
+      {kinds.has('best') && <a class="sp-desk" href="/best" aria-current={cur('/best')}>Best</a>}
+      {kinds.has('compare') && <a class="sp-desk" href="/compare" aria-current={cur('/compare')}>Compare</a>}
+      <a class="sp-desk" href="/guides" aria-current={cur('/guides')}>Guides</a>
+      <button class="sp-desk" popovertarget="topics" type="button">Topics</button>
+      {hasDeals && <a class="sp-desk sp-deals" href="/deals" aria-current={cur('/deals')}><span>Deals</span></a>}
+      <a class="sp-icon" href="/search" aria-label="Search"><Icon name="search" /></a>
+      <button class="sp-icon sp-menu" popovertarget="mnav" type="button" aria-label="Open menu"><Icon name="menu" /></button>
+    </nav>
+  </div>
+</header>
+<div id="topics" popover class="topics-pop">
+  {cats.map((c) => (
+    <a href={`/category/${c.slug}`}>
+      <Icon name={c.icon} size={22} />
+      <div><strong>{c.name}</strong><span>{c.subs?.length ? c.subs.map((s) => s.name).join(' · ') : c.short}</span></div>
+    </a>
+  ))}
+</div>
+<div id="mnav" popover class="mobile-pop">
+  <div class="mp-head">
+    <img class={['', ML.plate && `fam-plate fam-plate-${ML.plate}`].filter(Boolean).join(' ') || undefined} src={ML.src} alt={site.name} width={ML.w} height={ML.h} style="height:34px;width:auto" />
+    <button class="icon-btn" popovertarget="mnav" popovertargetaction="hide" type="button" aria-label="Close menu"><Icon name="close" /></button>
+  </div>
+  <nav aria-label="Mobile">
+    {hasReviews && <a href="/reviews">Reviews<small>Every product we recommend</small></a>}
+    {kinds.has('best') && <a href="/best">Best of<small>Top picks by need and budget</small></a>}
+    {kinds.has('compare') && <a href="/compare">Compare<small>Head-to-head breakdowns</small></a>}
+    <a href="/guides">Buying guides<small>How to choose, explained plainly</small></a>
+    {hasDeals && <a href="/deals">Deals &amp; codes<small>Every active reader code</small></a>}
+    {cats.map((c) => <a href={`/category/${c.slug}`}>{c.name}<small>{c.short}</small></a>)}
+    <a href="/about">About us<small>Who we are and how we review</small></a>
+    <a href="/work-with-us">Work with us<small>For brands and partners</small></a>
+  </nav>
+</div>

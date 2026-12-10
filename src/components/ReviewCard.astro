@@ -7,7 +7,10 @@ const d = entry.data;
 const partner = partnerForBrand(d.product.brand);
 const after = priceAfterCode(d.product.price, partner);
 const cat = categoryBySlug(d.category);
+import FAM from '../families/active.mjs';
+const FamCard = FAM?.ReviewCard;
 ---
+{FamCard ? <FamCard {...Astro.props} /> : (<>
 <a class="card reveal" href={`/reviews/${entry.id}`}>
   <div class="card-media">
     <Img src={d.product.image} alt={d.product.imageAlt} style={`view-transition-name: shot-${entry.id}`} />
@@ -24,3 +27,4 @@ const cat = categoryBySlug(d.category);
     )}
   </div>
 </a>
+</>)}

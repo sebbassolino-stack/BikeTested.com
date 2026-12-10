@@ -1,0 +1,225 @@
+---
+// Sport family home page. Same data, copy, title, description and schema as the base home (src/pages/index.astro);
+// only the composition changes: broadcast hero with a kit-launch feature card and a scoreboard strip, a numbered
+// line-up of topics, gear cards, a dark scoreboard band of reader codes, a playbook of guides and a league-table index.
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import CodePill from '../../components/CodePill.astro';
+import SportReviewCard from './ReviewCard.astro';
+import SportGuideCard from './GuideCard.astro';
+import {site, activePartners, priceAfterCode, money } from '../../lib/site.mjs';
+import { partnerOf } from '../lib.mjs';
+import { getReviews, getGuides, liveCategories } from '../../lib/content.mjs';
+import { giftList } from '../../lib/catalog.mjs';
+
+const reviews = await getReviews();
+const guides = await getGuides();
+const cats = await liveCategories();
+const featured = reviews.find((r) => r.data.badge) ?? reviews[0];
+const fp = featured && partnerOf(featured.data.product);
+const fAfter = featured && priceAfterCode(featured.data.product.price, fp);
+const h = site.hero;
+const count = (slug: string) => reviews.filter((r) => r.data.category === slug).length + guides.filter((g) => g.data.category === slug).length;
+const lines = h.title.map((l: string) => l.replace(/\*(.+?)\*/g, '<em>$1</em>'));
+const quick = guides.filter((g) => g.data.faqs.length).slice(0, 6).map((g) => ({ ...g.data.faqs[0], id: g.id, guide: g.data.title.split(':')[0] }));
+const updated = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Scoreboard strip: the same four facts as the base hero meta line, split into figure and label.
+const stats = [
+  { n: String(guides.length), l: `buying ${guides.length === 1 ? 'guide' : 'guides'}` },
+  reviews.length >= 3 && { n: String(reviews.length), l: 'product reviews' },
+  activePartners.length >= 2 && { n: String(activePartners.length), l: 'brand codes' },
+  { n: updated, l: 'Updated', date: true },
+].filter(Boolean) as { n: string; l: string; date?: boolean }[];
+const gifts = giftList(activePartners, 1);
+---
+  <section class="sp-hero">
+    <div class="sp-hero-bg" aria-hidden="true">
+      <svg class="sp-pitch" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="40" y="40" width="1120" height="520" /><path d="M600 40v520" /><circle cx="600" cy="300" r="90" /><circle cx="600" cy="300" r="4" fill="currentColor" />
+        <rect x="40" y="170" width="150" height="260" /><rect x="1010" y="170" width="150" height="260" /><rect x="40" y="235" width="55" height="130" /><rect x="1105" y="235" width="55" height="130" />
+        <path d="M190 245a70 70 0 0 1 0 110M1010 245a70 70 0 0 0 0 110" />
+      </svg>
+      <span class="sp-slash s1"></span><span class="sp-slash s2"></span><span class="sp-slash s3"></span>
+    </div>
+    <div class="wrap sp-hero-grid">
+      <div class="sp-hero-copy">
+        <div class="sp-kick">{h.kicker}</div>
+        <h1>{lines.map((l: string, i: number) => <span class="line" style={`--i:${i}`} set:html={l} />)}</h1>
+        <p class="sp-lede">{h.lede}</p>
+        <div class="sp-ctas">
+          <a class="sp-btn sp-btn-volt" href={reviews.length ? '/reviews' : '/guides'}><span>{reviews.length ? 'Browse reviews' : 'Read the buying guides'}</span> <Icon name="arrow" size={18} /></a>
+          {activePartners.length ? <a class="sp-btn sp-btn-line" href="/deals"><span>Active reader codes</span></a> : <a class="sp-btn sp-btn-line" href="/testing-methodology"><span>How we test</span></a>}
+        </div>
+        <div class="sp-fixtures">
+          <span>Or browse</span>
+          {cats.map((c) => <a href={`/category/${c.slug}`}>{c.name}</a>)}
+        </div>
+      </div>
+      {featured && (
+        <a class="sp-launch" href={`/reviews/${featured.id}`}>
+          <div class="sp-launch-stage">
+            <span class="sp-launch-num" aria-hidden="true">01</span>
+            <span class="sp-launch-slab" aria-hidden="true"></span>
+            <Img src={featured.data.product.image} alt={featured.data.product.imageAlt} eager />
+            <span class="sp-tag">{featured.data.badge ?? "Editor's pick"}</span>
+          </div>
+          <div class="sp-launch-body">
+            <h3>{featured.data.product.name}</h3>
+            <p>{featured.data.bestFor}</p>
+            <div class="sp-launch-rows">
+              {featured.data.product.price && <div><span>Price</span><b class="num">{fAfter ? <>{money(fAfter)} with code {fp.code}</> : money(featured.data.product.price, featured.data.product.currency)}</b></div>}
+              <div><span>Brand</span><b>{featured.data.product.brand}</b></div>
+            </div>
+            <span class="sp-btn sp-btn-volt sp-btn-block"><span>Read the review</span> <Icon name="arrow" size={18} /></span>
+          </div>
+        </a>
+      )}
+    </div>
+    <div class="wrap">
+      <ul class="sp-board" aria-label="Site at a glance">
+        {stats.map((s) => <li class:list={{ date: s.date }}>{s.date ? <><small>{s.l}</small><b>{s.n}</b></> : <><b class="num">{s.n}</b><small>{s.l}</small></>}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sp-section">
+    <div class="wrap">
+      <div class="sp-head">
+        <div><div class="sp-kick">Shop by topic</div><h2>{site.topicsHeadline}</h2></div>
+        <p>{site.topicsLede}</p>
+      </div>
+      <div class="sp-lineup" style={`--cats:${cats.length}`}>
+        {cats.map((c, i) => (
+          <a class="sp-player" href={`/category/${c.slug}`}>
+            <span class="sp-player-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="sp-player-ic"><Icon name={c.icon} size={26} /></span>
+            <h3>{c.name}</h3>
+            <p>{c.short}</p>
+            <span class="sp-player-go"><Icon name="arrow-ne" size={20} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {reviews.length > 0 && (
+    <section class="sp-section sp-section-alt">
+      <div class="wrap">
+        <div class="sp-head">
+          <div><div class="sp-kick">Editor's picks</div><h2>{site.picksHeadline}</h2></div>
+          <a class="sp-more" href="/reviews">All reviews <Icon name="arrow" size={16} /></a>
+        </div>
+        <div class="sp-gear">{reviews.slice(0, 6).map((r) => <SportReviewCard entry={r} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {activePartners.length > 0 && (
+    <section class="sp-section sp-codes">
+      <div class="sp-codes-bg" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="sp-head">
+          <div><div class="sp-kick">Reader codes</div><h2>Codes that work at checkout</h2></div>
+          <a class="sp-more" href="/deals">Every code <Icon name="arrow" size={16} /></a>
+        </div>
+        <div class="sp-boards">
+          {activePartners.slice(0, 6).map((p) => (
+            <div class="sp-codecard">
+              <div class="sp-codecard-brand">{p.brand}</div>
+              <div class="sp-codecard-benefit">{p.benefit}</div>
+              <CodePill code={p.code} brand={p.brand} placement="home-codes" />
+              <a class="sp-codecard-link" href={`/promo/${p.slug}`}>{p.brand} code details</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {guides.length > 0 && (
+    <section class="sp-section">
+      <div class="wrap">
+        <div class="sp-head">
+          <div><div class="sp-kick">Start with a decision</div><h2>{site.guidesHeadline}</h2></div>
+          <a class="sp-more" href="/guides">All buying guides <Icon name="arrow" size={16} /></a>
+        </div>
+        <div class="sp-playbook">{guides.slice(0, 3).map((g, i) => <SportGuideCard entry={g} i={i} />)}</div>
+        {guides.length > 3 && (
+          <ol class="sp-plays">
+            {guides.slice(3, 9).map((g, i) => (
+              <li><a href={`/guides/${g.id}`}><span class="idx">{String(i + 4).padStart(2, '0')}</span><div><h3>{g.data.title}</h3><p>{g.data.kicker}</p></div><span class="go"><Icon name="arrow" size={18} /></span></a></li>
+            ))}
+          </ol>
+        )}
+      </div>
+    </section>
+  )}
+
+  {gifts.length > 0 && (
+    <section class="sp-section sp-section-alt gift-strip">
+      <div class="wrap">
+        <div class="sp-head">
+          <div><div class="sp-kick">Holiday {new Date().getUTCFullYear()}</div><h2>{site.subjectTitle} gifts, with codes</h2></div>
+          <a class="sp-btn sp-btn-ink" href="/gift-guide"><span>See the gift guide</span> <Icon name="arrow" size={18} /></a>
+        </div>
+        <div class="sp-gear">
+          {gifts.slice(0, 3).map((g) => (
+            <a class="sp-gift" href={`/promo/${g.partner.slug}`}>
+              {g.img && <div class="sp-card-media"><span class="sp-card-slab" aria-hidden="true"></span><img src={g.img} alt={g.name} width="480" height="480" loading="lazy" decoding="async" data-photo={g.full ? 'full' : undefined} /></div>}
+              <div class="sp-card-body">
+                <div class="sp-meta">{g.partner.brand}</div>
+                <h3>{g.name}</h3>
+                <div class="sp-price num">{g.after ? <><b>{money(g.after, g.currency)}</b><s>{money(g.price, g.currency)}</s></> : <b>{money(g.price, g.currency)}</b>}</div>
+                <p class="sp-gift-note">{g.partner.benefit} with code {g.partner.code}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {quick.length > 0 && (
+    <section class="sp-section">
+      <div class="wrap">
+        <div class="sp-head">
+          <div><div class="sp-kick">Quick answers</div><h2>{site.subjectTitle} questions, answered</h2></div>
+          <a class="sp-more" href="/glossary">Browse the glossary <Icon name="arrow" size={16} /></a>
+        </div>
+        <div class="sp-qa">
+          {quick.map((q, i) => (
+            <details class="sp-q">
+              <summary><span class="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><span>{q.q}</span><span class="pm" aria-hidden="true"></span></summary>
+              <p>{q.a}</p>
+              <a class="sp-more" href={`/guides/${q.id}`}>Read: {q.guide}</a>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sp-section sp-trust">
+    <div class="wrap">
+      <div class="sp-head">
+        <div><div class="sp-kick">Why trust {site.name}</div><h2>{site.trustHeadline}</h2></div>
+        <a class="sp-btn sp-btn-volt" href="/testing-methodology"><span>How we test</span> <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="sp-pillars">
+        {site.pillars.map((p: { title: string; body: string }, i: number) => (
+          <div><span class="n" aria-hidden="true">0{i + 1}</span><b>{p.title}</b><p>{p.body}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section">
+    <div class="wrap">
+      <div class="sp-head"><div><div class="sp-kick">Everything we cover</div><h2>The {site.subject} index</h2></div></div>
+      <ol class="sp-table">
+        {cats.map((c, i) => (
+          <li><a href={`/category/${c.slug}`}><span class="pos">{i + 1}</span><span class="team"><strong>{c.name}</strong><small>{c.blurb}</small></span><span class="pts num">{count(c.slug)} <small>{count(c.slug) === 1 ? 'page' : 'pages'}</small></span><Icon name="arrow" size={18} class="arr" /></a></li>
+        ))}
+      </ol>
+    </div>
+  </section>

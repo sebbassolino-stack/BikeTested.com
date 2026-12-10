@@ -5,6 +5,8 @@ import '../styles/global.css';
 import AgeGate from '../components/AgeGate.astro';
 import '../styles/polish.css';
 import '../styles/edition.css';
+import '../styles/family.css';
+import FAM from '../families/active.mjs';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site, abs, trim } from '../lib/site.mjs';
@@ -29,9 +31,12 @@ const fullTitle = title.includes(site.name) ? title : `${title} | ${site.name}`;
 const desc = trim(description);
 const og = abs(image || site.logo.og);
 const ld = graph(org(), website(), ...schema);
+// Style family (theme.family): its header and footer replace the standard ones; none set = standard layout.
+const SiteHeader = FAM?.Header ?? Header;
+const SiteFooter = FAM?.Footer ?? Footer;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-family={FAM?.name} class={FAM ? `fam-${FAM.name}` : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -68,15 +73,15 @@ const ld = graph(org(), website(), ...schema);
     )}
     <script src="/affiliate-click.js" defer></script>
   </head>
-  <body class={[bodyClass, site.edition && `ed ed-${site.theme.motif}`, site.edition?.header && `ed-h-${site.edition.header}`, site.edition?.footer && `ed-f-${site.edition.footer}`].filter(Boolean).join(' ')}>
+  <body class={FAM ? [([bodyClass, site.edition && `ed ed-${site.theme.motif}`, site.edition?.header && `ed-h-${site.edition.header}`, site.edition?.footer && `ed-f-${site.edition.footer}`].filter(Boolean).join(' ')), `fam-${FAM.name}`].filter(Boolean).join(' ') : ([bodyClass, site.edition && `ed ed-${site.theme.motif}`, site.edition?.header && `ed-h-${site.edition.header}`, site.edition?.footer && `ed-f-${site.edition.footer}`].filter(Boolean).join(' '))} data-family={FAM?.name}>
     <Fragment set:html="<!--email_off-->" />
     {progress && <div class="progress" aria-hidden="true"></div>}
     <a class="skip" href="#main">Skip to content</a>
-    <Header hideAnnc={hideAnnc} />
+    <SiteHeader hideAnnc={hideAnnc} />
     <main id="main">
       <slot />
     </main>
-    <Footer />
+    <SiteFooter />
     <div class="toast" role="status" aria-live="polite"></div>
     {site.ageGate > 0 && <AgeGate />}
     <Fragment set:html="<!--/email_off-->" />

@@ -33,6 +33,9 @@ const codeAnswer = discountAnswer(partner, { review: d });
 const faqs = discountFaqs(d.faqs, [codeAnswer]);
 const crumbs: [string, string][] = [['Home', '/'], [cat.name, catPath(cat.slug)], [p.name, path]];
 const shopLabel = partner ? `Shop ${p.brand} with code ${partner.code}` : `Shop at ${p.brand}`;
+import FAM from '../../families/active.mjs';
+const FamReview = FAM?.Review;
+const FamScore = FAM?.Scoreboard;
 ---
 <Layout
   title={d.title}
@@ -43,6 +46,7 @@ const shopLabel = partner ? `Shop ${p.brand} with code ${partner.code}` : `Shop 
   bodyClass="has-mobile-buy"
   schema={[breadcrumbs(crumbs), article({ title: d.title, description: d.description, path, published: d.published, updated: d.updated, image: p.image }), product(p, path), faqPage(faqs)]}
 >
+  {FamReview ? <FamReview {...{ entry, partner, after, cat, related, codeAnswer, faqs, crumbs, shopLabel, Content }}><Fragment slot="byline"><p class="byline review-byline">By the <a href="/about">{site.name} editors</a> · <a href="/testing-methodology">How we review</a></p></Fragment></FamReview> : (<>
   <section class="review-hero">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
@@ -58,6 +62,7 @@ const shopLabel = partner ? `Shop ${p.brand} with code ${partner.code}` : `Shop 
             <a class="chip" href={catPath(cat.slug)}>{cat.name}</a>
             <span class="chip">Updated {longDate(d.updated)}</span>
           </div>
+          {FamScore && <FamScore price={p.price} after={after} currency={p.currency} code={partner?.code} />}
         </div>
         <div class="review-shot"><Img src={p.image} alt={p.imageAlt} eager style={`view-transition-name: shot-${entry.id}`} /></div>
       </div>
@@ -144,6 +149,7 @@ const shopLabel = partner ? `Shop ${p.brand} with code ${partner.code}` : `Shop 
     </section>
   )}
 
+  </>)}
   <div class="mobile-buy">
     <div class="mb-price num">{p.price ? (after ? money(after, p.currency) : money(p.price, p.currency)) : p.brand}<small>{partner ? `Code ${partner.code}` : 'Official store'}</small></div>
     <ShopButton href={p.url} brand={p.brand} slug={entry.id} placement="review-mobile-bar" label="Shop now" code={partner?.code} />

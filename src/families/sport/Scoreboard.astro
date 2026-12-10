@@ -1,0 +1,22 @@
+---
+// Sport family scoreboard strip for the review hero. Shows only figures the page already states:
+// list price, price with the reader code, the saving, or the code itself when no price maths applies.
+import { money } from '../../lib/site.mjs';
+interface Props { price?: number; after?: number | null; currency?: string; code?: string }
+const { price, after, currency = 'USD', code } = Astro.props;
+const cells = [
+  price && { k: 'Price', v: money(price, currency), strike: Boolean(after) },
+  after && { k: 'With code', v: money(after, currency), hot: true },
+  after && price && { k: 'You save', v: money(Math.round((price - after) * 100) / 100, currency) },
+  code && !after && { k: 'Code', v: code, mono: true },
+].filter(Boolean) as { k: string; v: string; hot?: boolean; strike?: boolean; mono?: boolean; small?: boolean }[];
+---
+{cells.length > 0 && (
+  <dl class="sp-score" style={`--n:${cells.length}`}>
+    {cells.map((c) => (
+      <div class:list={['sp-score-cell', { hot: c.hot, strike: c.strike, mono: c.mono, small: c.small }]}>
+        <dt>{c.k}</dt><dd class="num">{c.v}</dd>
+      </div>
+    ))}
+  </dl>
+)}

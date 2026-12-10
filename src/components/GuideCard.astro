@@ -6,7 +6,12 @@ interface Props { entry: any; i?: number }
 const { entry, i = 0 } = Astro.props;
 const d = entry.data;
 const kind = ({ best: 'Best of', compare: 'Comparison', release: 'New release' } as Record<string, string>)[d.kind] ?? 'Buying guide';
+import FAM from '../families/active.mjs';
+import FAM_CFG from '../../site.config.mjs';
+// Edition sites keep their own guide card (it carries the full guide title).
+const FamCard = FAM_CFG.edition ? null : FAM?.GuideCard;
 ---
+{FamCard ? <FamCard {...Astro.props} /> : (<>
 {site.edition ? (
 <a class="gcard" href={guidePath(entry)}>
   <small>{d.kicker}</small>
@@ -26,3 +31,4 @@ const kind = ({ best: 'Best of', compare: 'Comparison', release: 'New release' }
   </div>
 </a>
 )}
+</>)}

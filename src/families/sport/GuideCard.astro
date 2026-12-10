@@ -1,0 +1,18 @@
+---
+// Sport family guide card: a dark "playbook" cover with kit stripes, a big index number and the guide's short title.
+interface Props { entry: any; i?: number }
+const { entry, i = 0 } = Astro.props;
+const d = entry.data;
+const kind = ({ best: 'Best of', compare: 'Comparison', release: 'New release' } as Record<string, string>)[d.kind] ?? 'Buying guide';
+---
+<a class="card sp-gcard reveal" href={`/guides/${entry.id}`}>
+  <div class="sp-gcover">
+    <span class="sp-gnum" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+    <span class="sp-gkind">{kind}</span>
+    <span class="sp-gtitle">{d.title.split(':')[0]}</span>
+  </div>
+  <div class="sp-gbody">
+    <div class="sp-meta">{d.kicker}</div>
+    <p>{d.description}</p>
+  </div>
+</a>

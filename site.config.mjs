@@ -113,6 +113,7 @@ export default {
     "brandHubs": true
   },
   "theme": {
+    "family": "sport",
     "motif": "route",
     "heroStyle": "light",
     "deep": "#101B20",

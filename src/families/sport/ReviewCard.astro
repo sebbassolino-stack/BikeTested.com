@@ -1,0 +1,30 @@
+---
+// Sport family gear card: product cutout on a slanted kit panel, condensed italic name, scoreboard price tag.
+// Keeps the base card's class prefix ("card ...") so the build check still treats it as a card.
+import Img from '../../components/Img.astro';
+import {money, priceAfterCode, categoryBySlug } from '../../lib/site.mjs';
+import { partnerOf } from '../lib.mjs';
+interface Props { entry: any }
+const { entry } = Astro.props;
+const d = entry.data;
+const partner = partnerOf(d.product);
+const after = priceAfterCode(d.product.price, partner);
+const cat = categoryBySlug(d.category);
+---
+<a class="card sp-card reveal" href={`/reviews/${entry.id}`}>
+  <div class="sp-card-media">
+    <span class="sp-card-slab" aria-hidden="true"></span>
+    <Img src={d.product.image} alt={d.product.imageAlt} style={`view-transition-name: shot-${entry.id}`} />
+    {d.badge && <span class="sp-tag">{d.badge}</span>}
+  </div>
+  <div class="sp-card-body">
+    <div class="sp-meta">{d.product.brand} · {cat?.name}</div>
+    <h3>{d.product.name}</h3>
+    <p>{d.bestFor}</p>
+    {d.product.price && (
+      <div class="sp-price num">
+        {after ? <><b>{money(after, d.product.currency)}</b><span>with code</span><s>{money(d.product.price, d.product.currency)}</s></> : <b>{money(d.product.price, d.product.currency)}</b>}
+      </div>
+    )}
+  </div>
+</a>

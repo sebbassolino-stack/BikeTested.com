@@ -21,7 +21,7 @@ for (const f of files) {
   if ((ld.match(/"FAQPage"/g) || []).length > 1) errors.push(`${rel}: more than one FAQPage`);
   if (/ratingValue|aggregateRating|reviewRating/.test(ld)) errors.push(`${rel}: rating schema is not used on this site`);
   if (rel.startsWith('/reviews/') && rel !== '/reviews.html') {
-    if (!/"Product"/.test(ld) && /\$\d/.test(html.replace(/<a class="card[^"]*"[\s\S]*?<\/a>/g, ''))) errors.push(`${rel}: price shown but no Product schema`);
+    if (!/"Product"/.test(ld) && /\$\d/.test(html.replace(/<a class="(?:card|pf-card|pf-guide|o-kit|o-chapter)[^"]*"[\s\S]*?<\/a>/g, ''))) errors.push(`${rel}: price shown but no Product schema`);
   }
   if (rel.startsWith('/promo/')) {
     const p = partners.find((x) => rel === `/promo/${x.slug}.html`);
