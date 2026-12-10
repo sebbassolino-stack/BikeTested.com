@@ -590,7 +590,7 @@
 .sp-logo { flex: 0 1 auto; min-width: 0; }
 .sp-logo img { max-width: 100%; height: auto; max-height: 40px; }
 @media (max-width: 960px) { .sp-logo img { max-height: 34px; } }
-@media (max-width: 520px) { .sp-logo img { max-height: 26px; } .sp-nav { flex: none; } }
+@media (max-width: 520px) { .sp-logo { flex: 1 1 0; } .sp-logo img { max-height: 26px; } .sp-nav { flex: none; } }
 /* Edition hero buttons keep the edition's own button pair (family button rules would repaint only the fill). */
 [data-family] .eh .btn.eh-btn { --b: var(--hbtn); --bt: var(--hbtni); }
 /* The review badge chip carries an inline accent-text colour made for light heroes: on the dark kit hero it reads in volt. */
