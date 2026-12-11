@@ -1,0 +1,65 @@
+---
+// Home "Reader codes this month" strip: three codes in the first screen, above the hero (revenue-push, December 2026).
+// Brands with the most reviews on the site come first. Renders nothing when the site has no active codes.
+import CodePill from './CodePill.astro';
+import { activePartners } from '../lib/site.mjs';
+import { getReviews } from '../lib/content.mjs';
+
+const reviews = await getReviews();
+const n = (brand: string) => reviews.filter((r) => String(r.data.product.brand).toLowerCase() === String(brand).toLowerCase()).length;
+const top = activePartners
+  .map((p, i) => ({ p, i, n: n(p.brand) }))
+  .sort((a, b) => b.n - a.n || a.i - b.i)
+  .slice(0, 3)
+  .map((x) => x.p);
+const month = new Date().toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
+---
+{top.length > 0 && (
+  <section class="home-codes" aria-label="Reader codes this month">
+    <div class="wrap hc-row">
+      <div class="hc-label"><b>Reader codes</b><span>{month}</span></div>
+      <ul class="hc-list">
+        {top.map((p) => (
+          <li class="hc-item">
+            <span class="hc-top"><a class="hc-brand" href={`/promo/${p.slug}`}>{p.brand}</a> <span class="hc-benefit">{p.benefit}</span></span>
+            <CodePill code={p.code} brand={p.brand} slug={p.slug} placement="home-top-codes" class="hc-pill" />
+          </li>
+        ))}
+      </ul>
+      {activePartners.length > top.length && <a class="hc-all" href="/deals">All {activePartners.length} codes →</a>}
+    </div>
+  </section>
+)}
+
+<style>
+  .home-codes { background: var(--surface, var(--paper)); border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+  .hc-row { display: flex; align-items: center; gap: 18px 28px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+  .hc-label { display: flex; flex-direction: column; line-height: 1.15; min-width: 96px; }
+  .hc-label b { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); }
+  .hc-label span { font-size: 0.8rem; color: var(--ink-2); }
+  .hc-list { list-style: none; margin: 0; padding: 0; display: grid; flex: 1; grid-template-columns: repeat(3, max-content); justify-content: start; gap: 10px 28px; }
+  .hc-item { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+  .hc-top { display: flex; gap: 8px; align-items: baseline; min-width: 0; max-width: 100%; }
+  .hc-brand { overflow: hidden; text-overflow: ellipsis; }
+  .hc-brand { font-weight: 700; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .hc-brand:hover { text-decoration: underline; }
+  .hc-benefit { font-weight: 700; color: var(--accent-text, var(--accent)); white-space: nowrap; font-size: 0.92rem; }
+  .hc-item :global(.code-pill) { display: inline-flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: 10px; white-space: nowrap; width: auto; font-size: 0.85rem; padding-top: 3px; padding-bottom: 3px; min-height: 0; }
+  .hc-item :global(.code-pill > span:first-child) { letter-spacing: 0.04em; }
+  .hc-item :global(.code-pill .cp-act) { flex: none; }
+  .hc-item :global(.code-pill .cp-act) { padding: 6px 10px; font-size: 0.74rem; }
+  .hc-all { font-weight: 700; color: var(--ink); white-space: nowrap; font-size: 0.9rem; }
+  @media (max-width: 1100px) and (min-width: 761px) {
+    .hc-list { grid-template-columns: repeat(2, max-content); }
+    .hc-item:nth-child(n+3) { display: none; }
+  }
+  @media (max-width: 760px) {
+    .hc-row { gap: 10px; padding-top: 10px; padding-bottom: 10px; }
+    .hc-label { flex-direction: row; gap: 8px; align-items: baseline; }
+    .hc-list { grid-template-columns: 1fr; gap: 10px; width: 100%; flex: none; }
+    .hc-item { flex-direction: column; align-items: stretch; gap: 4px; }
+    .hc-top { gap: 8px; }
+    .hc-item :global(.code-pill) { width: 100%; }
+    .hc-item:nth-child(n+3) { display: none; }
+  }
+</style>

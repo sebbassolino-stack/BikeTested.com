@@ -1,6 +1,7 @@
 ---
 import { guidePath, catPath } from '../lib/site.mjs';
 import Layout from '../layouts/Layout.astro';
+import HomeCodes from '../components/HomeCodes.astro';
 import Icon from '../components/Icon.astro';
 import Motif from '../components/Motif.astro';
 import EditionHome from '../components/EditionHome.astro';
@@ -36,6 +37,7 @@ import FAM from '../families/active.mjs';
 const FamHome = FAM?.Home;
 ---
 <Layout title={site.homeTitle} description={site.description} path="/" schema={reviews.length ? [itemList(reviews.slice(0, 10).map((r) => [r.data.product.name, `/reviews/${r.id}`]))] : []}>
+  <HomeCodes />
   {site.edition ? <EditionHome /> : FamHome ? <FamHome /> : (<>
   <section class={`hero hero-${heroL} ${dark ? 'hero-dark' : ''}`}>
     <div class="wrap hero-grid">
