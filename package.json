@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/validate-data.mjs && astro build && pagefind --site dist && node scripts/check-search-contract.mjs dist && node scripts/check-build.mjs",
+    "build": "node scripts/validate-data.mjs && astro build && node scripts/connect-schema.mjs && pagefind --site dist && node scripts/check-search-contract.mjs dist && node scripts/check-build.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
