@@ -1,6 +1,6 @@
 ---
-title: "Best Electric Scooters of 2026: 9 Reviewed"
-description: Nine electric scooters reviewed by BikeTested, from compact commuters to dual-motor and seated models, with reader codes.
+title: "Best Electric Scooters of 2026: 10 Reviewed"
+description: Ten electric scooters reviewed by BikeTested, from compact commuters to dual-motor and seated models, with reader codes.
 category: electric-mobility
 kind: guide
 kicker: Buying guide
@@ -14,6 +14,7 @@ picks:
   - ausom-l2-max-dual-electric-scooter
   - zwheel-d3-d-electric-scooter
   - gyroor-c2-max-electric-scooter-with-seat-and-baskets
+  - nanrobot-d6-max-dual-motor-electric-scooter
   - leoout-t85-electric-scooter
 faqs:
   - q: What is the best electric scooter for commuting?
@@ -25,10 +26,10 @@ faqs:
   - q: Which scooter has the biggest battery?
     a: Among those with a listed capacity, the Ausom L2 Max at 998.4Wh.
 published: 2026-11-27
-updated: 2026-12-05
+updated: 2026-12-11
 ---
 
-## Nine reviewed electric scooters
+## Ten reviewed electric scooters
 
 Specifications are maker-listed and come from the linked reviews; prices are the listings checked in October 2026.
 
@@ -39,6 +40,10 @@ At 37.4 lb with 10-inch solid tires and rear shocks, the S2 Pro is the easiest s
 ## Best for power: Ausom K20 Pro
 
 The K20 Pro lists two motors at 1,400W peak each, a 33% climbing grade and up to 56 miles under specified test conditions. The L2 Max adds a larger 998.4Wh battery and 3-inch-wide tires for more money.
+
+## For speed and range: NANROBOT D6+ MAX
+
+The [NANROBOT D6+ MAX](/reviews/nanrobot-d6-max-dual-motor-electric-scooter) pairs two 1500W motors with a 60V 30Ah battery, hydraulic brakes and full suspension. NANROBOT claims 45 mph and up to 75 miles at a steady 25 km/h, and lists 88.18 lb, so it is for experienced riders with ground-floor storage. It was from $1,249 on December 11, 2026; NANROBOT is a partner link, no code needed.
 
 ## Best seated scooter: Gyroor C2 Max
 
