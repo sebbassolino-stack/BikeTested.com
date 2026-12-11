@@ -10,6 +10,7 @@ picks:
   - ghostcat-f3x-class-2
   - hiboy-ex11-full-suspension-electric-bike
   - tomofree-r700-electric-bike
+  - totguard-rider-max-t-276-electric-mountain-bike
 faqs:
   - q: What is the difference between Class 2 and Class 3?
     a: Class 2 has a throttle and assists to 20 mph. Class 3 assists while you pedal up to 28 mph, and many places add age and helmet rules.
@@ -22,7 +23,7 @@ faqs:
   - q: Do class rules apply outside the US?
     a: Many countries use different rules, such as the EU 25 km/h assist limit.
 published: 2026-12-06
-updated: 2026-12-06
+updated: 2026-12-11
 ---
 
 ## The three classes side by side

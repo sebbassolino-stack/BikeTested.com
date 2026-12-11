@@ -22,6 +22,7 @@ picks:
   - touroll-s3-folding-fat-tire-electric-bike
   - ridstar-mn26-fat-tire-electric-bike
   - victrip-r6-off-road-fat-tire-electric-bike
+  - wooken-w-206-folding-fat-tire-electric-bike
 faqs:
   - q: Do fat tires always make an e-bike more comfortable?
     a: No. Pressure, tire construction, riding position, suspension, and the road surface all matter. Compare the full bike.
@@ -30,7 +31,7 @@ faqs:
   - q: Do fat-tire e-bikes always have less range?
     a: There is no reliable universal percentage. Compare the actual bike, tires, pressure, battery, assistance settings, and route.
 published: 2026-10-21
-updated: 2026-12-04
+updated: 2026-12-11
 ---
 
 ## What “fat tire” actually tells you

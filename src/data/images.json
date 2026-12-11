@@ -647,5 +647,15 @@
     "w": 1200,
     "h": 1200,
     "cut": true
+  },
+  "/images/products/totguard-rider-max-t-276-electric-mountain-bike.webp": {
+    "w": 900,
+    "h": 761,
+    "cut": true
+  },
+  "/images/products/wooken-w-206-folding-fat-tire-electric-bike.webp": {
+    "w": 900,
+    "h": 966,
+    "cut": true
   }
 }

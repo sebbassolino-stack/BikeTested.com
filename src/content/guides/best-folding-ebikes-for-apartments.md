@@ -13,15 +13,16 @@ picks:
   - touroll-s3-folding-fat-tire-electric-bike
   - mooncool-pop-folding-electric-bike
   - tomofree-t1max-folding-ebike
+  - wooken-w-206-folding-fat-tire-electric-bike
 faqs:
   - q: Which folding e-bike here is lightest?
     a: The ENGWE Zip, at a listed 19.4 kg with battery and 16.9 kg without.
   - q: Which have a removable battery?
-    a: The Gebike G01, Vakole VT4, Touroll S3, Mooncool POP and Tomofree T1MAX list a removable battery. The ENGWE O20 Boost battery is built into the frame.
+    a: The Gebike G01, Vakole VT4, Touroll S3, Mooncool POP, Tomofree T1MAX and Wooken W-206 list a removable battery. The ENGWE O20 Boost battery is built into the frame.
   - q: Is there an Engwe discount code?
     a: Use SEBASTIANBASSOL for 10% off at engwe-bikes-eu.com.
 published: 2026-12-05
-updated: 2026-12-05
+updated: 2026-12-11
 ---
 
 ## Weight, folded size and battery
@@ -41,6 +42,8 @@ The VT4 publishes both sizes: 87 × 44 × 72 cm folded and 170 × 60 × 102 cm u
 ## Ground-floor storage: O20 Boost, Touroll S3, Mooncool POP and Tomofree T1MAX
 
 These fold to save floor space and are heavy to lift. The O20 Boost adds a 75 Nm boost function and a 150 kg load limit. The Touroll S3 lists folded dimensions of 900 × 530 × 710 mm; use SEBASTIANBASSOL for 2% off at Touroll. In the US, use SEBASTIANBASSOL for 5% off at Mooncool and for 6% off at Tomofree.
+
+The [Wooken W-206](/reviews/wooken-w-206-folding-fat-tire-electric-bike) adds a rear shock to 20 x 4.0-inch fat tires and a removable 480Wh battery, at a listed 63 lb, so it is a bike to roll into a ground-floor store room, not to carry. It was $439.99 on December 11, 2026; use SEBASTIANBASSOL for 5% off at wookenebike.com, which brings it to $417.99.
 
 ## Measure before you order
 
