@@ -64,6 +64,7 @@ import BrandInvite from '../../components/BrandInvite.astro';
             <span class="chip">Updated {longDate(d.updated)}</span>
           </div>
           {FamScore && <FamScore price={p.price} after={after} currency={p.currency} code={partner?.code} />}
+          {(FAM?.name === 'sport' || FAM?.name === 'outdoors') && <div class="hero-shop" style="margin-top:18px"><ShopButton href={p.url} brand={p.brand} slug={entry.id} placement="review-hero" label={shopLabel} code={partner?.code} /></div>}
         </div>
         <div class="review-shot"><Img src={p.image} alt={p.imageAlt} eager style={`view-transition-name: shot-${entry.id}`} /></div>
       </div>
