@@ -37,7 +37,61 @@ const exAfter = example && priceAfterCode(example.data.product.price, p);
 const exampleSentence = example && exAfter
   ? `The ${example.data.product.name} is ${money(exAfter, example.data.product.currency)} with ${p.code}, down from ${money(example.data.product.price, example.data.product.currency)}.`
   : '';
-const math = mathSentence(p);
+// Keep country suggestions tied to the reviewed storefront and terms.
+const offerPins: Record<string,string> = {
+  "engwe-eu": "d6cbaac8991ddefdb3809c353b0c5c0405e40a3a86f5bd44fd11080572f26717",
+  "engwe-dk": "187dc21b5a6c3cd54bfcacdaec290338de9ca89c861488b6bf5a5d14e4c6b876",
+  "engwe-fr": "b7007ca3846ed4b02c3981b1194308f2321d4bcfac7ea9a1b2c498b76ad4a1c6",
+  "engwe-de": "5362d01ee0cd136a57505ca63f632e893ca7ae821a5f1d761a1d65f746c7dba2",
+  "engwe-hu": "ce3bb199fcb5cfe047d2bf8a4fb9294d562c86161be3701754f6eca2feec7a09",
+  "engwe-it": "04c5b4d040ffca50e4065733b19f98a519fc1b84a895c9ca83d5997f78a84ed6",
+  "engwe-nl": "0318cf235385bea12197f84bbd76640c5c037738cf567aa06a727ee246820581",
+  "engwe-pl": "d6583b243f539cd3b75d02772cd9b275bc4611482328b52b9f67b44f9def76e2",
+  "engwe-es": "4b7bca39d33f0161c735c78a3d3627a521cd92ddde79d48d242faff2e8757bf7",
+  "engwe-se": "5dae3dd350ce6fdcfef30c5c4052dcf0126936a6cd0702ffd6fbe73a69fa3cbb",
+  "engwe-uk": "5dddb355d59bd3746de7dcf03f1c9f9e10065f3544ec3b817e781165e0fd6286",
+  "actbest": "0651c02573f1bbe40334cf142066a7f63cc59034195b2b7ed02539b7dba13bf4",
+  "ausom": "8f7a498310fe06d97eef594a077f89da17493b04f0b4143024dfc925db9fefc8",
+  "cycplus": "def8dd47d40230542b97ea042d39338738eacb844ecb0a83f66efc3d022c4127"
+};
+const unchanged = (partner: typeof p) => offerPins[partner.slug] === createHash('sha256')
+  .update(JSON.stringify([partner.slug, partner.code, partner.url, partner.benefit])).digest('hex');
+const markets: Record<string,string> = {
+  "engwe-eu": "EU store",
+  "engwe-dk": "Denmark",
+  "engwe-fr": "France",
+  "engwe-de": "Germany",
+  "engwe-hu": "Hungary",
+  "engwe-it": "Italy",
+  "engwe-nl": "Netherlands",
+  "engwe-pl": "Poland",
+  "engwe-es": "Spain",
+  "engwe-se": "Sweden",
+  "engwe-uk": "United Kingdom"
+};
+const region = unchanged(p) && markets[p.slug];
+const stores = region ? Object.keys(markets).filter(slug => slug !== p.slug &&
+  activePartners.some(shop => shop.slug === slug && unchanged(shop))) : [];
+const currencies = new Set(priced.map(review => review.data.product.currency).filter(Boolean));
+const exampleCurrency = p.currency ?? (region && currencies.size === 1 ? example?.data.product.currency : undefined);
+const fit = unchanged(p) && ({
+  actbest: {
+    title: 'Will the Cozy fit your rack?',
+    body: 'The Cozy has 24 × 3-inch tires. Check the wheel tray width on your rack before ordering. The 17.32-inch step-through height is the measurement to compare with a bike you already find easy to mount.',
+    path: '/reviews/actbest-cozy-wide-tire-step-through-electric-bike', link: 'See the Cozy fit notes'
+  },
+  ausom: {
+    title: 'Will you have to carry it?',
+    body: 'The K20 Pro weighs a listed 66.1 lb. Walk the route from your storage spot to the ride area, including any stairs, before choosing it or the L2 Max. Ausom specifies private-property use for both.',
+    path: '/guides/ausom-l2-max-vs-k20-pro-scooters', link: 'Compare the L2 Max and K20 Pro'
+  },
+  cycplus: {
+    title: 'Ride kit or home pump?',
+    body: 'The A4 Mini weighs a listed 0.46 lb and has a rotating hose for roadside use. The 461 g A8 adds four presets. If the pump stays at home, those presets may matter more than the extra weight.',
+    path: '/guides/cycplus-a8-vs-a4-mini', link: 'Compare the A8 and A4 Mini'
+  }
+} as Record<string,{title:string;body:string;path:string;link:string}>)[p.slug];
+const math = mathSentence(p, exampleCurrency);
 const rows = mathRows(p);
 const benefitTitle = p.benefit.replace(/\boff\b/, 'Off');
 // Codes with no stated amount keep the saving out of the title: "<Brand> Discount Code <CODE> (<Month Year>)".
@@ -66,7 +120,7 @@ const topExample = (() => {
 const readerAnswer = discountAnswer(p);
 const faqs = [
   { q: readerAnswer.q, a: readerAnswer.a },
-  ...(rows.length ? [{ q: `How much does the ${p.brand} code save?`, a: rows.map((r) => `${money(r.save, p.currency)} on a ${money(r.order, p.currency)} order (you pay ${money(r.pay, p.currency)})`).join(', ') + '.' }] : []),
+  ...(rows.length ? [{ q: `How much does the ${p.brand} code save?`, a: rows.map((r) => `${money(r.save, exampleCurrency)} on a ${money(r.order, exampleCurrency)} order (you pay ${money(r.pay, exampleCurrency)})`).join(', ') + '.' }] : []),
   { q: `Does the ${p.brand} code still work?`, a: `Yes. Code ${p.code} is active for ${month}.` },
   ...(bf ? [{ q: `Is there a ${p.brand} Black Friday or Cyber Monday code?`, a: `Yes. ${bfSentence(p)}${math ? ' ' + math : ''}` }, { q: `Can I use the ${p.brand} code on Black Friday sale prices?`, a: `Yes, use it on your Black Friday order. ${bfStack(p)}` }] : []),
   { q: `Which ${p.brand} products does the code work on?`, a: p.covers ?? `Code ${p.code} takes ${p.benefit} at ${store}.` },
@@ -110,16 +164,27 @@ import BrandInvite from '../../components/BrandInvite.astro';
       {math && <p class="promo-math">{math}</p>}
       {rows.length > 1 && (
         <table class="promo-math-table">
-          <thead><tr><th scope="row">Order</th>{rows.map((r) => <th scope="col">{money(r.order, p.currency)}</th>)}</tr></thead>
+          <thead><tr><th scope="row">Order</th>{rows.map((r) => <th scope="col">{money(r.order, exampleCurrency)}</th>)}</tr></thead>
           <tbody>
-            <tr><th scope="row">You save</th>{rows.map((r) => <td>{money(r.save, p.currency)}</td>)}</tr>
-            <tr><th scope="row">You pay</th>{rows.map((r) => <td><strong>{money(r.pay, p.currency)}</strong></td>)}</tr>
+            <tr><th scope="row">You save</th>{rows.map((r) => <td>{money(r.save, exampleCurrency)}</td>)}</tr>
+            <tr><th scope="row">You pay</th>{rows.map((r) => <td><strong>{money(r.pay, exampleCurrency)}</strong></td>)}</tr>
           </tbody>
         </table>
       )}
       {!quickShop && (<ShopButton href={p.url} brand={p.brand} placement="promo-top" label={`Shop ${p.brand} with code ${p.code}`} code={p.code} block />)}
     </div>
     <p class="promo-answer">{codeSentence(p)} {exampleSentence}</p>
+    {fit && <aside class="bike-choice">
+      <h2>{fit.title}</h2>
+      <p>{fit.body}</p>
+      <a href={fit.path}>{fit.link}</a>
+    </aside>}
+    {region && stores.length > 0 && <nav class="bike-choice" aria-label="Engwe country stores">
+      <h2>Shopping from another country?</h2>
+      <p>This offer opens {store} ({region}). Choose the store that delivers to your address before comparing model prices and shipping.</p>
+      <div>{stores.map(slug => <a href={`/promo/${slug}`}>{markets[slug]}</a>)}</div>
+      <a href="/guides/engwe-ebikes-europe-by-country">Compare seven European models</a>
+    </nav>}
     <p class="active-stamp">Active {month}</p>
     {bf && (
       <section class="code-box" style="max-width:none;margin:8px 0 18px" aria-label="Black Friday code">
@@ -255,3 +320,13 @@ import BrandInvite from '../../components/BrandInvite.astro';
     </style>
   )}
 </Layout>
+
+<style is:global>
+  .promo-top .bike-choice {text-align:left;margin:1.25rem 0;padding:1rem 1.25rem;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:12px;overflow-wrap:anywhere}
+  .promo-top .bike-choice h2 {margin:0;font-size:1.3rem;color:inherit}
+  .promo-top .bike-choice p {margin:.65rem 0;line-height:1.55}
+  .promo-top .bike-choice a {color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+  .promo-top .bike-choice div {display:flex;flex-wrap:wrap;gap:.4rem;margin:.8rem 0}
+  .promo-top .bike-choice div a {display:inline-flex;align-items:center;padding:.4rem .8rem;min-height:44px;font-size:.95rem;border:1px solid;border-radius:8px;text-decoration:none}
+  .promo-top .bike-choice div a:is(:hover,:focus-visible){background:color-mix(in srgb,currentColor 14%,transparent)}
+</style>
