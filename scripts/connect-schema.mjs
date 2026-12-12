@@ -6,6 +6,34 @@ import assert from 'node:assert/strict';
 
 const root = path.resolve('dist');
 const read = f => fs.readFileSync(f, 'utf8');
+
+// Migrated sites retain original /best, /compare and category routes.
+// Resolve family navigation and markdown links before collecting visible links for JSON-LD.
+if (fs.existsSync('migration.json')) {
+  const { routes, domain } = JSON.parse(read('migration.json'));
+  const files = fs.readdirSync(root, { recursive: true }).filter(x => x.endsWith('.html'));
+  const paths = new Set(files.map(x => '/' + x.slice(0, -5)));
+  const alternatives = new Map();
+  for (const target of paths) {
+    const dir = target.slice(0,target.lastIndexOf('/'));
+    const slug = target.slice(target.lastIndexOf('/') + 1);
+    const from = [routes.kindDirs?.compare, routes.kindDirs?.best].includes(dir)
+      ? '/guides/' + slug : dir === routes.categoryBase ? '/category/' + slug : null;
+    if (!from || paths.has(from)) continue;
+    assert(!alternatives.has(from), 'Ambiguous migrated path ' + from);
+    alternatives.set(from, target);
+  }
+  for (const file of files) {
+    const output = path.join(root,file);
+    const source = read(output);
+    const fixed = source.replace(/(\bhref="|"(?:url|item|@id)":")((?:https?:\/\/[^/"]+)?)(\/(?:category|guides)\/[a-z0-9-]+)(?=["?#])/g,
+      (match, prefix, host, route) => {
+        if (host && host !== 'https://' + domain) return match;
+        return prefix + host + (alternatives.get(route) ?? route);
+      });
+    if (fixed !== source) fs.writeFileSync(output, fixed);
+  }
+}
 const ld = /(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/;
 const decode = s => s.replace(/&(amp|lt|gt|quot|apos|#39|#x27|#x26|nbsp);/gi, (_, k) =>
   ({amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",'#39':"'",'#x27':"'",'#x26':'&',nbsp:' '})[k.toLowerCase()]);
