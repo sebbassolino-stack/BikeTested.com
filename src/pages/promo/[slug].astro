@@ -24,6 +24,10 @@ export function getStaticPaths() {
   return activePartners.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props;
+import { createHash } from 'node:crypto';
+// A changed code or URL returns to the regular layout until the pair is checked again.
+const confirmedOffers: string[] = ["d86af858983f25282c2bb2f32d6031dc89a2e8efb406fcc0916759d8dde7b764", "77520507050590f092171ce7e1a61749ca47dba299fec10773409a935ed92b38", "26d7510ae24aafdeb10d6001315677414202264a92525e6e5608b787b84aeae3", "294929882e06d7ba5056cba849f93e2bb68281e0767122db95989f6757a40389", "defa3ce933a08cb7b49018d643a8377cec4b82830f0e2fecc085a32d11af8427", "432a7bb3aefe96b78361b36c2f5d1c5b48fcbc41e600f5fb2a14dcb3d2effef2", "c9b2b3266c1fdb8baa45d4bb9b064f841607b5759fb139b5be38294e3f75354d", "9cbad485391cb4d0db304b0e1117e8ee1dab15b13f07c26f23ffa721699f6e9e", "5e7b7f268f5d39ffbe6a467b48b49d08e9f285eea9b1876368d902679c61919e", "8e469d0b8db98e77073823ca13ed65465bc7175e20931926426c83522f688fb3", "64e73494d36d1677085645daec846a44d9a5db811635d3e0ebd068f76d05970e", "90c91fe2bfaa92f3778fc1a38554dbd59bf0e0527bb1d782fa8992f92d189eca", "58b13590a2a4ecc0b66d574a29c19dd288177859e4af82303390437fac7305aa", "0072935bacda256450db013fa8a290b415860486e1eae1c420287d2a6c40ebaa", "ef13e1694fa0471bb6b9fb5359935a726e21db7f4580680222e199aa864240e9", "f30730cf0398644b0047de9c5217906d32821f25119f60aaa29c9016cb3e8345", "0732645b57f5cfae317c68004fdb536bd4fa611b977c557b75f935106df87f93", "11c0189f1f397f3af604f77ef9d2df6ec997f1fc3ba6f6912ad8fecc681ab545", "d9ade169d71c26009b50fe9acfcbc5d314f62e406de9a3e4869bf3084f6f9ee7", "57cc9ba488f8b94124253fe1fa113c4ca6dcf6402283b12a888ad690a9cb1a98", "58085d206a6b27618fa0826f5ea91fbb2025fc521bd29203600701d27f9cdde5", "cf6cd4a8cb92b94f7be038878125919a0e91295858d697caeb7221c8308d79fd", "bc238c8c328f4af744378df4aa64d0ef405cf890f5d3deff4a86cd563c36e781", "767f21de0ec283ea44341dc94183cdafa3949f7f8def2506cf4674fa21bd72a7", "34c6a98e1c38d6555ded4f1a3620c54d1685e4347b0420bc8f8d08c0912f346b", "a6704457a5ba3b7c6254ec37ee272eed49d2def177e097616053059f101ae23e", "238571d4a0dd072be54d23e1b7a21c7e053ebb0a46fe7a3d4e84af05df7a5c6d", "a3839401ef500f1dd1bdb5bc4e5fac080168fd31ba52933364a7c9cd805bdddc"];
+const quickShop = confirmedOffers.includes(createHash('sha256').update(JSON.stringify([p.slug, p.code, p.url])).digest('hex'));
 const month = edition();
 const store = storeName(p);
 const reviews = (await getReviews()).filter((r) => r.data.product.brand.toLowerCase() === p.brand.toLowerCase());
@@ -94,11 +98,14 @@ import BrandInvite from '../../components/BrandInvite.astro';
     <Breadcrumbs items={crumbs} />
     <h1>{headline}</h1>
     <p class="promo-answer" data-code-answer><strong>{readerAnswer.label}: {readerAnswer.code}.</strong> {readerAnswer.text}</p>
-    <div class="code-box">
+    <div class="code-box" data-quick-shop={quickShop || undefined}>
       <div class="promo-code-row">
         <CodePill code={p.code} brand={p.brand} placement="promo-top" />
         <span class="promo-benefit">{p.benefit}</span>
       </div>
+      {quickShop && (
+        <ShopButton href={p.url} brand={p.brand} placement="promo-top" label={`Copy code & shop ${p.brand}`} code={p.code} block />
+      )}
       {topExample && <p class="promo-math"><strong>{topExample}</strong></p>}
       {math && <p class="promo-math">{math}</p>}
       {rows.length > 1 && (
@@ -110,7 +117,7 @@ import BrandInvite from '../../components/BrandInvite.astro';
           </tbody>
         </table>
       )}
-      <ShopButton href={p.url} brand={p.brand} placement="promo-top" label={`Shop ${p.brand} with code ${p.code}`} code={p.code} block />
+      {!quickShop && (<ShopButton href={p.url} brand={p.brand} placement="promo-top" label={`Shop ${p.brand} with code ${p.code}`} code={p.code} block />)}
     </div>
     <p class="promo-answer">{codeSentence(p)} {exampleSentence}</p>
     <p class="active-stamp">Active {month}</p>
@@ -208,4 +215,43 @@ import BrandInvite from '../../components/BrandInvite.astro';
   </div></section>
   <BrandInvite kind="code" />
   <PaidLinks urls={[p.url]} />
+  {quickShop && (
+    <style is:inline>
+      .promo-top .code-box[data-quick-shop] {gap:12px;min-width:0;overflow-wrap:anywhere}
+      .promo-top [data-quick-shop] .promo-code-row {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+      .promo-top [data-quick-shop] .code-pill {flex:1 1 18rem;min-width:0;max-width:100%;white-space:normal}
+      .promo-top [data-quick-shop] .code-pill span:first-child {user-select:text;overflow-wrap:anywhere;min-width:0}
+      .promo-top [data-quick-shop] .promo-benefit {white-space:normal;max-width:100%;font-size:1rem}
+      .promo-top [data-quick-shop] a[data-placement="promo-top"] {min-height:52px;white-space:normal;line-height:1.25;text-align:center}
+      .promo-top [data-quick-shop] .promo-math {font-size:1rem;line-height:1.45}
+      .promo-top [data-quick-shop] .promo-math-table {width:100%;max-width:100%;font-variant-numeric:tabular-nums}
+      .fam-gear .promo-top [data-quick-shop] .promo-math-table td strong {color:#fff}
+      .promo-top [data-quick-shop] .promo-code-row {flex-direction:row}
+      .promo-top [data-quick-shop] .code-pill {height:auto;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+      .promo-top [data-quick-shop] .code-pill span:first-child {white-space:normal}
+      .promo-top [data-quick-shop] .promo-benefit {line-height:1.25;padding:5px 10px}
+      .promo-top [data-quick-shop] .cp-act {flex:none}
+      .promo-top h1,.promo-top .promo-answer,.wrap-narrow h2 {overflow-wrap:anywhere}
+      @media (max-width:720px){
+        .wrap-narrow table.specs.lineup {display:block;width:100%;position:relative}
+        .wrap-narrow table.specs.lineup thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+        .wrap-narrow table.specs.lineup tbody {display:block}
+        .wrap-narrow table.specs.lineup tr {display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:14px 0;gap:12px;border-bottom:1px solid var(--line)}
+        .wrap-narrow table.specs.lineup tr td {width:auto;min-width:0;white-space:normal;text-align:left;overflow-wrap:anywhere;border:0;padding:0}
+        .wrap-narrow table.specs.lineup td:first-child {grid-column:1/-1}
+        .wrap-narrow table.specs.lineup td.num::before {display:block;font-size:12px;line-height:1.5;font-weight:600}
+        .wrap-narrow table.specs.lineup td:nth-child(2)::before {content:"Price"}
+        .wrap-narrow table.specs.lineup td:nth-child(3)::before {content:"With code"}
+        .wrap-narrow table.specs.lineup td:last-child a {display:inline-flex;align-items:center;min-height:44px;padding-inline:6px}
+      }
+      @media (max-width:520px){
+        .promo-top .promo-answer[data-code-answer] {font-size:1rem;line-height:1.42;margin-bottom:12px}
+        .promo-top [data-quick-shop] .promo-code-row {gap:8px}
+        .promo-top [data-quick-shop] .code-pill {flex-basis:100%;font-size:1rem}
+        .promo-top [data-quick-shop] .promo-benefit {order:-1}
+        .promo-top .code-box[data-quick-shop] {padding:20px 14px 24px}
+        .promo-top [data-quick-shop] .promo-math-table :is(td,th) {padding:8px 3px;font-size:.86rem}
+      }
+    </style>
+  )}
 </Layout>

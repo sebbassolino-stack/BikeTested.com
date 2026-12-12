@@ -20,8 +20,17 @@
     try { await navigator.clipboard.writeText(text); return true; } catch {
       const ta = Object.assign(document.createElement('textarea'), { value: text });
       ta.style.cssText = 'position:fixed;opacity:0';
-      document.body.append(ta); ta.select();
-      const ok = document.execCommand('copy'); ta.remove(); return ok;
+      const focus = document.activeElement;
+      try {
+        document.body.append(ta);
+        ta.focus({ preventScroll: true });
+        ta.select();
+        return document.execCommand('copy');
+      } catch { return false; }
+      finally {
+        ta.remove();
+        focus?.focus?.({ preventScroll: true });
+      }
     }
   };
   document.addEventListener('click', async (e) => {
@@ -29,20 +38,43 @@
     if (btn) {
       e.preventDefault();
       const code = btn.getAttribute('data-copy-code');
-      if (await copy(code)) {
-        const label = btn.querySelector('.cp-act');
-        btn.classList.add('is-copied');
-        if (label) { label.dataset.orig ??= label.textContent; label.textContent = 'Copied'; }
-        setTimeout(() => { btn.classList.remove('is-copied'); if (label) label.textContent = label.dataset.orig; }, 2200);
-        toast(`Code ${code} copied. Paste it at checkout.`);
+      const label = btn.querySelector('.cp-act');
+      const copied = await copy(code);
+      clearTimeout(btn._resetCopy);
+      btn.classList.toggle('is-copied', copied);
+      if (label) {
+        label.dataset.orig ??= label.textContent;
+        label.textContent = copied ? 'Copied' : 'Copy manually';
       }
+      btn._resetCopy = setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (label) label.textContent = label.dataset.orig;
+      }, 3000);
+      if (!copied) {
+        const value = btn.querySelector('span:first-child');
+        if (value && value.textContent === code) {
+          const range = document.createRange();
+          range.selectNodeContents(value);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+        }
+        toast(`Copy manually or type ${code} at checkout.`);
+        return;
+      }
+      toast(`Code ${code} copied. Paste it at checkout.`);
       track('promo_code_copy', { brand: btn.dataset.brand, item_slug: btn.dataset.slug, placement: btn.dataset.placement, code });
       return;
     }
     const a = e.target.closest('a[data-affiliate-out]');
     if (a) {
       const code = a.dataset.shopCode;
-      if (code) { copy(code); toast(`Code ${code} copied. Paste it at checkout.`); }
+      if (code) {
+        // Keep navigation native and count the click independently of clipboard permission.
+        copy(code).then(ok => toast(ok
+          ? `Code ${code} copied. Paste it at checkout.`
+          : `Enter ${code} manually at checkout.`));
+      }
       track('affiliate_click', { brand: a.dataset.brand, item_slug: a.dataset.slug, placement: a.dataset.placement, link_url: a.href, code: code || undefined });
     }
   });
