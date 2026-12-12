@@ -13,7 +13,7 @@ import GuideCard from '../../components/GuideCard.astro';
 import CodePill from '../../components/CodePill.astro';
 import ShopButton from '../../components/ShopButton.astro';
 import { getGuides, getReviews } from '../../lib/content.mjs';
-import { categoryBySlug, longDate, site, activePartners } from '../../lib/site.mjs';
+import { abs, categoryBySlug, longDate, site, activePartners } from '../../lib/site.mjs';
 import { storeName } from '../../lib/offers.mjs';
 import { bfActive } from '../../lib/blackfriday.mjs';
 import { breadcrumbs, faqPage, article, itemList } from '../../lib/schema.mjs';
@@ -24,13 +24,20 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const d = entry.data;
 const { Content, headings } = await render(entry);
-const toc = headings.filter((h) => h.depth === 2);
+const sections = headings.filter((h) => h.depth === 2);
 const minutes = Math.max(3, Math.round((entry.body ?? '').split(/\s+/).length / 230));
 const kindLabel = ({ best: 'Best of', compare: 'Comparison', release: 'New release' } as Record<string, string>)[d.kind] ?? 'Buying guide';
 const cat = categoryBySlug(d.category);
 const path = guidePath(entry);
 const reviews = await getReviews();
 const picks = d.picks.map((id) => reviews.find((r) => r.id === id)).filter(Boolean);
+// Only use a photo selected for this guide and still shown among its picks.
+const photos = import.meta.glob('../../data/guide-photos.json', { eager: true, import: 'default' });
+const selected = Object.values(photos)[0] as Record<string, string> | undefined;
+const guidePhoto = picks.find((r) => r?.id === selected?.[entry.id])?.data.product.image;
+const toc = picks.length
+  ? [{ slug: 'reviewed-picks', text: 'Our picks (' + picks.length + ')' }, ...sections]
+  : sections;
 const moreGuides = (await getGuides()).filter((g) => g.id !== entry.id && g.data.category === d.category).slice(0, 2);
 // Edition sites launch with one guide per category, so "keep reading" falls back to the site's other guides.
 const others = site.edition && moreGuides.length === 0 ? (await getGuides()).filter((g) => g.id !== entry.id && g.data.category !== d.category).sort((a, b) => Number(entry.body?.includes(`/guides/${b.id})`)) - Number(entry.body?.includes(`/guides/${a.id})`)) || (a.data.order ?? 99) - (b.data.order ?? 99)).slice(0, 3) : [];
@@ -41,8 +48,8 @@ const codeAnswers = guideDiscountAnswers(d, reviews, entry.body);
 const faqs = discountFaqs(d.faqs, codeAnswers);
 const crumbs: [string, string][] = [['Home', '/'], ['Buying guides', '/guides'], [d.title.split(':')[0], path]];
 ---
-<Layout title={d.title} description={d.description} path={path} type="article" progress
-  schema={[breadcrumbs(crumbs), article({ title: d.title, description: d.description, path, published: d.published, updated: d.updated }), faqPage(faqs), picks.length ? itemList(picks.map((r) => [r.data.product.name, `/reviews/${r.id}`])) : null].filter(Boolean)}>
+<Layout title={d.title} description={d.description} path={path} type="article" image={guidePhoto} progress
+  schema={[breadcrumbs(crumbs), { ...article({ title: d.title, description: d.description, path, published: d.published, updated: d.updated }), image: guidePhoto ? abs(guidePhoto) : undefined }, faqPage(faqs), picks.length ? itemList(picks.map((r) => [r.data.product.name, `/reviews/${r.id}`])) : null].filter(Boolean)}>
   <header class="page-head guide-head">
     {!site.edition && <div class="guide-head-art" aria-hidden="true"><Motif variant="cover" seed={entry.id.length} /></div>}
     <div class="wrap">
@@ -58,11 +65,19 @@ const crumbs: [string, string][] = [['Home', '/'], ['Buying guides', '/guides'],
       {toc.length > 0 && (<><b>On this page</b><ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol></>)}
     </nav>
     <article>
-      <div class="quick reveal"><div class="kicker">Quick answer</div><p>{d.summary}</p></div>
+      <div class="quick"><div class="kicker">Quick answer</div><p>{d.summary}</p></div>
+      {toc.length >= 2 && (
+        <details class="guide-jump">
+          <summary>Jump to a section <span>{toc.length}</span></summary>
+          <nav aria-label="Guide sections">
+            {toc.map((h, i) => <a href={`#${h.slug}`}><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{h.text}</a>)}
+          </nav>
+        </details>
+      )}
       {codeAnswers.map((answer) => <p class="lede" data-code-answer><strong>{answer.brand} {answer.label.toLowerCase()}: {answer.code}.</strong> {answer.text} <a href={answer.href}>Offer details</a></p>)}
       {picks.length > 0 && (
         <section style="margin-bottom:48px">
-          <h2>Our picks</h2>
+          <h2 id="reviewed-picks" style="scroll-margin-top:112px">Our picks</h2>
           <div class="grid-2">{picks.map((r) => <ReviewCard entry={r} />)}</div>
           <AmazonPicks picks={picks} />
         </section>
@@ -105,3 +120,43 @@ const crumbs: [string, string][] = [['Home', '/'], ['Buying guides', '/guides'],
   )}
   <PaidLinks amazon={picks.some((r) => r.data.product.amazonAsin)} urls={picks.map((r) => r.data.product.url)} />
 </Layout>
+<style is:global>
+  .guide-grid .guide-jump { display: none; }
+  .guide-grid .prose h2:target { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 3px; text-underline-offset: .16em; }
+  @media (max-width: 1000px) {
+    .guide-head .crumbs li:last-child { display: none; }
+    .guide-head .wrap .crumbs { margin-bottom: 14px; }
+    .guide-head.page-head { padding-block: 24px; }
+    .guide-head .wrap .byline { margin-top: 14px; line-height: 1.55; }
+    .fam-gear .guide-head + .guide-grid { grid-template-columns: minmax(0,1fr); }
+    .guide-head + .guide-grid { padding-top: 24px; }
+    .guide-grid article .quick:has(+ .guide-jump) { margin-bottom: 14px; }
+    .guide-grid article .guide-jump { display: block; margin: 0 0 32px; color: var(--ink); border-block: 1px solid var(--line); }
+    .guide-jump summary, .guide-jump nav a { display: flex; align-items: center; gap: 12px; padding: 13px 4px; min-height: 48px; line-height: 1.45; }
+    .guide-jump summary { cursor: pointer; list-style: none; font-weight: 700; }
+    .guide-jump summary::-webkit-details-marker { display: none; }
+    .guide-jump summary::after { content: ''; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; margin: -4px 8px 0 auto; transform: rotate(45deg); }
+    .guide-jump[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+    .guide-jump span { font-variant-numeric: tabular-nums; font-size: .82rem; color: var(--ink-2); }
+    .guide-jump summary span { padding: 1px 8px; border-radius: 18px; border: 1px solid var(--line); }
+    .guide-jump nav a { border-top: 1px solid var(--line); text-decoration: none; color: inherit; overflow-wrap: anywhere; }
+    .guide-jump nav a:is(:hover,:focus-visible,:active) { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+    @media (prefers-reduced-motion: no-preference) {
+      .guide-jump summary::after { transition: transform .18s ease; }
+      .guide-jump nav a { transition: background-color .15s ease; }
+    }
+  }
+
+  .guide-grid .code-actions .code-pill.code-inline {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: 10px;
+    border-radius: 16px;
+  }
+  .guide-grid .code-actions .code-pill > span:first-child {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+</style>

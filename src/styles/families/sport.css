@@ -595,3 +595,9 @@
 [data-family] .eh .btn.eh-btn { --b: var(--hbtn); --bt: var(--hbtni); }
 /* The review badge chip carries an inline accent-text colour made for light heroes: on the dark kit hero it reads in volt. */
 .fam-sport .review-hero .chip[style] { color: var(--sp-volt) !important; border-color: var(--sp-volt) !important; }
+
+/* The original BikeTested wordmark has a white canvas. Give it a continuous masthead. */
+.fam-sport .sp-header { --sp-on-kit:#101e29; background:#fff; }
+.fam-sport .sp-header .sp-icon:not(:hover) { background:#eaf2f8; }
+.fam-sport .sp-header .sp-logo img { object-fit:contain; object-position:left; }
+@media(max-width:520px){.fam-sport .sp-header .sp-logo img{max-height:34px;width:100%}}

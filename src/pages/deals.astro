@@ -23,6 +23,16 @@ import BrandInvite from '../components/BrandInvite.astro';
   </div></header>
   <div class="wrap section-tight">
     {sorted.length + links.length === 0 && <div class="empty">Reader codes are being added. Check back soon.</div>}
+      {(sorted.length + links.length >= 8) && (
+        <div class="deal-finder" hidden>
+          <label for="deal-filter">Find a brand or code</label>
+          <span role="status" aria-live="polite" aria-atomic="true"></span>
+          <div>
+            <input id="deal-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Search offers" />
+            <button type="button">Clear</button>
+          </div>
+        </div>
+      )}
     {sorted.length + links.length > 0 && (
       <div class="deal-grid">
         {sorted.map((p) => (
@@ -55,3 +65,48 @@ import BrandInvite from '../components/BrandInvite.astro';
   </div>
   <PaidLinks all />
 </Layout>
+<style is:global>
+  .deal-finder:not([hidden]) {display:grid;grid-template-columns:1fr auto;align-items:center;gap:.65rem 1rem;max-width:42rem;margin:0 0 1.5rem}
+  .deal-finder label {font-weight:750}
+  .deal-finder [role=status] {font-size:.875rem;font-variant-numeric:tabular-nums}
+  .deal-finder div {display:flex;grid-column:1/-1;gap:.5rem}
+  .deal-finder input,.deal-finder button {min-height:48px;border-radius:10px;border:1px solid currentColor;background:transparent;color:inherit;padding:.65rem 1rem;font:inherit;font-size:1rem}
+  .deal-finder input {min-width:0;flex:1;background:color-mix(in srgb,currentColor 4%,transparent)}
+  .deal-finder button {cursor:pointer;font-weight:700}
+  .deal-finder button:hover {background:color-mix(in srgb,currentColor 10%,transparent)}
+  .deal-finder :is(input,button):focus-visible {outline:3px solid currentColor;outline-offset:3px}
+  .deal-grid .deal-card[hidden] {display:none!important}
+  @media(max-width:480px){.deal-finder:not([hidden]){grid-template-columns:1fr;gap:.4rem}}
+</style>
+<script>
+  const finder = document.querySelector<HTMLElement>('.deal-finder');
+  if (finder) {
+    const input = finder.querySelector('input')!;
+    const status = finder.querySelector('[role=status]')!;
+    const invite = document.querySelector<HTMLElement>('.deal-grid .bi-card');
+    const normalize = (s: string) => s.normalize('NFKD').toLowerCase().replace(/\p{M}|[^\p{L}\p{N}]/gu, '');
+    const cards = [...document.querySelectorAll<HTMLElement>('.deal-grid .deal-card:not(.bi-card)')].map(card => ({
+      card, brand: normalize(card.querySelector('.dc-brand')?.textContent || ''),
+      code: normalize(card.querySelector<HTMLElement>('[data-copy-code]')?.dataset.copyCode || '')
+    }));
+    function filterOffers() {
+      const query = normalize(input.value);
+      let count = 0;
+      for (const {card,brand,code} of cards) {
+        card.hidden = !brand.includes(query) && !code.includes(query);
+        if (!card.hidden) count++;
+      }
+      if (invite) invite.hidden = !!query;
+      status.textContent = count ? count + (count === 1 ? ' offer' : ' offers') : 'No matches. Try a shorter name.';
+    }
+    input.addEventListener('input',filterOffers);
+    finder.querySelector('button')!.addEventListener('click', () => {
+      input.value = '';
+      filterOffers();
+      input.focus();
+    });
+    window.addEventListener('pageshow',filterOffers);
+    filterOffers();
+    finder.hidden = false;
+  }
+</script>

@@ -15,6 +15,8 @@ const hasReviews = (await getReviews()).length > 0;
     {(activePartners.length > 0 || !site.edition) && <li><strong>Reader codes</strong> from brands we work with, listed on our <a href="/deals">deals page</a> and on every relevant review.</li>}
     {site.edition && <li><strong>A <a href="/glossary">glossary</a></strong> of the terms you will meet on spec sheets and product pages.</li>}
   </ul>
+  <h2>Sources and corrections</h2>
+  <p>Read <a href="/testing-methodology">how we evaluate products</a> and our <a href="/editorial-standards">editorial standards</a>. To request a correction, send the page link, model and detail we should revisit to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
   <h2>How we make money</h2>
   <p>When you buy through our links we may earn a commission from the retailer. It costs you nothing extra, {(activePartners.length > 0 || !site.edition) ? 'and our reader codes usually save you money. Read' : 'and it never changes what we recommend. Read'} the <a href="/affiliate-disclosure">affiliate disclosure</a> for details.</p>
   <h2>Get in touch</h2>
